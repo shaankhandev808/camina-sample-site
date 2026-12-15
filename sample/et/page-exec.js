@@ -47,7 +47,7 @@ document.querySelectorAll('.upvote').forEach(btn => btn.addEventListener('click'
 }));
 
 /* holdings vs price */
-U.holdingsChart("holdingsChart", mine, B.until ? { split: "holdingsValueChart", until: B.until } : { split: "holdingsValueChart" });
+lazy("holdingsChart", () => U.holdingsChart("holdingsChart", mine, B.until ? { split: "holdingsValueChart", until: B.until } : { split: "holdingsValueChart" }));
 
 /* each chart is built when it is within about one screen of the viewport */
 

@@ -157,5 +157,5 @@
   let done = false; const go = () => { if (done) return; done = true; if (io) io.disconnect(); draw(); };
   let io = null;
   if (sec.getBoundingClientRect().top < innerHeight + 400) go();
-  else { io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) go(); }, { rootMargin: '1500px 0px' }); io.observe(sec); }
+  else { io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) go(); }, { rootMargin: '500px 0px' }); io.observe(sec); }
 })();
