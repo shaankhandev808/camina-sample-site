@@ -17,6 +17,7 @@ const lazy = (id, fn) => {
 window.__CHART_FROM = D.CHART_FROM || "2022-01-01";
 lazy("priceChart", () => U.priceChart("priceChart", { rollingLevels: true, markers: myBuys.concat(mySells).map(t => ({ date: t.date, kind: t.kind, shares: t.shares, price: t.price != null ? t.price : t.close })) }));
 
+U.txChart('txChart', mine);
 /* performance table */
 U.cohortTable('execPerf', myBuys, mySells);
 
@@ -37,7 +38,6 @@ document.getElementById('txFilters').addEventListener('click', e => {
   document.getElementById('txFilters').querySelectorAll('.fbtn').forEach(x => x.classList.remove('on'));
   b.classList.add('on'); mkTx(b.dataset.f);
 });
-U.txChart('txChart', mine);
 
 /* upvotes */
 document.querySelectorAll('.upvote').forEach(btn => btn.addEventListener('click', () => {
