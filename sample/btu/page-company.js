@@ -10,14 +10,15 @@ document.getElementById("kpi-close").textContent = '$' + S.tdw_last_close.toFixe
 const allTx = D.TRADES.slice().sort((a, b) => b.date.localeCompare(a.date));
 const mkTx = f => {
   let list = allTx;
-  if (f === 'buy') list = allTx.filter(t => t.kind === 'buy');
+  if (f === 'disc') list = allTx.filter(t => t.kind === 'buy' || t.kind === 'sell');
+  else if (f === 'buy') list = allTx.filter(t => t.kind === 'buy');
   else if (f === 'sell') list = allTx.filter(t => t.kind === 'sell');
   else if (f === 'kneen' || f === 'ceo') list = allTx.filter(t => t.name_key.startsWith(D.CEO_KEY || 'KNEEN'));
   else if (f === 'other') list = allTx.filter(t => t.kind !== 'buy' && t.kind !== 'sell');
   else list = allTx;
   U.tradesTable('txTable', list, { names: true });
 };
-mkTx('all');
+mkTx('disc');
 document.getElementById("txFilters").addEventListener('click', e => {
   const b = e.target.closest('.fbtn'); if (!b) return;
   document.getElementById("txFilters").querySelectorAll('.fbtn').forEach(x => x.classList.remove('on'));

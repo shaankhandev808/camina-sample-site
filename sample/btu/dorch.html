@@ -74,7 +74,8 @@
       <canvas id="txChart" height="330"></canvas>
     </div>
     <div class="filters tx-bar" id="txFilters">
-      <button class="fbtn on" data-f="all">All Transactions</button>
+      <button class="fbtn" data-f="all">All Transactions</button>
+      <button class="fbtn on" data-f="disc">Discretionary Trades</button>
       <button class="fbtn" data-f="buy">Buys</button>
       <button class="fbtn" data-f="sell">Sells</button>
       <button class="fbtn" data-f="other">Grants / Tax / Other</button>
@@ -90,51 +91,6 @@
     </div>
   </section>
 
-  <!-- holdings -->
-  <section>
-    <div class="sec-head">
-      <h2>Dorch&rsquo;s Holdings Over Time</h2>
-      <span class="hint">Shares held by Verona Dorch (top) and dollar value (bottom), shown against the BTU closing price.</span>
-      <button class="upvote" data-testid="button-upvote-holdings" aria-label="upvote holdings">▲ <span>0</span></button>
-    </div>
-    <div class="chart-box rise split">
-      <div class="legend"><span><i style="background:#111315"></i>Number of shares held by Verona Dorch</span></div>
-      <div class="pane" style="height:210px"><canvas id="holdingsChart" data-bar-after="splitV"></canvas></div>
-      <div class="legend" style="margin-top:14px"><span><i style="background:#1D4ED8"></i>$ Value of Shares Held by Verona Dorch</span><span><i style="background:repeating-linear-gradient(90deg,#9AA0A6 0 6px,transparent 6px 10px)"></i>BTU Price (right axis)</span></div>
-      <div class="pane" id="splitV" style="height:240px"><canvas id="holdingsValueChart" data-no-bar="1"></canvas></div>
-    </div>
-  </section>
-
-  <!-- inflection detection -->
-  <section>
-    <div class="sec-head">
-      <h2>Inflections</h2>
-      <span class="hint" style="display:block;margin-bottom:16px">Camina algorithmically detects periods in which insiders accelerate their accumulation or disposal of shares; we call these <em>inflections</em>. The chart below depicts any inflections detected in the BTU holdings of Verona Dorch, if any.</span>
-    </div>
-    <div class="chart-box rise">
-      <div class="legend"><span><i style="background:#111315"></i># shares held</span><span><i style="background:repeating-linear-gradient(90deg,#B8BDC3 0 6px,transparent 6px 10px)"></i>BTU close</span></div>
-      <canvas id="inflectionChart" height="330"></canvas>
-    </div>
-  </section>
-
-<!-- chart -->
-  <section>
-    <div class="sec-head">
-      <h2>BTU Price vs. Insider Buy/Sell Levels<span class="info-i" tabindex="0" aria-label="About this section" data-testid="info-levels">i<span class="info-pop" role="tooltip">Camina uses machine learning to calculate buy- and sell- levels, with a dynamic rolling average as a fallback.</span></span></h2>
-      <span class="hint"><span style="color:#1D4ED8">▲</span> Buys · <span style="color:#DC2626">▼</span> Sells · Dashed lines: Buy/Sell Levels.</span>
-      <button class="upvote" data-testid="button-upvote-chart" aria-label="upvote chart">▲ <span>0</span></button>
-    </div>
-    <div class="chart-box rise rise-3">
-      <div class="legend">
-        <span><i style="background:#111315"></i>BTU close</span>
-        <span><i style="background:#1D4ED8"></i>buy level</span>
-        <span><i style="background:#DC2626"></i>sell level</span>
-      </div>
-      <canvas id="priceChart" height="330"></canvas>
-    </div>
-  </section>
-
-  <!-- performance -->
   <section>
     <div class="sec-head">
       <h2>After a Dorch trade, what did BTU do next?</h2>
@@ -152,7 +108,47 @@
     </div>
   </section>
 
-  <!-- weakness -->
+  <section>
+    <div class="sec-head">
+      <h2>BTU Price vs. Insider Buy/Sell Levels<span class="info-i" tabindex="0" aria-label="About this section" data-testid="info-levels">i<span class="info-pop" role="tooltip">Camina uses machine learning to calculate buy- and sell- levels, with a dynamic rolling average as a fallback.</span></span></h2>
+      <span class="hint"><span style="color:#1D4ED8">▲</span> Buys · <span style="color:#DC2626">▼</span> Sells · Dashed lines: Buy/Sell Levels.</span>
+      <button class="upvote" data-testid="button-upvote-chart" aria-label="upvote chart">▲ <span>0</span></button>
+    </div>
+    <div class="chart-box rise rise-3">
+      <div class="legend">
+        <span><i style="background:#111315"></i>BTU close</span>
+        <span><i style="background:#1D4ED8"></i>buy level</span>
+        <span><i style="background:#DC2626"></i>sell level</span>
+      </div>
+      <canvas id="priceChart" height="330"></canvas>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Dorch&rsquo;s Holdings Over Time</h2>
+      <span class="hint">Shares held by Verona Dorch (top) and dollar value (bottom), shown against the BTU closing price.</span>
+      <button class="upvote" data-testid="button-upvote-holdings" aria-label="upvote holdings">▲ <span>0</span></button>
+    </div>
+    <div class="chart-box rise split">
+      <div class="legend"><span><i style="background:#111315"></i>Number of shares held by Verona Dorch</span></div>
+      <div class="pane" style="height:210px"><canvas id="holdingsChart" data-bar-after="splitV"></canvas></div>
+      <div class="legend" style="margin-top:14px"><span><i style="background:#1D4ED8"></i>$ Value of Shares Held by Verona Dorch</span><span><i style="background:repeating-linear-gradient(90deg,#9AA0A6 0 6px,transparent 6px 10px)"></i>BTU Price (right axis)</span></div>
+      <div class="pane" id="splitV" style="height:240px"><canvas id="holdingsValueChart" data-no-bar="1"></canvas></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Inflections</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">Camina algorithmically detects periods in which insiders accelerate their accumulation or disposal of shares; we call these <em>inflections</em>. The chart below depicts any inflections detected in the BTU holdings of Verona Dorch, if any.</span>
+    </div>
+    <div class="chart-box rise">
+      <div class="legend"><span><i style="background:#111315"></i># shares held</span><span><i style="background:repeating-linear-gradient(90deg,#B8BDC3 0 6px,transparent 6px 10px)"></i>BTU close</span></div>
+      <canvas id="inflectionChart" height="330"></canvas>
+    </div>
+  </section>
+
   <section>
     <div class="sec-head">
       <h2>Has Dorch bought weakness?</h2>
@@ -162,7 +158,6 @@
     <div class="grid cards-3" id="weakCards"></div>
   </section>
 
-  <!-- strength -->
   <section>
     <div class="sec-head">
       <h2>Has Dorch sold strength?</h2>
@@ -172,7 +167,6 @@
     <div class="grid cards-3" id="strengthCards"></div>
   </section>
 
-  <!-- biography -->
   <section class="bio-sec" style="max-width:720px">
     <div class="sec-head">
       <h2>Executive Biography</h2>
@@ -187,7 +181,7 @@
 <script src="chart.umd.min.js"></script>
 <script src="data/bundle.js?v=506"></script>
 <script src="app.js?v=506"></script>
-<script src="page-exec.js?v=506"></script>
-<script src="page-source.js?v=13"></script>
+<script src="page-exec.js?v=506d"></script>
+<script src="page-source.js?v=13d"></script>
 </body>
 </html>

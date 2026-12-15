@@ -29,10 +29,10 @@ const ordered = mine.slice().sort((a, b) => {
 });
 const mkTx = f => {
   const all = mine.slice().sort((a, b) => b.date.localeCompare(a.date));
-  const list = f === 'buy' ? all.filter(t => t.kind === 'buy') : f === 'sell' ? all.filter(t => t.kind === 'sell') : f === 'other' ? all.filter(t => t.kind !== 'buy' && t.kind !== 'sell') : all;
+  const list = f === 'disc' ? all.filter(t => t.kind === 'buy' || t.kind === 'sell') : f === 'buy' ? all.filter(t => t.kind === 'buy') : f === 'sell' ? all.filter(t => t.kind === 'sell') : f === 'other' ? all.filter(t => t.kind !== 'buy' && t.kind !== 'sell') : all;
   U.tradesTable('txTable', list, { names: false, dollars: true, stack: true });
 };
-mkTx('all');
+mkTx('disc');
 document.getElementById('txFilters').addEventListener('click', e => {
   const b = e.target.closest('.fbtn'); if (!b) return;
   document.getElementById('txFilters').querySelectorAll('.fbtn').forEach(x => x.classList.remove('on'));

@@ -80,7 +80,6 @@
     </div>
   </section>
 
-  <!-- transactions -->
   <section>
     <div class="sec-head">
       <h2>Transactions Record</h2>
@@ -97,7 +96,8 @@
       <canvas id="txChart" height="330"></canvas>
     </div>
     <div class="filters tx-bar" id="txFilters">
-      <button class="fbtn on" data-f="all">All Transactions</button>
+      <button class="fbtn" data-f="all">All Transactions</button>
+      <button class="fbtn on" data-f="disc">Discretionary Trades</button>
       <button class="fbtn" data-f="buy">Buys</button>
       <button class="fbtn" data-f="sell">Sells</button>
       <button class="fbtn" data-f="other">Grants / Tax / Other</button>
@@ -113,81 +113,6 @@
     </div>
   </section>
 
-  <!-- combined insider holdings -->
-  <section>
-    <div class="sec-head">
-      <h2>Insider Holdings Over Time</h2>
-      <span class="hint">Number of shares held by insiders (top) and combined dollar value of these shares (bottom), shown against the NTRS closing price.</span>
-      <button class="upvote" data-testid="button-upvote-group-holdings" aria-label="upvote combined holdings">▲ <span>0</span></button>
-    </div>
-    <div class="chart-box rise split">
-      <div class="legend"><span><i style="background:#111315"></i>Number of shares held by all insiders</span></div>
-      <div class="pane" style="height:210px"><canvas id="groupHoldingsChart" data-bar-after="splitV"></canvas></div>
-      <div class="legend" style="margin-top:14px"><span><i style="background:#1D4ED8"></i>Combined $ Value of Shares Held by All Insiders</span><span><i style="background:repeating-linear-gradient(90deg,#9AA0A6 0 6px,transparent 6px 10px)"></i>NTRS Price (right axis)</span></div>
-      <div class="pane" id="splitV" style="height:240px"><canvas id="groupValueChart" data-no-bar="1"></canvas></div>
-    </div>
-  </section>
-
-  <!-- inflection detection -->
-  <section>
-    <div class="sec-head">
-      <h2>Inflections</h2>
-      <span class="hint" style="display:block;margin-bottom:16px">Camina algorithmically detects periods in which insiders accelerate their accumulation or disposal of shares; we call these <em>inflections</em>.</span>
-    </div>
-    <div class="chart-box rise">
-      <div class="legend"><span><i style="background:#111315"></i># shares held</span><span><i style="background:repeating-linear-gradient(90deg,#B8BDC3 0 6px,transparent 6px 10px)"></i>NTRS close</span></div>
-      <canvas id="inflectionChart" height="330"></canvas>
-    </div>
-  </section>
-
-  <!-- group cumulative cash-out -->
-  <section>
-    <div class="sec-head">
-      <h2>Insider Holdings' Value vs. Cumulative Cash-Out</h2>
-      <span class="hint"><em>Cumulative Cash-Out</em> measures net dollars received by insiders from share transactions. Each sale adds its dollar value, and each purchase subtracts its dollar value. The total is drawn against the combined value of insider holdings. Every range begins at $0 on its first day.</span>
-    </div>
-    <div class="chart-box rise"><div class="legend"><span><i style="background:#1D4ED8"></i>Holdings Value ($)</span><span><i style="background:#DC2626"></i>Cumulative Cash-Out ($)</span></div>
-    <canvas id="groupCashoutChart" height="330"></canvas></div>
-  </section>
-
-  <!-- AI read: holdings -->
-  <section>
-    <div class="ai-block rise">
-      <h3>AI Read</h3>
-      <p>The price rose 13% over the last year, from $135.31 to $152.93, with a high of $190.97 in August 2026, and combined holdings rose with it: the number of shares held by insiders rose 10% to 1.70 million and the dollar value rose 30% to $270M, which is 15% below its September 2026 high of $319M. The number of shares held by insiders rose from 905K in December 2021 to a high of 1.77 million in February 2026 despite the sells.</p>
-      <p>No inflections were detected in the combined holdings of NTRS insiders over the period shown.</p>
-      <p><em>Cumulative cash-out</em> stays positive through most of the five years because insiders sold more than they bought, dipping to -$1.3M in October 2023 and reaching $10.6M in December 2024, $22.4M in December 2025 and $36.2M in December 2026.</p>
-    </div>
-  </section>
-
-  <!-- chart -->
-  <section>
-    <div class="sec-head">
-      <h2>NTRS Price vs. Insider Buy / Sell Levels<span class="info-i" tabindex="0" aria-label="About this section" data-testid="info-levels">i<span class="info-pop" role="tooltip">Camina uses machine learning to calculate buy- and sell- levels, with a dynamic rolling average as a fallback.</span></span></h2>
-      <span class="hint"><span class="pos">▲</span> Buys · <span class="neg">▼</span> Sells · Dashed lines: Buy/Sell Levels.</span>
-      <button class="upvote" data-testid="button-upvote-chart" aria-label="upvote chart">▲ <span>0</span></button>
-    </div>
-    <div class="chart-box rise rise-3">
-      <div class="legend">
-        <span><i style="background:#111315"></i>NTRS close</span>
-        <span><i style="background:#1D4ED8"></i>buy level</span>
-        <span><i style="background:#DC2626"></i>sell level</span>
-      </div>
-      <canvas id="priceChart" height="330"></canvas>
-    </div>
-  </section>
-
-  <!-- AI read -->
-  <section>
-    <div class="ai-block rise">
-      <h3>AI Read</h3>
-      <p>Across the 5 years, insiders show a pattern of accumulation in holdings, with shares held up 88% over the period shown, although sells outnumbered buys 58 to 23. NTRS insiders sold in recurring groups: 58 sells and 23 buys since December 2021, including 8 periods of selling by several executives from January 2022 to June 2026, the four from August 2024 to November 2025 each followed by a +31% to +57% change after 1 year, while the sells of January to March 2022 ($113.92 average) were followed by -18%.</p>
-      <p>The only period of buying by several executives was October 23 to 25, 2023 (3 executives, $2M at $64.91), in the month the price reached its low of $64.01, and it was followed by +60% after 1 year and +165% after 3 years. In the last 12 months there were 5 small buys (1,961 shares, about $309K, by Robert Moritz and Richard Petrino) and 13 sells (84,079 shares, about $13M at $142.39 to $184.90, by 7 executives), including sells by 4 executives from January to March 2026 ($5M) and by 3 executives from April to June 2026 ($4M).</p>
-      <p>Over the five years, insiders bought and sold at similar levels: the 23 buys averaged $108.51 per share and the 58 sells averaged $116.64. Over the previous two years, the 9 buys averaged $143.22 per share and the 31 sells averaged $134.86.</p>
-    </div>
-  </section>
-
-  <!-- avg performance -->
   <section>
     <div class="sec-head">
       <h2>After previous insider trades, what did NTRS do next?</h2>
@@ -204,7 +129,6 @@
     </div>
   </section>
 
-  <!-- cluster buys and sells -->
   <section>
     <div class="sec-head">
       <h2>Cluster Buys and Sells</h2>
@@ -214,7 +138,73 @@
     <div class="table-scroll" id="clusterSells"></div>
   </section>
 
-  <!-- insider rollup -->
+  <section>
+    <div class="sec-head">
+      <h2>NTRS Price vs. Insider Buy / Sell Levels<span class="info-i" tabindex="0" aria-label="About this section" data-testid="info-levels">i<span class="info-pop" role="tooltip">Camina uses machine learning to calculate buy- and sell- levels, with a dynamic rolling average as a fallback.</span></span></h2>
+      <span class="hint"><span class="pos">▲</span> Buys · <span class="neg">▼</span> Sells · Dashed lines: Buy/Sell Levels.</span>
+      <button class="upvote" data-testid="button-upvote-chart" aria-label="upvote chart">▲ <span>0</span></button>
+    </div>
+    <div class="chart-box rise rise-3">
+      <div class="legend">
+        <span><i style="background:#111315"></i>NTRS close</span>
+        <span><i style="background:#1D4ED8"></i>buy level</span>
+        <span><i style="background:#DC2626"></i>sell level</span>
+      </div>
+      <canvas id="priceChart" height="330"></canvas>
+    </div>
+  </section>
+
+  <section>
+    <div class="ai-block rise">
+      <h3>AI Read</h3>
+      <p>One cluster buy occurred: Oct 23 to 25, 2023 (3 executives, 4 trades, $2M at $64.91), followed by % changes of +60% after 1 year and +165% after 3 years. Eight cluster sells occurred from Jan 28, 2022 to Jun 3, 2026, five of them strong. The two of 2022 and 2023, each by 3 executives and under $300K, were followed by -18% and -15% after 1 year, and the four from Aug 2024 to Dec 2025 were followed by +32%, +33%, +57% and +31%. The two cluster sells of 2026 are too new to measure after 1 year.</p>
+      <p>Over the five years, insiders bought at lower levels than they sold: the 23 buys averaged $108.51 per share and the 58 sells averaged $116.64. Over the previous two years, the 9 buys averaged $143.22 per share and the 31 sells averaged $134.86. The latest close of $152.93 is above both averages.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Insider Holdings Over Time</h2>
+      <span class="hint">Number of shares held by insiders (top) and combined dollar value of these shares (bottom), shown against the NTRS closing price.</span>
+      <button class="upvote" data-testid="button-upvote-group-holdings" aria-label="upvote combined holdings">▲ <span>0</span></button>
+    </div>
+    <div class="chart-box rise split">
+      <div class="legend"><span><i style="background:#111315"></i>Number of shares held by all insiders</span></div>
+      <div class="pane" style="height:210px"><canvas id="groupHoldingsChart" data-bar-after="splitV"></canvas></div>
+      <div class="legend" style="margin-top:14px"><span><i style="background:#1D4ED8"></i>Combined $ Value of Shares Held by All Insiders</span><span><i style="background:repeating-linear-gradient(90deg,#9AA0A6 0 6px,transparent 6px 10px)"></i>NTRS Price (right axis)</span></div>
+      <div class="pane" id="splitV" style="height:240px"><canvas id="groupValueChart" data-no-bar="1"></canvas></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Insider Holdings' Value vs. Cumulative Cash-Out</h2>
+      <span class="hint"><em>Cumulative Cash-Out</em> measures net dollars received by insiders from share transactions. Each sale adds its dollar value, and each purchase subtracts its dollar value. The total is drawn against the combined value of insider holdings. Every range begins at $0 on its first day.</span>
+    </div>
+    <div class="chart-box rise"><div class="legend"><span><i style="background:#1D4ED8"></i>Holdings Value ($)</span><span><i style="background:#DC2626"></i>Cumulative Cash-Out ($)</span></div>
+    <canvas id="groupCashoutChart" height="330"></canvas></div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Inflections</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">Camina algorithmically detects periods in which insiders accelerate their accumulation or disposal of shares; we call these <em>inflections</em>.</span>
+    </div>
+    <div class="chart-box rise">
+      <div class="legend"><span><i style="background:#111315"></i># shares held</span><span><i style="background:repeating-linear-gradient(90deg,#B8BDC3 0 6px,transparent 6px 10px)"></i>NTRS close</span></div>
+      <canvas id="inflectionChart" height="330"></canvas>
+    </div>
+  </section>
+
+  <section>
+    <div class="ai-block rise">
+      <h3>AI Read</h3>
+      <p>The price rose 13% over the last year, from $135.31 to $152.93, with a high of $190.97 in August 2026, and combined holdings rose with it: the number of shares held by insiders rose 10% to 1.70 million and the dollar value rose 30% to $270M, which is 15% below its September 2026 high of $319M. The number of shares held by insiders rose from 905K in December 2021 to a high of 1.77 million in February 2026.</p>
+      <p><em>Cumulative cash-out</em> stays positive through most of the five years because insiders sold more than they bought, dipping to -$1.3M in October 2023 and reaching $10.6M in December 2024, $22.4M in December 2025 and $36.2M in December 2026.</p>
+      <p>No inflections were detected in the combined holdings of NTRS insiders over the period shown.</p>
+    </div>
+  </section>
+
   <section>
     <div class="sec-head">
       <h2>Insider Overview</h2>
@@ -231,7 +221,6 @@
     </div>
   </section>
 
-  <!-- weakness -->
   <section>
     <div class="sec-head">
       <h2>Which insiders have bought weakness?</h2>
@@ -241,7 +230,6 @@
     <div class="grid cards-3" id="weakCards"></div>
   </section>
 
-  <!-- strength -->
   <section>
     <div class="sec-head">
       <h2>Which insiders have sold strength?</h2>
@@ -251,12 +239,12 @@
     <div class="grid cards-3" id="strengthCards"></div>
   </section>
 
-  <!-- AI read: insiders -->
   <section>
     <div class="ai-block rise">
       <h3>AI Read</h3>
-      <p>Michael O&rsquo;Grady and Robert Moritz are the two most relevant insiders in past buying. O&rsquo;Grady, Chairman &amp; CEO, made the largest buy, $1M of the $3M bought, a weakness buy in October 2023 followed by +57% after 1 year. Moritz, Director, made 8 of the 23 buys, $737K, and the 4 old enough to measure averaged +51% after 1 year.</p>
-      <p>The largest sellers by dollars were Steven Fradkin ($11M in 8 sells, followed by +31% after 1 year) and Peter Cherecwich ($9M in 8 sells, followed by +8%).</p>
+      <p>The Insider Overview lists 35 insiders, 20 of whom made trades. Michael O’Grady and Robert Moritz are the two most relevant insiders in past buying. O’Grady, Chairman & CEO, made 1 buy, $1M of the $3M bought, followed by +57% after 1 year. Moritz, Director, made 8 of the 23 buys, $737K, averaging +51% after 1 year (4 measurable). Steven Fradkin ($11M in 8 sells, +31% after 1 year) and Peter Cherecwich ($9M in 8 sells, +8%) were the largest sellers by dollars. David Fox, Jr. made 5 sells averaging +55%, and Jose Luis Prado made 6 buys averaging -18% and 6 sells averaging -12%. Fifteen directors and executives made no buys or sells.</p>
+      <p>Six insiders bought weakness. Three executives bought on Oct 23 to 25, 2023 at $62.69 to $65.10: O’Grady ($1M), Susan Cohen Levy ($322K) and Jason Tyler ($112K), followed by +57% to +62% after 1 year and +160% to +167% after 3 years. Jose Luis Prado made 4 weakness buys of 6 (-17% after 1 year), Peter Cherecwich 2 of 4 (-5%) and Moritz 1 of 8 ($10K, +81%).</p>
+      <p>Nine insiders sold strength. David Fox, Jr. made 3 strength sells of 5, $4M, including $3M on Apr 28, 2026 at $166.16. Peter Cherecwich made 2 of 8, $5M (+28% after 1 year); Thomas South 2 of 4, $1M (+17%); Steven Fradkin 1 of 8, $1M (+18%). Teresa Parker, Clive Bellows, Jason Tyler, Kelley Conway and Jose Luis Prado each made 1, with 1-year % changes of +58%, too new, +32%, +55% and -14%.</p>
     </div>
   </section>
 
@@ -265,6 +253,6 @@
 <script src="chart.umd.min.js"></script>
 <script src="data/bundle.js?v=505"></script>
 <script src="app.js?v=505"></script>
-<script src="page-company.js?v=505"></script>
+<script src="page-company.js?v=505d"></script>
 </body>
 </html>
