@@ -449,5 +449,4 @@ table:has(#insiderPerf) th, table:has(#insiderPerf) td { padding: 11px 10px; whi
 table:has(#insiderPerf) thead th:first-child, table:has(#insiderPerf) tbody td:first-child { padding-left: 24px; min-width: 250px; width: 250px; white-space: normal; }
 table:has(#insiderPerf) th[colspan] { text-align: center; }
 table:has(#insiderPerf) tr.group-head td { padding-top: 8px; padding-bottom: 8px; }
-table:has(#insiderPerf) tbody td:nth-child(7), table:has(#insiderPerf) tr.group-head td:nth-child(6), table:has(#insiderPerf) thead th:nth-child(3) { border-left: 1px solid var(--border); }
 table:has(#insiderPerf) td .role { display: block; margin-top: 3px; white-space: normal; }
