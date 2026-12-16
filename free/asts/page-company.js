@@ -313,24 +313,4 @@ document.querySelectorAll('.upvote').forEach(btn => btn.addEventListener('click'
     }));
   })();
 })();
-
-
-/* Deltas: average % change after buys minus average % change after sells, all years, per horizon */
-(function () {
-  const perf = document.getElementById('companyPerf'); if (!perf) return;
-  const H = [['r6m', '+6 mo'], ['r1y', '+1 yr'], ['r2y', '+2 yr'], ['r3y', '+3 yr']];
-  const avg = (L, k) => { const v = L.map(t => t[k]).filter(x => x != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length * 100 : null; };
-  const f = v => v == null ? '<span class="na">—</span>' : '<span class="' + (v > 0 ? 'pos' : v < 0 ? 'neg' : '') + '">' + (v > 0 ? '+' : '') + v.toFixed(1) + '%</span>';
-  const b = H.map(h => avg(buys, h[0])), s = H.map(h => avg(sells, h[0]));
-  const d = b.map((x, i) => x == null || s[i] == null ? null : x - s[i]);
-  const sec = document.createElement('section');
-  sec.innerHTML = `<div class="sec-head"><h2>Deltas</h2>
-    <span class="hint" style="display:block;margin-bottom:16px">Each delta is the average % change after buys minus the average % change after sells over the same horizon, across all years. Results are shown in percentage points.</span>
-    <button class="upvote" data-testid="button-upvote-deltas" aria-label="upvote deltas">▲ <span>0</span></button></div>
-    <div class="table-scroll"><table class="cohort-table"><thead><tr><th>All years</th>${H.map(h => '<th>' + h[1] + '</th>').join('')}</tr></thead><tbody>
-    <tr><td class="name">Average % change after buys</td>${b.map(v => '<td>' + f(v) + '</td>').join('')}</tr>
-    <tr><td class="name">Average % change after sells</td>${s.map(v => '<td>' + f(v) + '</td>').join('')}</tr>
-    <tr class="cohort-total"><td class="name">Delta (buys minus sells)</td>${d.map(v => '<td>' + f(v) + '</td>').join('')}</tr></tbody></table></div>`;
-  window.__deltaSec = sec; perf.closest('section').after(sec);
-})();
 }, 0);
