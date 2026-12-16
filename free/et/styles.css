@@ -450,3 +450,7 @@ table:has(#insiderPerf) thead th:first-child, table:has(#insiderPerf) tbody td:f
 table:has(#insiderPerf) th[colspan] { text-align: center; }
 table:has(#insiderPerf) tr.group-head td { padding-top: 8px; padding-bottom: 8px; }
 table:has(#insiderPerf) td .role { display: block; margin-top: 3px; white-space: normal; }
+
+table:has(#insiderPerf) { table-layout: fixed; width: 100%; }
+table:has(#insiderPerf) td { white-space: normal; }
+table:has(#insiderPerf) td:has(.cohort-n) { white-space: nowrap; }

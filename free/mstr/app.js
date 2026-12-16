@@ -656,10 +656,13 @@ window.weakText = c => { const m = [], o = []; (c || []).forEach(x => { const k 
 
   /* --------------------- performance summary table render ------------------ */
   /* overview cell: dash when no trades of that kind, "Too new." when trades exist but none is old enough to measure */
-  const ovCell = (st, h) => st[h + '_avg'] != null ? `<td style="white-space:nowrap">${pctCell(st[h + '_avg'])} <span class="cohort-n">(${st[h + '_n']})</span></td>` : (st.n ? `<td style="white-space:nowrap"><span class="na">${st.nd === st.n ? '—' : 'Too new.'}</span></td>` : '<td><span class="na">—</span></td>');
+  const ovCell = (st, h) => st[h + '_avg'] != null ? `<td style="white-space:nowrap">${pctCell(st[h + '_avg'])} <span class="cohort-n">(${st[h + '_n']})</span></td>` : (st.n ? `<td><span class="na">${st.nd === st.n ? '—' : 'Too new.'}</span></td>` : '<td><span class="na">—</span></td>');
   function perfTable(tbodyId, rows, mode) {
     const tb = document.getElementById(tbodyId);
     if (!tb) return;
+    /* fixed column grid so the buys block and the sells block are exactly the same width */
+    const tbl = tb.closest('table');
+    if (tbl && !tbl.querySelector('colgroup')) tbl.insertAdjacentHTML('afterbegin', '<colgroup><col style="width:250px">' + '<col style="width:56px"><col><col><col><col>'.repeat(2) + '</colgroup>');
     tb.innerHTML = rows.map(r => {
       const b = r.buy, s = r.sell;
       return `<tr>
