@@ -214,19 +214,21 @@ document.querySelectorAll('.upvote').forEach(btn => btn.addEventListener('click'
     const from5 = cd.toISOString().slice(0, 10);
     const tr = all.filter(t => t.kind === kind && t.date >= from5);
     const dates = Array.from(new Set(tr.map(t => t.date)));
-    const wins = [];
+    /* A cluster spans at most `days` days (6 weeks). Scanning forward in date order, the first qualifying window
+       becomes a cluster; the next cluster can only start from trades dated after that cluster's last trade, so
+       a long run of trades is split into consecutive clusters of at most 6 weeks each. */
+    const eps = [];
+    let prevEnd = '';
     dates.forEach(s => {
+      if (s <= prevEnd) return;
       const end = new Date(Date.parse(s) + days * DAY).toISOString().slice(0, 10);
       const w = tr.filter(t => t.date >= s && t.date <= end);
       const who = new Set(w.map(key));
-      if (who.size >= minN) wins.push({ s, e: w[w.length - 1].date, w, who, cs: w.some(t => csuite(t.role)) });
-    });
-    const eps = [];
-    wins.forEach(x => {
-      const last = eps[eps.length - 1];
-      const strong = x.who.size >= strongN && x.cs;
-      if (last && x.s <= last.e) { last.e = x.e > last.e ? x.e : last.e; x.w.forEach(t => last.set.add(t)); last.strong = last.strong || strong; }
-      else eps.push({ s: x.s, e: x.e, set: new Set(x.w), strong });
+      if (who.size >= minN) {
+        const e = w[w.length - 1].date;
+        eps.push({ s, e, set: new Set(w), strong: who.size >= strongN && w.some(t => csuite(t.role)) });
+        prevEnd = e;
+      }
     });
     return eps.map(ep => {
       const rows = Array.from(ep.set);
