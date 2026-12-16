@@ -443,3 +443,11 @@ table:has(#txTable) th:nth-child(n+8) { width: 7.5%; }
 .comp-dir .table-scroll { overflow-x: visible; }
 .comp-dir td, .comp-dir th { padding-right: 10px; }
 .topnav a em { font-style: italic; font-weight: 500; }
+
+/* insider overview table: compact one-line cells, divider between buys and sells */
+table:has(#insiderPerf) th, table:has(#insiderPerf) td { padding: 11px 10px; white-space: nowrap; text-align: left; vertical-align: middle; }
+table:has(#insiderPerf) thead th:first-child, table:has(#insiderPerf) tbody td:first-child { padding-left: 24px; min-width: 250px; width: 250px; white-space: normal; }
+table:has(#insiderPerf) th[colspan] { text-align: center; }
+table:has(#insiderPerf) tr.group-head td { padding-top: 8px; padding-bottom: 8px; }
+table:has(#insiderPerf) tbody td:nth-child(7), table:has(#insiderPerf) tr.group-head td:nth-child(6), table:has(#insiderPerf) thead th:nth-child(3) { border-left: 1px solid var(--border); }
+table:has(#insiderPerf) td .role { display: block; margin-top: 3px; white-space: normal; }

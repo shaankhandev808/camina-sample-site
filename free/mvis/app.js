@@ -656,7 +656,7 @@ window.weakText = c => { const m = [], o = []; (c || []).forEach(x => { const k 
 
   /* --------------------- performance summary table render ------------------ */
   /* overview cell: dash when no trades of that kind, "Too new." when trades exist but none is old enough to measure */
-  const ovCell = (st, h) => st[h + '_avg'] != null ? `<td>${pctCell(st[h + '_avg'])} <span class="cohort-n">(${st[h + '_n']})</span></td>` : (st.n ? `<td><span class="na">${st.nd === st.n ? '—' : 'Too new.'}</span></td>` : '<td><span class="na">—</span></td>');
+  const ovCell = (st, h) => st[h + '_avg'] != null ? `<td style="white-space:nowrap">${pctCell(st[h + '_avg'])} <span class="cohort-n">(${st[h + '_n']})</span></td>` : (st.n ? `<td style="white-space:nowrap"><span class="na">${st.nd === st.n ? '—' : 'Too new.'}</span></td>` : '<td><span class="na">—</span></td>');
   function perfTable(tbodyId, rows, mode) {
     const tb = document.getElementById(tbodyId);
     if (!tb) return;
@@ -685,7 +685,7 @@ window.weakText = c => { const m = [], o = []; (c || []).forEach(x => { const k 
     const cell = (st, h) => {
       if (!st.n) return '<td class="muted">—</td>';
       if (!st[h + '_n']) return '<td class="muted">' + (st.nd === st.n ? '—' : 'Too new.') + '</td>';
-      return `<td>${pctCell(st[h + '_avg'])} <span class="cohort-n">(${st[h + '_n']})</span></td>`;
+      return `<td style="white-space:nowrap">${pctCell(st[h + '_avg'])} <span class="cohort-n">(${st[h + '_n']})</span></td>`;
     };
     const block = st => `<td class="num">${st.n || '—'}</td>` + H.map(h => cell(st, h)).join('');
     const have = [...new Set(buys.concat(sells).map(t => t.date.slice(0, 4)))].sort();
