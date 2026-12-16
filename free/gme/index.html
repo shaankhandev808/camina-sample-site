@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<!-- GME company page: insider transactions for GameStop Corp.. Figures computed from data/bundle.js. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GME — Insider Transactions</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%231D4ED8'/></svg>">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css?v=505">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand">camina.io</span>
+    <nav class="topnav">
+      <span class="nav-group">Company</span>
+      <a href="company.html" class="on" data-testid="link-company">GameStop Corp.</a>
+      <span class="nav-group">Executives</span>
+      <a href="cohen.html" data-testid="link-cohen">Ryan Cohen<br><em>President, CEO and Chairman</em></a>
+      <a href="moore.html" data-testid="link-moore">Daniel Moore<br><em>PFO and PAO</em></a>
+      <a href="robinson.html" data-testid="link-robinson">Mark Robinson<br><em>GC and Secretary</em></a>
+      <a href="patel.html" data-testid="link-patel">Nir Patel<br><em>Former COO</em></a>
+      <a href="saadehjajeh.html" data-testid="link-saadehjajeh">Diana Saadeh-Jajeh<br><em>Former CFO</em></a>
+      <a href="furlong.html" data-testid="link-furlong">Matt Furlong<br><em>Former CEO</em></a>
+      <span class="nav-group">Directors</span>
+      <a href="attal.html" data-testid="link-attal">Alan Attal</a>
+      <a href="cheng.html" data-testid="link-cheng">Larry Cheng</a>
+      <a href="grube.html" data-testid="link-grube">Jim Grube</a>
+      <a href="turner.html" data-testid="link-turner">Nat Turner</a>
+      <a href="xu.html" data-testid="link-xu">Yang Xu</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- hero -->
+  <div class="hero rise">
+    <div class="crumb">Consumer Discretionary / Specialty Retail · NYSE</div>
+    <h1>GameStop Corp. <span style="color:var(--text-faint);font-weight:500">GME</span></h1>
+    <div class="sub">Retailer of video games, consoles and collectibles.</div>
+  </div>
+
+  <!-- KPIs -->
+  <section>
+    <div class="kpi-stack rise rise-2">
+      <div class="kpi-box kpi-main"><div class="kpi-label">GME Close · <span id="kpi-date"></span></div><div class="kpi-value" id="kpi-close" data-testid="text-price"></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Transactions Record</h2>
+      <button class="upvote" data-testid="button-upvote-table" aria-label="upvote transactions table">▲ <span>0</span></button>
+    </div>
+    <div class="chart-box rise" style="margin-bottom:16px">
+      <div class="legend">
+        <span><i style="background:#111315"></i>GME close</span>
+        <span><b class="pos" style="font-size:12px">▲</b> Buy</span>
+        <span><b class="neg" style="font-size:12px">▼</b> Sell</span>
+        <span><b style="font-size:12px;color:#9AA0A6">▲▼</b> Awards, exercises, tax, gifts, other</span>
+      </div>
+      <canvas id="txChart" height="330"></canvas>
+    </div>
+    <div class="filters tx-bar" id="txFilters">
+      <button class="fbtn" data-f="all">All Transactions</button>
+      <button class="fbtn on" data-f="disc">Discretionary Trades</button>
+      <button class="fbtn" data-f="buy">Buys</button>
+      <button class="fbtn" data-f="sell">Sells</button>
+      <button class="fbtn" data-f="other">Grants / Tax / Other</button>
+    </div>
+    <div class="hint tx-note" style="font-size:12px">Forward %-change is measured close-to-close from the trade date.</div>
+    <div class="table-scroll" style="max-height:520px;overflow-y:auto">
+      <table>
+        <thead>
+          <tr><th>Insider</th><th>Date</th><th>Type</th><th>Shares</th><th>Price</th><th>Value</th><th>Owned after</th><th>+6 mo</th><th>+1 yr</th><th>+2 yr</th><th>+3 yr</th></tr>
+        </thead>
+        <tbody id="txTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>After previous insider trades, what did GME do next?</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">Grouped by trade year; (N) = number of trades old enough to measure each horizon. Results are averaged.</span>
+      <button class="upvote" data-testid="button-upvote-perf" aria-label="upvote performance">▲ <span>0</span></button>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>All insiders</th><th>Buy n</th><th>+6 mo</th><th>+1 yr</th><th>+2 yr</th><th>+3 yr</th><th>Sell n</th><th>+6 mo</th><th>+1 yr</th><th>+2 yr</th><th>+3 yr</th></tr>
+        </thead>
+        <tbody id="companyPerf"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Cluster Buys and Sells</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">A <em>cluster buy</em> consists of 3 or more executives buying within the same 6 week period. A <em>strong cluster buy</em> consists of 4 or more executives buying within the same 6 week period, including at least one C-suite officer (such as the CEO or CFO). Cluster buys are circled in blue, if present, while strong cluster buys are circled in bold blue.<br><br>A <em>cluster sell</em> consists of 3 or more executives selling within the same 6 week period. A <em>strong cluster sell</em> consists of 4 or more executives selling within the same 6 week period, including at least one C-suite officer (such as the CEO or CFO). Cluster sells are circled in red, if present, while strong cluster sells are circled in bold red.</span>
+    </div>
+    <div class="table-scroll" id="clusterBuys"></div>
+    <div class="table-scroll" id="clusterSells"></div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>GME Price vs. Insider Buy / Sell Levels<span class="info-i" tabindex="0" aria-label="About this section" data-testid="info-levels">i<span class="info-pop" role="tooltip">Camina uses machine learning to calculate buy- and sell- levels, with a dynamic rolling average as a fallback.</span></span></h2>
+      <span class="hint"><span class="pos">▲</span> Buys · <span class="neg">▼</span> Sells · Dashed lines: Buy/Sell Levels.</span>
+      <button class="upvote" data-testid="button-upvote-chart" aria-label="upvote chart">▲ <span>0</span></button>
+    </div>
+    <div class="chart-box rise rise-3">
+      <div class="legend">
+        <span><i style="background:#111315"></i>GME close</span>
+        <span><i style="background:#1D4ED8"></i>buy level</span>
+        <span><i style="background:#DC2626"></i>sell level</span>
+      </div>
+      <canvas id="priceChart" height="330" data-vix="1"></canvas>
+    </div>
+  </section>
+
+  <section>
+    <div class="ai-block rise">
+      <h3>AI Read</h3>
+      <p>Five cluster buys occurred in the last 5 years: Mar 21 to Mar 24, 2022 (3 executives, 3 trades, $10.8M at $25.48), Jun 9, 2023 (3 executives, 3 trades, $10.3M at $22.53), Apr 3 to Apr 10, 2025 (3 executives, 3 trades, $11.1M at $21.63), Jan 20 to Jan 23, 2026 (3 executives, 5 trades, $22.0M at $21.36) and Sep 8 to Oct 13, 2026 (a strong cluster buy by 5 executives, 10 trades, $99.2M at $23.37). The first three were followed by 1-year % changes of -26%, +9% and +4%, and the last two are too new to measure. One cluster sell occurred, Jul 5 to Jul 10, 2023 (3 executives, 4 trades, $3.0M at $22.64), followed by a 1-year % change of +6%.</p>
+      <p>Over the five years, the 31 buys totaled $154M and averaged $22.97 per share, and the 46 sells totaled $7M and averaged $21.75 per share. Ryan Cohen made 10 of the buys, worth $150M of the $154M total.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Insider Holdings Over Time</h2>
+      <span class="hint">Number of shares held by insiders (top) and combined dollar value of these shares (bottom), shown against the GME closing price.</span>
+      <button class="upvote" data-testid="button-upvote-group-holdings" aria-label="upvote combined holdings">▲ <span>0</span></button>
+    </div>
+    <div class="chart-box rise split">
+      <div class="legend"><span><i style="background:#111315"></i>Number of shares held by all insiders</span></div>
+      <div class="pane" style="height:210px"><canvas id="groupHoldingsChart" data-bar-after="splitV"></canvas></div>
+      <div class="legend" style="margin-top:14px"><span><i style="background:#1D4ED8"></i>Combined $ Value of Shares Held by All Insiders</span><span><i style="background:repeating-linear-gradient(90deg,#9AA0A6 0 6px,transparent 6px 10px)"></i>GME Price (right axis)</span></div>
+      <div class="pane" id="splitV" style="height:240px"><canvas id="groupValueChart" data-no-bar="1"></canvas></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Insider Holdings' Value vs. Cumulative Cash-Out</h2>
+      <span class="hint"><em>Cumulative Cash-Out</em> measures net dollars received by insiders from share transactions. Each sale adds its dollar value, and each purchase subtracts its dollar value. The total is drawn against the combined value of insider holdings. Every range begins at $0 on its first day.</span>
+    </div>
+    <div class="chart-box rise"><div class="legend"><span><i style="background:#1D4ED8"></i>Holdings Value ($)</span><span><i style="background:#DC2626"></i>Cumulative Cash-Out ($)</span><span><i style="background:repeating-linear-gradient(90deg,#9AA0A6 0 6px,transparent 6px 10px)"></i>GME Price</span></div>
+    <canvas id="groupCashoutChart" height="330"></canvas></div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Inflections</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">Camina algorithmically detects periods in which insiders accelerate their accumulation or disposal of shares; we call these <em>inflections</em>.</span>
+    </div>
+    <div class="chart-box rise">
+      <div class="legend"><span><i style="background:#111315"></i># shares held</span><span><i style="background:repeating-linear-gradient(90deg,#B8BDC3 0 6px,transparent 6px 10px)"></i>GME close</span></div>
+      <canvas id="inflectionChart" height="330"></canvas>
+    </div>
+  </section>
+
+  <section>
+    <div class="ai-block rise">
+      <h3>AI Read</h3>
+      <p>In dollar terms, combined insider holdings stood at $2.9B in December 2021 and reached a peak of $3.1B in April 2022. They fell 74% to a low of $781M in April 2024 and stood at $1.6B on December 14, 2026. The number of shares held by insiders changed little over the period, rising from 73.5M to 80.4M (+9%), so most of the movement in value came from the price.</p>
+      <p>Cumulative cash-out is negative for the entire period because insider buys exceeded insider sales. It reached -$11M by Mar 2022, -$21M by Jul 2023, -$32M by Jul 2025 and -$150M by Oct 2026, with the largest step coming from the Sep 8 to Oct 13, 2026 cluster buy.</p>
+      <p>Of the $1.6B in holdings at the end of the period, $1.47B came from shares held at the start, $135M from buys and $5M from awards. No inflections were detected in the period.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Insider Overview</h2>
+      <button class="upvote" data-testid="button-upvote-insiders" aria-label="upvote insider overview">▲ <span>0</span></button>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th rowspan="2">Insider</th><th colspan="5" style="text-align:center">Avg % change after their buys</th><th colspan="5" style="text-align:center">Avg % change after their sells</th></tr>
+          <tr class="group-head"><td>n</td><td>+6 mo</td><td>+1 yr</td><td>+2 yr</td><td>+3 yr</td><td>n</td><td>+6 mo</td><td>+1 yr</td><td>+2 yr</td><td>+3 yr</td></tr>
+        </thead>
+        <tbody id="insiderPerf"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Which insiders have bought weakness?</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">A <em>weakness buy</em> is an insider purchase made while the stock closed at least 5% below the 50DMA, 7% below the 100DMA, or 10% below the 200DMA, and/or while the RSI was below 40. These conditions are commonly regarded as technical signs of weakness in a stock. If an insider has bought during a period of elevated volatility, marked by the VIX equaling or exceeding 25 on the day, that is noted as well.</span>
+      <button class="upvote" data-testid="button-upvote-weak" aria-label="upvote weakness">▲ <span>0</span></button>
+    </div>
+    <div class="grid cards-3" id="weakCards"></div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Which insiders have sold strength?</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">A <em>strength sell</em> is an insider sale made while the RSI was 65 or above. This condition is commonly regarded as a technical sign of strength in a stock.</span>
+          <button class="upvote" data-testid="button-upvote-strength" aria-label="upvote strength">▲ <span>0</span></button>
+    </div>
+    <div class="grid cards-3" id="strengthCards"></div>
+  </section>
+
+  <section>
+    <div class="ai-block rise">
+      <h3>AI Read</h3>
+      <p>The Insider Overview lists 11 insiders, 9 of whom made trades. Alan Attal made 8 buys, Larry Cheng 10, Ryan Cohen 10, Jim Grube 2 and Nat Turner 1. Daniel Moore made 18 sells, Mark Robinson 24, Nir Patel 2 and Diana Saadeh-Jajeh 2. Yang Xu and Matt Furlong made no buys or sells. The average 1-year % change after buys was +2% for Attal, +14% for Cheng, -1% for Cohen and -11% for Grube, and Turner&rsquo;s buy is too new to measure. After sells it was +30% for Moore, +22% for Robinson, +7% for Patel and -7% for Saadeh-Jajeh.</p>
+      <p>Four insiders bought weakness. Cohen made 4 weakness buys out of 10 ($42M), Cheng 7 out of 10 ($1.9M), Attal 5 out of 8 ($1.2M) and Grube 2 out of 2 ($328K). Two insiders sold strength: Robinson made 3 strength sells out of 24 ($224K) and Moore 2 out of 18 ($597K).</p>
+      <p>Three weakness buys were made while the VIX was at or above 25: Cohen and Cheng on Apr 3, 2025 (VIX at 30) and Attal on Apr 10, 2025 (VIX at 41).</p>
+    </div>
+  </section>
+
+</div>
+
+<script>window.__CASH_PRICE=1</script>
+<script src="chart.umd.min.js"></script>
+<script src="data/bundle.js"></script>
+<script src="app.js?v=505"></script>
+<script src="page-company.js?v=505d"></script>
+<script src="page-source-company.js?v=4"></script>
+</body>
+</html>

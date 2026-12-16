@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<!-- Edward Frank — executive page (Rocket Lab Corporation, RKLB). Figures computed from data/bundle.js. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edward Frank — Director | RKLB</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%231D4ED8'/></svg>">
+<link rel="preload" href="fonts/SourceCodePro-latin-5.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/SchibstedGrotesk-latin-3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Commissioner-latin-1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css?v=506">
+</head>
+<body data-key="FRANK EDWARD" data-name="Edward Frank" data-short="Frank">
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand">camina.io</span>
+    <nav class="topnav">
+      <span class="nav-group">Company</span>
+      <a href="company.html" data-testid="link-company">Rocket Lab Corporation</a>
+      <span class="nav-group">Executives</span>
+      <a href="beck.html" data-testid="link-beck">Peter Beck<br><em>CEO, Director</em></a>
+      <a href="clevenger.html" data-testid="link-clevenger">Marvin Clevenger<br><em>President, Rocket Lab USA</em></a>
+      <a href="spice.html" data-testid="link-spice">Adam Spice<br><em>CFO</em></a>
+      <a href="ricupati.html" data-testid="link-ricupati">Agostino Ricupati<br><em>VP, Corporate Controller and CAO</em></a>
+      <a href="klein.html" data-testid="link-klein">Frank Klein<br><em>Chief Operations Officer</em></a>
+      <a href="kampani.html" data-testid="link-kampani">Arjun Kampani<br><em>SVP and GC</em></a>
+      <a href="odonnell.html" data-testid="link-odonnell">Shaun O'Donnell<br><em>Former EVP - Global Operations</em></a>
+      <span class="nav-group">Directors</span>
+      <a href="armagno.html" data-testid="link-armagno">Nina Armagno</a>
+      <a href="frank.html" class="on" data-testid="link-frank">Edward Frank</a>
+      <a href="ocko.html" data-testid="link-ocko">Matthew Ocko</a>
+      <a href="olson.html" data-testid="link-olson">Jon Olson</a>
+      <a href="possenriede.html" data-testid="link-possenriede">Kenneth Possenriede</a>
+      <a href="saintil.html" data-testid="link-saintil">Merline Saintil</a>
+      <a href="slusky.html" data-testid="link-slusky">Alexander Slusky</a>
+      <a href="griffin.html" data-testid="link-griffin">Michael Griffin</a>
+      <a href="strohband.html" data-testid="link-strohband">Sven Strohband</a>
+      <a href="cowan.html" data-testid="link-cowan">David Cowan</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- hero -->
+  <div class="hero rise">
+    <div class="crumb">Industrials / Aerospace &amp; Defense · Nasdaq</div>
+    <h1>Edward Frank<span class="tag" style="display:table;margin:8px 0 0 -8px">Director</span></h1>
+  </div>
+
+  <!-- KPIs -->
+
+  <!-- transactions -->
+  <section>
+    <div class="sec-head">
+      <h2>Transactions Record</h2>
+      <button class="upvote" data-testid="button-upvote-table" aria-label="upvote transactions table">▲ <span>0</span></button>
+    </div>
+    <div class="chart-box rise" style="margin-bottom:16px">
+      <div class="legend">
+        <span><i style="background:#111315"></i>RKLB close</span>
+        <span><b class="pos" style="font-size:12px">▲</b> Buy</span>
+        <span><b class="neg" style="font-size:12px">▼</b> Sell</span>
+        <span><b style="font-size:12px;color:#9AA0A6">▲▼</b> Awards, exercises, tax, gifts, other</span>
+      </div>
+      <canvas id="txChart" height="330"></canvas>
+    </div>
+    <div class="filters tx-bar" id="txFilters">
+      <button class="fbtn" data-f="all">All Transactions</button>
+      <button class="fbtn on" data-f="disc">Discretionary Trades</button>
+      <button class="fbtn" data-f="buy">Buys</button>
+      <button class="fbtn" data-f="sell">Sells</button>
+      <button class="fbtn" data-f="other">Grants / Tax / Other</button>
+    </div>
+    <div class="hint tx-note" style="font-size:12px">Forward %-change is measured close-to-close from the trade date.</div>
+    <div class="table-scroll" style="max-height:520px;overflow-y:auto">
+      <table>
+        <thead>
+          <tr><th>Date</th><th>Type</th><th>Shares</th><th>Price</th><th>Value</th><th>Owned after<br>($ Value)</th><th>+6 mo</th><th>+1 yr</th><th>+2 yr</th><th>+3 yr</th></tr>
+        </thead>
+        <tbody id="txTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>After a Frank trade, what did RKLB do next?</h2>
+      <span class="hint">Grouped by trade year. N = number of trades old enough to measure at each horizon.</span>
+      <button class="upvote" data-testid="button-upvote-perf" aria-label="upvote performance">▲ <span>0</span></button>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Edward Frank</th><th>n</th><th>+6 mo</th><th>+1 yr</th><th>+2 yr</th><th>+3 yr</th><th>n</th><th>+6 mo</th><th>+1 yr</th><th>+2 yr</th><th>+3 yr</th></tr>
+          <tr class="group-head"><td></td><td colspan="5">after his buys</td><td colspan="5">after his sells</td></tr>
+        </thead>
+        <tbody id="execPerf"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>RKLB Price vs. Insider Buy/Sell Levels<span class="info-i" tabindex="0" aria-label="About this section" data-testid="info-levels">i<span class="info-pop" role="tooltip">Camina uses machine learning to calculate buy- and sell- levels, with a dynamic rolling average as a fallback.</span></span></h2>
+      <span class="hint"><span style="color:#1D4ED8">▲</span> Buys · <span style="color:#DC2626">▼</span> Sells · Dashed lines: Buy/Sell Levels.</span>
+      <button class="upvote" data-testid="button-upvote-chart" aria-label="upvote chart">▲ <span>0</span></button>
+    </div>
+    <div class="chart-box rise rise-3">
+      <div class="legend">
+        <span><i style="background:#111315"></i>RKLB close</span>
+        <span><i style="background:#1D4ED8"></i>buy level</span>
+        <span><i style="background:#DC2626"></i>sell level</span>
+      </div>
+      <canvas id="priceChart" height="330"></canvas>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Frank&rsquo;s Holdings Over Time</h2>
+      <span class="hint">Shares held by Edward Frank (top) and dollar value (bottom), shown against the RKLB closing price.</span>
+      <button class="upvote" data-testid="button-upvote-holdings" aria-label="upvote holdings">▲ <span>0</span></button>
+    </div>
+    <div class="chart-box rise split">
+      <div class="legend"><span><i style="background:#111315"></i>Number of shares held by Edward Frank</span></div>
+      <div class="pane" style="height:210px"><canvas id="holdingsChart" data-bar-after="splitV"></canvas></div>
+      <div class="legend" style="margin-top:14px"><span><i style="background:#1D4ED8"></i>$ Value of Shares Held by Edward Frank</span><span><i style="background:repeating-linear-gradient(90deg,#9AA0A6 0 6px,transparent 6px 10px)"></i>RKLB Price (right axis)</span></div>
+      <div class="pane" id="splitV" style="height:240px"><canvas id="holdingsValueChart" data-no-bar="1"></canvas></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Inflections</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">Camina algorithmically detects periods in which insiders accelerate their accumulation or disposal of shares; we call these <em>inflections</em>. The chart below depicts any inflections detected in the RKLB holdings of Edward Frank, if any.</span>
+    </div>
+    <div class="chart-box rise">
+      <div class="legend"><span><i style="background:#111315"></i># shares held</span><span><i style="background:repeating-linear-gradient(90deg,#B8BDC3 0 6px,transparent 6px 10px)"></i>RKLB close</span></div>
+      <canvas id="inflectionChart" height="330"></canvas>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Has Frank bought weakness?</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">A <em>weakness buy</em> is an insider purchase made while the stock closed at least 5% below the 50DMA, 7% below the 100DMA, or 10% below the 200DMA, and/or while the RSI was below 40. These conditions are commonly regarded as technical signs of weakness in a stock. If an insider has bought during a period of elevated volatility, marked by the VIX equaling or exceeding 25 on the day, that is noted as well.</span>
+      <button class="upvote" data-testid="button-upvote-weak" aria-label="upvote weakness">▲ <span>0</span></button>
+    </div>
+    <div class="grid cards-3" id="weakCards"></div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Has Frank sold strength?</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">A <em>strength sell</em> is an insider sale made while the RSI was 65 or above. This condition is commonly regarded as a technical sign of strength in a stock.</span>
+          <button class="upvote" data-testid="button-upvote-strength" aria-label="upvote strength">▲ <span>0</span></button>
+    </div>
+    <div class="grid cards-3" id="strengthCards"></div>
+  </section>
+
+  
+  <section class="bio-sec" style="max-width:720px">
+    <div class="sec-head">
+      <h2>Executive Biography</h2>
+    </div>
+    <div class="bio-box" style="font-style:italic;background:var(--panel);border:1px solid var(--border);border-top:0;border-radius:0 0 4px 4px;padding:6px 24px 22px;font-size:15px;line-height:1.75">Edward Frank is Executive Chair of Gradient Technologies, an identity and access management cybersecurity startup. Previously, he co-founded Cloud Parity Inc., a voice-of-the-customer startup in the San Francisco Bay Area (2013). From 2009 through 2013, he served as Vice President of Macintosh Hardware Systems Engineering at Apple, Inc. leading development of four generations of Macintosh laptop and desktop products. Before Apple, Frank was Corporate Vice President of Research and Development at Broadcom, overseeing engineering execution and contributing to corporate strategy and intellectual property.</div>
+  </section>
+
+
+</div>
+
+
+<script src="chart.umd.min.js"></script>
+<script src="data/bundle.js"></script>
+<script src="app.js?v=506"></script>
+<script src="page-exec.js?v=506dl"></script>
+<script src="page-source.js?v=14"></script>
+</body>
+</html>

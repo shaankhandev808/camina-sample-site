@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<!-- BB company page: insider transactions for BlackBerry Limited. Figures computed from data/bundle.js. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BB — Insider Transactions</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%231D4ED8'/></svg>">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css?v=505">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand">camina.io</span>
+    <nav class="topnav">
+      <span class="nav-group">Company</span>
+      <a href="company.html" class="on" data-testid="link-company">BlackBerry Limited</a>
+      <span class="nav-group">Executives</span>
+      <a href="giamatteo.html" data-testid="link-giamatteo">John Giamatteo<br><em>CEO and President, Director</em></a>
+      <a href="wall.html" data-testid="link-wall">John Wall<br><em>President, QNX</em></a>
+      <a href="eriksson.html" data-testid="link-eriksson">Mattias Eriksson<br><em>President of IoT</em></a>
+      <a href="foote.html" data-testid="link-foote">Tim Foote<br><em>CFO</em></a>
+      <a href="armstrongowen.html" data-testid="link-armstrongowen">Jennifer Armstrong-Owen<br><em>SVP and CPO</em></a>
+      <a href="kurtz.html" data-testid="link-kurtz">Philip Kurtz<br><em>CLO and Corporate Secretary</em></a>
+      <a href="chai.html" data-testid="link-chai">Jay Chai<br><em>Former SVP and CAO</em></a>
+      <a href="dickman.html" data-testid="link-dickman">Marjorie Dickman<br><em>Former Chief Government Affairs and Public Policy Officer</em></a>
+      <a href="rai.html" data-testid="link-rai">Steve Rai<br><em>Former CFO</em></a>
+      <a href="whiteivy.html" data-testid="link-whiteivy">Nita White-Ivy<br><em>Former CHRO</em></a>
+      <a href="chen.html" data-testid="link-chen">John Chen<br><em>Former Executive Chairman and CEO</em></a>
+      <a href="ho.html" data-testid="link-ho">Billy Ho<br><em>Former EVP, Enterprise Products and Value-Added Solutions</em></a>
+      <a href="wilson.html" data-testid="link-wilson">Mark Wilson<br><em>Former CMO</em></a>
+      <a href="cook.html" data-testid="link-cook">Randall Cook<br><em>Former CLO and Corporate Secretary</em></a>
+      <span class="nav-group">Directors</span>
+      <a href="chaikof.html" data-testid="link-chaikof">David Chaikof</a>
+      <a href="brace.html" data-testid="link-brace">Philip Brace</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- hero -->
+  <div class="hero rise">
+    <div class="crumb">Technology / Software · NYSE</div>
+    <h1>BlackBerry Limited <span style="color:var(--text-faint);font-weight:500">BB</span></h1>
+    <div class="sub">Software provider for secure communications and embedded automotive systems. Information current as of Dec 14, 2026.</div>
+  </div>
+
+  <!-- KPIs -->
+  <section>
+    <div class="kpi-stack rise rise-2">
+      <div class="kpi-box kpi-main"><div class="kpi-label">BB Close · <span id="kpi-date"></span></div><div class="kpi-value" id="kpi-close" data-testid="text-price"></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Transactions Record</h2>
+      <button class="upvote" data-testid="button-upvote-table" aria-label="upvote transactions table">▲ <span>0</span></button>
+    </div>
+    <div class="chart-box rise" style="margin-bottom:16px">
+      <div class="legend">
+        <span><i style="background:#111315"></i>BB close</span>
+        <span><b class="pos" style="font-size:12px">▲</b> Buy</span>
+        <span><b class="neg" style="font-size:12px">▼</b> Sell</span>
+        <span><b style="font-size:12px;color:#9AA0A6">▲▼</b> Awards, exercises, tax, gifts, other</span>
+      </div>
+      <canvas id="txChart" height="330"></canvas>
+    </div>
+    <div class="filters tx-bar" id="txFilters">
+      <button class="fbtn" data-f="all">All Transactions</button>
+      <button class="fbtn on" data-f="disc">Discretionary Trades</button>
+      <button class="fbtn" data-f="buy">Buys</button>
+      <button class="fbtn" data-f="sell">Sells</button>
+      <button class="fbtn" data-f="other">Grants / Tax / Other</button>
+    </div>
+    <div class="hint tx-note" style="font-size:12px">Forward %-change is measured close-to-close from the trade date.</div>
+    <div class="table-scroll" style="max-height:520px;overflow-y:auto">
+      <table>
+        <thead>
+          <tr><th>Insider</th><th>Date</th><th>Type</th><th>Shares</th><th>Price</th><th>Value</th><th>Owned after</th><th>+6 mo</th><th>+1 yr</th><th>+2 yr</th><th>+3 yr</th></tr>
+        </thead>
+        <tbody id="txTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>After previous insider trades, what did BB do next?</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">Grouped by trade year; (N) = number of trades old enough to measure each horizon. Results are averaged.</span>
+      <button class="upvote" data-testid="button-upvote-perf" aria-label="upvote performance">▲ <span>0</span></button>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>All insiders</th><th>Buy n</th><th>+6 mo</th><th>+1 yr</th><th>+2 yr</th><th>+3 yr</th><th>Sell n</th><th>+6 mo</th><th>+1 yr</th><th>+2 yr</th><th>+3 yr</th></tr>
+        </thead>
+        <tbody id="companyPerf"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Cluster Buys and Sells</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">A <em>cluster buy</em> consists of 3 or more executives buying within the same 6 week period. A <em>strong cluster buy</em> consists of 4 or more executives buying within the same 6 week period, including at least one C-suite officer (such as the CEO or CFO). Cluster buys are circled in blue, if present, while strong cluster buys are circled in bold blue.<br><br>A <em>cluster sell</em> consists of 3 or more executives selling within the same 6 week period. A <em>strong cluster sell</em> consists of 4 or more executives selling within the same 6 week period, including at least one C-suite officer (such as the CEO or CFO). Cluster sells are circled in red, if present, while strong cluster sells are circled in bold red.</span>
+    </div>
+    <div class="table-scroll" id="clusterBuys"></div>
+    <div class="table-scroll" id="clusterSells"></div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>BB Price vs. Insider Buy / Sell Levels<span class="info-i" tabindex="0" aria-label="About this section" data-testid="info-levels">i<span class="info-pop" role="tooltip">Camina uses machine learning to calculate buy- and sell- levels, with a dynamic rolling average as a fallback.</span></span></h2>
+      <span class="hint"><span class="pos">▲</span> Buys · <span class="neg">▼</span> Sells · Dashed lines: Buy/Sell Levels.</span>
+      <button class="upvote" data-testid="button-upvote-chart" aria-label="upvote chart">▲ <span>0</span></button>
+    </div>
+    <div class="chart-box rise rise-3">
+      <div class="legend">
+        <span><i style="background:#111315"></i>BB close</span>
+        <span><i style="background:#1D4ED8"></i>buy level</span>
+        <span><i style="background:#DC2626"></i>sell level</span>
+      </div>
+      <canvas id="priceChart" height="330" data-vix="1"></canvas>
+    </div>
+  </section>
+
+  <section>
+    <div class="ai-block rise">
+      <h3>AI Read</h3>
+      <p>Nine cluster sells occurred in the last 5 years: Dec 21, 2021 (a strong cluster sell by 6 executives, 6 trades, $209K at $8.76), Sep 26 to Nov 3, 2022 (a strong cluster sell by 6 executives, 6 trades, $2.6M at $4.34), Jan 2 to Jan 24, 2025 (a strong cluster sell by 6 executives, 18 trades, $1.2M at $3.83), Jun 24 to Jul 2, 2025 (a strong cluster sell by 5 executives, 6 trades, $268K at $4.58), Sep 28 to Oct 2, 2025 (a strong cluster sell by 5 executives, 6 trades, $424K at $4.78), Jan 2 to Jan 6, 2026 (a strong cluster sell by 4 executives, 6 trades, $1.4M at $3.84), Apr 2 to Apr 4, 2026 (a strong cluster sell by 4 executives, 6 trades, $260K at $3.56), Jul 2 to Jul 14, 2026 (a strong cluster sell by 4 executives, 10 trades, $4.4M at $11.28) and Sep 30 to Oct 22, 2026 (a strong cluster sell by 5 executives, 13 trades, $3.5M at $9.06). The 1-year % change after the cluster sells was -59%, -4%, -1%, +165% and +95%, with 4 too new to measure.</p>
+      <p>Over the five years, the 2 buys totaled $139K and averaged $3.46 per share, and the 117 sells totaled $18.1M and averaged $5.44 per share.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Insider Holdings Over Time</h2>
+      <span class="hint">Number of shares held by insiders (top) and combined dollar value of these shares (bottom), shown against the BB closing price.</span>
+      <button class="upvote" data-testid="button-upvote-group-holdings" aria-label="upvote combined holdings">▲ <span>0</span></button>
+    </div>
+    <div class="chart-box rise split">
+      <div class="legend"><span><i style="background:#111315"></i>Number of shares held by all insiders</span></div>
+      <div class="pane" style="height:210px"><canvas id="groupHoldingsChart" data-bar-after="splitV"></canvas></div>
+      <div class="legend" style="margin-top:14px"><span><i style="background:#1D4ED8"></i>Combined $ Value of Shares Held by All Insiders</span><span><i style="background:repeating-linear-gradient(90deg,#9AA0A6 0 6px,transparent 6px 10px)"></i>BB Price (right axis)</span></div>
+      <div class="pane" id="splitV" style="height:240px"><canvas id="groupValueChart" data-no-bar="1"></canvas></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Insider Holdings' Value vs. Cumulative Cash-Out</h2>
+      <span class="hint"><em>Cumulative Cash-Out</em> measures net dollars received by insiders from share transactions. Each sale adds its dollar value, and each purchase subtracts its dollar value. The total is drawn against the combined value of insider holdings. Every range begins at $0 on its first day.</span>
+    </div>
+    <div class="chart-box rise"><div class="legend"><span><i style="background:#1D4ED8"></i>Holdings Value ($)</span><span><i style="background:#DC2626"></i>Cumulative Cash-Out ($)</span><span><i style="background:repeating-linear-gradient(90deg,#9AA0A6 0 6px,transparent 6px 10px)"></i>BB Price</span></div>
+    <canvas id="groupCashoutChart" height="330"></canvas></div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Inflections</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">Camina algorithmically detects periods in which insiders accelerate their accumulation or disposal of shares; we call these <em>inflections</em>.</span>
+    </div>
+    <div class="chart-box rise">
+      <div class="legend"><span><i style="background:#111315"></i># shares held</span><span><i style="background:repeating-linear-gradient(90deg,#B8BDC3 0 6px,transparent 6px 10px)"></i>BB close</span></div>
+      <canvas id="inflectionChart" height="330"></canvas>
+    </div>
+  </section>
+
+  <section>
+    <div class="ai-block rise">
+      <h3>AI Read</h3>
+      <p>In dollar terms, combined insider holdings stood at $169K in Dec 2021, reached a peak of $17.7M in Jul 2026, fell 51% to a low of $8.7M in Nov 2026 and stood at $11.9M on Dec 14, 2026. The number of shares held by insiders rose from 19K to 1.1M.</p>
+      <p>Cumulative cash-out is positive for the entire period because insider sales exceeded insider buys. It stood at $12.1M on Dec 14, 2026.</p>
+      <p>At the end of the period, 1% of holdings value came from shares held at the start and 99% from option exercises. One inflection was detected: a downturn on Jun 28, 2026.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Insider Overview</h2>
+      <button class="upvote" data-testid="button-upvote-insiders" aria-label="upvote insider overview">▲ <span>0</span></button>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th rowspan="2">Insider</th><th colspan="5" style="text-align:center">Avg % change after their buys</th><th colspan="5" style="text-align:center">Avg % change after their sells</th></tr>
+          <tr class="group-head"><td>n</td><td>+6 mo</td><td>+1 yr</td><td>+2 yr</td><td>+3 yr</td><td>n</td><td>+6 mo</td><td>+1 yr</td><td>+2 yr</td><td>+3 yr</td></tr>
+        </thead>
+        <tbody id="insiderPerf"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Which insiders have bought weakness?</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">A <em>weakness buy</em> is an insider purchase made while the stock closed at least 5% below the 50DMA, 7% below the 100DMA, or 10% below the 200DMA, and/or while the RSI was below 40. These conditions are commonly regarded as technical signs of weakness in a stock. If an insider has bought during a period of elevated volatility, marked by the VIX equaling or exceeding 25 on the day, that is noted as well.</span>
+      <button class="upvote" data-testid="button-upvote-weak" aria-label="upvote weakness">▲ <span>0</span></button>
+    </div>
+    <div class="grid cards-3" id="weakCards"></div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Which insiders have sold strength?</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">A <em>strength sell</em> is an insider sale made while the RSI was 65 or above. This condition is commonly regarded as a technical sign of strength in a stock.</span>
+          <button class="upvote" data-testid="button-upvote-strength" aria-label="upvote strength">▲ <span>0</span></button>
+    </div>
+    <div class="grid cards-3" id="strengthCards"></div>
+  </section>
+
+  <section>
+    <div class="ai-block rise">
+      <h3>AI Read</h3>
+      <p>The Insider Overview lists 16 insiders, 16 of whom made trades. Chaikof made 1 buy and Brace 1. Kurtz made 21 sells, Giamatteo 18, Foote 16, Dickman 12, Eriksson 11, Armstrong-Owen 10, Rai 8, White-Ivy 5, Chai 4, Ho 4, Wilson 4, Chen 2, Wall 1 and Cook 1. The average 1-year % change after buys was +26% for Brace, and the buy by Chaikof is too new to measure. The average 1-year % change after sells was +37% for Kurtz, +17% for Giamatteo, -15% for Dickman, +66% for Eriksson, -14% for Rai, -18% for White-Ivy, -23% for Ho, -23% for Wilson, -6% for Chen and -60% for Cook, and the sells by Foote, Armstrong-Owen, Chai and Wall are too new to measure.</p>
+      <p>Two insiders bought weakness. Chaikof made 1 weakness buy out of 1 ($41K) and Brace 1 out of 1 ($98K). Seven insiders sold strength: Kurtz made 3 strength sells out of 21 ($311K), Giamatteo 3 out of 18 ($1.0M), Foote 3 out of 16 ($329K), Dickman 3 out of 12 ($174K), Eriksson 2 out of 11 ($104K), Armstrong-Owen 1 out of 10 ($29K) and Chai 2 out of 4 ($20K).</p>
+      <p>No weakness buys were made while the VIX was at or above 25.</p>
+    </div>
+  </section>
+
+</div>
+
+<script>window.__CASH_PRICE=1</script>
+<script src="chart.umd.min.js"></script>
+<script src="data/bundle.js"></script>
+<script src="app.js?v=505"></script>
+<script src="page-company.js?v=506d"></script>
+<script src="page-source-company.js?v=4"></script>
+</body>
+</html>

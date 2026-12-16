@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<!-- SLS company page: insider transactions for SELLAS Life Sciences Group, Inc.. Figures computed from data/bundle.js. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLS — Insider Transactions</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%231D4ED8'/></svg>">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css?v=505">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand">camina.io</span>
+    <nav class="topnav">
+      <span class="nav-group">Company</span>
+      <a href="company.html" class="on" data-testid="link-company">SELLAS Life Sciences Group, Inc.</a>
+      <span class="nav-group">Executives</span>
+      <a href="stergiou.html" data-testid="link-stergiou">Angelos Stergiou<br><em>President and CEO, Director</em></a>
+      <a href="burns.html" data-testid="link-burns">John Burns<br><em>CFO</em></a>
+      <a href="cicic.html" data-testid="link-cicic">Dragan Cicic<br><em>SVP, Chief Development Officer</em></a>
+      <a href="francomano.html" data-testid="link-francomano">Robert Francomano<br><em>Former CCO</em></a>
+      <a href="wood.html" data-testid="link-wood">Barbara Wood<br><em>Former EVP, GC and Corporate Secretary</em></a>
+      <span class="nav-group">Directors</span>
+      <a href="kalin.html" data-testid="link-kalin">Katherine Kalin</a>
+      <a href="nostrand.html" data-testid="link-nostrand">Robert Van Nostrand</a>
+      <a href="scheinberg.html" data-testid="link-scheinberg">David Scheinberg</a>
+      <a href="varian.html" data-testid="link-varian">John Varian</a>
+      <a href="wasman.html" data-testid="link-wasman">Jane Wasman</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- hero -->
+  <div class="hero rise">
+    <div class="crumb">Health Care / Biotechnology · Nasdaq</div>
+    <h1>SELLAS Life Sciences Group, Inc. <span style="color:var(--text-faint);font-weight:500">SLS</span></h1>
+    <div class="sub">Clinical-stage biopharmaceutical company developing cancer immunotherapies.</div>
+  </div>
+
+  <!-- KPIs -->
+  <section>
+    <div class="kpi-stack rise rise-2">
+      <div class="kpi-box kpi-main"><div class="kpi-label">SLS Close · <span id="kpi-date"></span></div><div class="kpi-value" id="kpi-close" data-testid="text-price"></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Transactions Record</h2>
+      <button class="upvote" data-testid="button-upvote-table" aria-label="upvote transactions table">▲ <span>0</span></button>
+    </div>
+    <div class="chart-box rise" style="margin-bottom:16px">
+      <div class="legend">
+        <span><i style="background:#111315"></i>SLS close</span>
+        <span><b class="pos" style="font-size:12px">▲</b> Buy</span>
+        <span><b class="neg" style="font-size:12px">▼</b> Sell</span>
+        <span><b style="font-size:12px;color:#9AA0A6">▲▼</b> Awards, exercises, tax, gifts, other</span>
+      </div>
+      <canvas id="txChart" height="330"></canvas>
+    </div>
+    <div class="filters tx-bar" id="txFilters">
+      <button class="fbtn" data-f="all">All Transactions</button>
+      <button class="fbtn on" data-f="disc">Discretionary Trades</button>
+      <button class="fbtn" data-f="buy">Buys</button>
+      <button class="fbtn" data-f="sell">Sells</button>
+      <button class="fbtn" data-f="other">Grants / Tax / Other</button>
+    </div>
+    <div class="hint tx-note" style="font-size:12px">Forward %-change is measured close-to-close from the trade date.</div>
+    <div class="table-scroll" style="max-height:520px;overflow-y:auto">
+      <table>
+        <thead>
+          <tr><th>Insider</th><th>Date</th><th>Type</th><th>Shares</th><th>Price</th><th>Value</th><th>Owned after</th><th>+6 mo</th><th>+1 yr</th><th>+2 yr</th><th>+3 yr</th></tr>
+        </thead>
+        <tbody id="txTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>After previous insider trades, what did SLS do next?</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">Grouped by trade year; (N) = number of trades old enough to measure each horizon. Results are averaged.</span>
+      <button class="upvote" data-testid="button-upvote-perf" aria-label="upvote performance">▲ <span>0</span></button>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>All insiders</th><th>Buy n</th><th>+6 mo</th><th>+1 yr</th><th>+2 yr</th><th>+3 yr</th><th>Sell n</th><th>+6 mo</th><th>+1 yr</th><th>+2 yr</th><th>+3 yr</th></tr>
+        </thead>
+        <tbody id="companyPerf"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Cluster Buys and Sells</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">A <em>cluster buy</em> consists of 3 or more executives buying within the same 6 week period. A <em>strong cluster buy</em> consists of 4 or more executives buying within the same 6 week period, including at least one C-suite officer (such as the CEO or CFO). Cluster buys are circled in blue, if present, while strong cluster buys are circled in bold blue.<br><br>A <em>cluster sell</em> consists of 3 or more executives selling within the same 6 week period. A <em>strong cluster sell</em> consists of 4 or more executives selling within the same 6 week period, including at least one C-suite officer (such as the CEO or CFO). Cluster sells are circled in red, if present, while strong cluster sells are circled in bold red.</span>
+    </div>
+    <div class="table-scroll" id="clusterBuys"></div>
+    <div class="table-scroll" id="clusterSells"></div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>SLS Price vs. Insider Buy / Sell Levels<span class="info-i" tabindex="0" aria-label="About this section" data-testid="info-levels">i<span class="info-pop" role="tooltip">Camina uses machine learning to calculate buy- and sell- levels, with a dynamic rolling average as a fallback.</span></span></h2>
+      <span class="hint"><span class="pos">▲</span> Buys · <span class="neg">▼</span> Sells · Dashed lines: Buy/Sell Levels.</span>
+      <button class="upvote" data-testid="button-upvote-chart" aria-label="upvote chart">▲ <span>0</span></button>
+    </div>
+    <div class="chart-box rise rise-3">
+      <div class="legend">
+        <span><i style="background:#111315"></i>SLS close</span>
+        <span><i style="background:#1D4ED8"></i>buy level</span>
+        <span><i style="background:#DC2626"></i>sell level</span>
+      </div>
+      <canvas id="priceChart" height="330" data-vix="1"></canvas>
+    </div>
+  </section>
+
+  <section>
+    <div class="ai-block rise">
+      <h3>AI Read</h3>
+      <p>One cluster buy occurred in the last 5 years: May 22 to Jun 12, 2025 (3 executives, 3 trades, $85K at $1.69). The 1-year % change after the cluster buy was +384%. Two cluster sells occurred in the last 5 years: Dec 5, 2022 (3 executives, 3 trades, $26K at $2.60) and Nov 18 to Dec 10, 2026 (a strong cluster sell by 6 executives, 11 trades, $7.1M at $16.34). The 1-year % change after the cluster sells was -54%, with 1 too new to measure.</p>
+      <p>Over the five years, the 4 buys totaled $185K and averaged $1.63 per share, and the 14 sells totaled $7.1M and averaged $16.04 per share.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Insider Holdings Over Time</h2>
+      <span class="hint">Number of shares held by insiders (top) and combined dollar value of these shares (bottom), shown against the SLS closing price.</span>
+      <button class="upvote" data-testid="button-upvote-group-holdings" aria-label="upvote combined holdings">▲ <span>0</span></button>
+    </div>
+    <div class="chart-box rise split">
+      <div class="legend"><span><i style="background:#111315"></i>Number of shares held by all insiders</span></div>
+      <div class="pane" style="height:210px"><canvas id="groupHoldingsChart" data-bar-after="splitV"></canvas></div>
+      <div class="legend" style="margin-top:14px"><span><i style="background:#1D4ED8"></i>Combined $ Value of Shares Held by All Insiders</span><span><i style="background:repeating-linear-gradient(90deg,#9AA0A6 0 6px,transparent 6px 10px)"></i>SLS Price (right axis)</span></div>
+      <div class="pane" id="splitV" style="height:240px"><canvas id="groupValueChart" data-no-bar="1"></canvas></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Insider Holdings' Value vs. Cumulative Cash-Out</h2>
+      <span class="hint"><em>Cumulative Cash-Out</em> measures net dollars received by insiders from share transactions. Each sale adds its dollar value, and each purchase subtracts its dollar value. The total is drawn against the combined value of insider holdings. Every range begins at $0 on its first day.</span>
+    </div>
+    <div class="chart-box rise"><div class="legend"><span><i style="background:#1D4ED8"></i>Holdings Value ($)</span><span><i style="background:#DC2626"></i>Cumulative Cash-Out ($)</span><span><i style="background:repeating-linear-gradient(90deg,#9AA0A6 0 6px,transparent 6px 10px)"></i>SLS Price</span></div>
+    <canvas id="groupCashoutChart" height="330"></canvas></div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Inflections</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">Camina algorithmically detects periods in which insiders accelerate their accumulation or disposal of shares; we call these <em>inflections</em>.</span>
+    </div>
+    <div class="chart-box rise">
+      <div class="legend"><span><i style="background:#111315"></i># shares held</span><span><i style="background:repeating-linear-gradient(90deg,#B8BDC3 0 6px,transparent 6px 10px)"></i>SLS close</span></div>
+      <canvas id="inflectionChart" height="330"></canvas>
+    </div>
+  </section>
+
+  <section>
+    <div class="ai-block rise">
+      <h3>AI Read</h3>
+      <p>In dollar terms, combined insider holdings stood at $3.0M in Dec 2021, reached a peak of $54.2M in Dec 2026 and fell 20% to $43.4M on Dec 14, 2026. The number of shares held by insiders rose from 461K to 3.1M.</p>
+      <p>Cumulative cash-out ranged from -$165K in Nov 2025 to $7.0M in Dec 2026 and stood at $7.0M on Dec 14, 2026.</p>
+      <p>At the end of the period, 4% of holdings value came from shares held at the start, 93% from awards and 3% from buys. Three inflections were detected: a downturn on Nov 19, 2025, an upturn on Dec 21, 2025 and a downturn on Nov 15, 2026.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Insider Overview</h2>
+      <button class="upvote" data-testid="button-upvote-insiders" aria-label="upvote insider overview">▲ <span>0</span></button>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th rowspan="2">Insider</th><th colspan="5" style="text-align:center">Avg % change after their buys</th><th colspan="5" style="text-align:center">Avg % change after their sells</th></tr>
+          <tr class="group-head"><td>n</td><td>+6 mo</td><td>+1 yr</td><td>+2 yr</td><td>+3 yr</td><td>n</td><td>+6 mo</td><td>+1 yr</td><td>+2 yr</td><td>+3 yr</td></tr>
+        </thead>
+        <tbody id="insiderPerf"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Which insiders have bought weakness?</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">A <em>weakness buy</em> is an insider purchase made while the stock closed at least 5% below the 50DMA, 7% below the 100DMA, or 10% below the 200DMA, and/or while the RSI was below 40. These conditions are commonly regarded as technical signs of weakness in a stock. If an insider has bought during a period of elevated volatility, marked by the VIX equaling or exceeding 25 on the day, that is noted as well.</span>
+      <button class="upvote" data-testid="button-upvote-weak" aria-label="upvote weakness">▲ <span>0</span></button>
+    </div>
+    <div class="grid cards-3" id="weakCards"></div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Which insiders have sold strength?</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">A <em>strength sell</em> is an insider sale made while the RSI was 65 or above. This condition is commonly regarded as a technical sign of strength in a stock.</span>
+          <button class="upvote" data-testid="button-upvote-strength" aria-label="upvote strength">▲ <span>0</span></button>
+    </div>
+    <div class="grid cards-3" id="strengthCards"></div>
+  </section>
+
+  <section>
+    <div class="ai-block rise">
+      <h3>AI Read</h3>
+      <p>The Insider Overview lists 10 insiders, 9 of whom made trades. Nostrand made 1 buy, Kalin 2 and Wasman 1. Scheinberg made 3 sells, Burns 3, Stergiou 3, Nostrand 1, Cicic 2, Varian 1 and Wood 1. Francomano made no buys or sells. The buys by Nostrand, Kalin and Wasman are too new to measure. The average 1-year % change after sells was -53% for Burns, -53% for Stergiou and -53% for Wood, and the sells by Scheinberg, Nostrand, Cicic and Varian are too new to measure.</p>
+      <p>One insider bought weakness. Kalin made 1 weakness buy out of 2 ($101K). Six insiders sold strength: Scheinberg made 3 strength sells out of 3 ($338K), Burns 1 out of 3 ($73K), Stergiou 1 out of 3 ($510K), Nostrand 1 out of 1 ($203K), Cicic 1 out of 2 ($133K) and Varian 1 out of 1 ($203K).</p>
+      <p>No weakness buys were made while the VIX was at or above 25.</p>
+    </div>
+  </section>
+
+</div>
+
+<script>window.__CASH_PRICE=1</script>
+<script src="chart.umd.min.js"></script>
+<script src="data/bundle.js"></script>
+<script src="app.js?v=505"></script>
+<script src="page-company.js?v=505d"></script>
+<script src="page-source-company.js?v=4"></script>
+</body>
+</html>
