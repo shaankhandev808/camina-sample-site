@@ -16,7 +16,7 @@ const mkTx = f => {
   else if (f === 'kneen' || f === 'ceo') list = allTx.filter(t => t.name_key.startsWith(D.CEO_KEY || 'KNEEN'));
   else if (f === 'other') list = allTx.filter(t => t.kind !== 'buy' && t.kind !== 'sell');
   else list = allTx;
-  U.tradesTable('txTable', list, { names: true });
+  U.tradesTable('txTable', list, { names: true, stack: true });
 };
 mkTx('disc');
 document.getElementById("txFilters").addEventListener('click', e => {

@@ -236,6 +236,7 @@ footer .wrap { display: flex; justify-content: space-between; font-family: var(-
 
 /* year-cohort performance table */
 td.muted { color: var(--text-faint); font-family: var(--mono); font-size: 11px; }
+td:has(.cohort-n) { white-space: nowrap; }
 .cohort-n { color: var(--text-faint); font-family: var(--mono); font-size: 11px; }
 tr.cohort-total td { border-top: 2px solid var(--border); font-weight: 600; }
 table.cohort-table td, table.cohort-table th { padding-left: 7px; padding-right: 7px; white-space: nowrap; }

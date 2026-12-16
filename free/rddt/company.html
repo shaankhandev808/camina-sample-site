@@ -7,7 +7,7 @@
 <title>RDDT — Insider Transactions</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%231D4ED8'/></svg>">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=505">
+<link rel="stylesheet" href="styles.css?v=506">
 </head>
 <body>
 
@@ -78,7 +78,7 @@
     <div class="table-scroll" style="max-height:520px;overflow-y:auto">
       <table>
         <thead>
-          <tr><th>Insider</th><th>Date</th><th>Type</th><th>Shares</th><th>Price</th><th>Value</th><th>Owned after</th><th>+6 mo</th><th>+1 yr</th><th>+2 yr</th><th>+3 yr</th></tr>
+          <tr><th>Insider</th><th>Date</th><th>Type</th><th>Shares</th><th>Price</th><th>Value</th><th>Owned after<br>($ Value)</th><th>+6 mo</th><th>+1 yr</th><th>+2 yr</th><th>+3 yr</th></tr>
         </thead>
         <tbody id="txTable"></tbody>
       </table>
@@ -181,6 +181,7 @@
   <section>
     <div class="sec-head">
       <h2>Insider Overview</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">(N) = number of trades old enough to measure each horizon.</span>
       <button class="upvote" data-testid="button-upvote-insiders" aria-label="upvote insider overview">▲ <span>0</span></button>
     </div>
     <div class="table-scroll">
@@ -226,8 +227,8 @@
 <script>window.__CASH_PRICE=1</script>
 <script src="chart.umd.min.js"></script>
 <script src="data/bundle.js"></script>
-<script src="app.js?v=524"></script>
-<script src="page-company.js?v=523"></script>
+<script src="app.js?v=525"></script>
+<script src="page-company.js?v=526"></script>
 <script src="page-source-company.js?v=4"></script>
 </body>
 </html>
