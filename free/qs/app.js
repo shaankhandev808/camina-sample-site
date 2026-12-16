@@ -235,19 +235,22 @@ window.weakText = c => { const m = [], o = []; (c || []).forEach(x => { const k 
 
 
   /* -------- inflection detection: label each point Rising / Falling / Flat, drop small moves, join short pauses -------- */
-  function detectInflections(labels, hs) {
+  function detectCore(labels, hs, wide) {
     const P = []; labels.forEach((l, i) => { if (hs[i] != null) P.push([new Date(l + 'T00:00:00Z').getTime() / 864e5, hs[i], l]); });
     const n = P.length, lab = [];
+    /* range of the series, so a small % move on a very large holding is judged by how it looks on the chart's own scale */
+    let mxv = -Infinity, mnv = Infinity; P.forEach(p => { mxv = Math.max(mxv, p[1]); mnv = Math.min(mnv, p[1]); }); const RG = Math.max(mxv - mnv, 1e-9);
     for (let t = 0; t < n; t++) {
       let k = t; while (k > 0 && P[t][0] - P[k][0] < 14) k--;
       const w = Math.max((P[t][0] - P[k][0]) / 7, 1);
       const sl = (P[t][1] - P[k][1]) / w / P[t][1] * 100;
-      lab.push(sl > 0.4 ? 'R' : sl < -0.4 ? 'F' : 'S');
+      const sr = (P[t][1] - P[k][1]) / w / RG * 100;
+      lab.push((sl > 0.4 || (wide && sr > 0.3)) ? 'R' : (sl < -0.4 || (wide && sr < -0.3)) ? 'F' : 'S');
     }
     const runs = a => { const r = []; a.forEach((l, i) => { if (r.length && r[r.length - 1][0] === l) r[r.length - 1][2] = i; else r.push([l, i, i]); }); return r; };
-    const net = r => (P[r[2]][1] - P[r[1]][1]) / P[r[1]][1] * 100;
+    const net = r => (P[r[2]][1] - P[r[1]][1]) / P[r[1]][1] * 100, netR = r => (P[r[2]][1] - P[r[1]][1]) / RG * 100;
     const lab2 = lab.slice();
-    runs(lab).forEach(r => { if (r[0] !== 'S' && Math.abs(net(r)) < 3) for (let i = r[1]; i <= r[2]; i++) lab2[i] = 'S'; });
+    runs(lab).forEach(r => { if (r[0] !== 'S' && Math.abs(net(r)) < 3 && (!wide || Math.abs(netR(r)) < 6)) for (let i = r[1]; i <= r[2]; i++) lab2[i] = 'S'; });
     const R = runs(lab2);
     for (let k = 1; k < R.length - 1;) {
       const a = R[k - 1], b = R[k], c = R[k + 1];
@@ -260,6 +263,20 @@ window.weakText = c => { const m = [], o = []; (c || []).forEach(x => { const k 
     out.state = st;
     const mv = R.filter(r => r[0] !== 'S');
     for (let k = 0; k < mv.length - 1; k++) if (mv[k][0] !== mv[k + 1][0]) out.push({ date: P[mv[k + 1][1]][2], kind: (mv[k][0] === 'F' && mv[k + 1][0] === 'R') ? 'Upturn' : (mv[k][0] === 'R' && mv[k + 1][0] === 'F') ? 'Downturn' : NM[mv[k][0]] + ' to ' + NM[mv[k + 1][0]], shares: P[mv[k + 1][1]][1] });
+    return out;
+  }
+
+  /* Inflections: the standard pass (slope and net change measured against the holding itself) is kept as is.
+     A second pass also measures slope and net change against the size of the chart's own range, so reversals
+     that are small next to a very large holding but clear on the chart are listed too. A second-pass inflection
+     is added only when no standard one falls within 45 days of it. */
+  function detectInflections(labels, hs) {
+    const A = detectCore(labels, hs, false), B = detectCore(labels, hs, true);
+    const day = d => new Date(d + 'T00:00:00Z').getTime() / 864e5;
+    const extra = B.filter(b => !A.some(a => Math.abs(day(a.date) - day(b.date)) <= 45));
+    if (!extra.length) return A;
+    const out = A.concat(extra).sort((x, y) => x.date.localeCompare(y.date));
+    out.state = B.state;
     return out;
   }
 
@@ -671,7 +688,9 @@ window.weakText = c => { const m = [], o = []; (c || []).forEach(x => { const k 
       return `<td>${pctCell(st[h + '_avg'])} <span class="cohort-n">(${st[h + '_n']})</span></td>`;
     };
     const block = st => `<td class="num">${st.n || '—'}</td>` + H.map(h => cell(st, h)).join('');
-    const years = [...new Set(buys.concat(sells).map(t => t.date.slice(0, 4)))].sort().reverse();
+    const have = [...new Set(buys.concat(sells).map(t => t.date.slice(0, 4)))].sort();
+    /* every calendar year between the first and last trade year gets a row, including years with no trades */
+    const years = []; if (have.length) for (let y = +have[have.length - 1]; y >= +have[0]; y--) years.push(String(y));
     const row = (label, b, s, cls) => `<tr${cls ? ` class="${cls}"` : ''}><td class="name">${label}</td>${block(perfStats(b))}${block(perfStats(s))}</tr>`;
     tb.innerHTML = years.length
       ? years.map(y => row(y, buys.filter(t => t.date.startsWith(y)), sells.filter(t => t.date.startsWith(y)))).join('') + (years.length > 1 ? row('All years', buys, sells, 'cohort-total') : '')
