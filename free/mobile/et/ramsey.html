@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<!-- Matthew Ramsey — sample executive page (Energy Transfer LP, ET). Same layout as robotti.html (the standard); figures computed from data/bundle.js. -->
+<html lang="en">
+<head>
+<script>(function(){var m=(Math.min(screen.width,screen.height)<=768&&navigator.maxTouchPoints>0)||/Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent);if(!m&&location.pathname.indexOf("/free/mobile/")>-1)location.replace(location.pathname.replace("/free/mobile/","/free/desktop/")+location.search+location.hash);})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matthew Ramsey — Director | ET</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%231D4ED8'/></svg>">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css?v=510">
+<link rel="stylesheet" href="mobile.css?v=21">
+</head>
+<body data-key="RAMSEY MATTHEW" data-name="Matthew Ramsey" data-short="Ramsey">
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand">camina.io</span>
+    <nav class="topnav">
+      <span class="nav-group">Company</span>
+      <a href="company.html" data-testid="link-company">Energy Transfer</a>
+      <span class="nav-group">Executives</span>
+      <a href="warren.html" data-testid="link-warren">Kelcy Warren<br><em>Executive Chairman</em></a>
+      <a href="long.html" class="on" data-testid="link-long">Matthew Ramsey<br><em>Co-CEO</em></a>
+      <a href="mccrea.html" data-testid="link-mccrea">Marshall McCrea III<br><em>Co-CEO</em></a>
+      <a href="bramhall.html" data-testid="link-bramhall">Dylan Bramhall<br><em>Group CFO</em></a>
+      <a href="wright.html" data-testid="link-wright">James Wright, Jr.<br><em>General Counsel</em></a>
+      <a href="mcilwain.html" data-testid="link-mcilwain">Gregory McIlwain<br><em>EVP, Operations</em></a>
+      <a href="sturrock.html" data-testid="link-sturrock">Troy Sturrock<br><em>Controller</em></a>
+      <a href="whitehurst.html" data-testid="link-whitehurst">Bradford Whitehurst<br><em>Former EVP, Tax</em></a>
+      <a href="mason.html" data-testid="link-mason">Thomas Mason<br><em>Former EVP, LNG</em></a>
+      <span class="nav-group">Directors</span>
+      <a href="perry.html" data-testid="link-perry">James (Rick) Perry</a>
+      <a href="anderson.html" data-testid="link-anderson">Steven Anderson</a>
+      <a href="grimm.html" data-testid="link-grimm">Michael Grimm</a>
+      <a href="mcreynolds.html" data-testid="link-mcreynolds">John McReynolds</a>
+      <a href="ramsey.html" data-testid="link-ramsey">Matthew Ramsey</a>
+      <a href="brannon.html" data-testid="link-brannon">Richard Brannon</a>
+      <a href="washburne.html" data-testid="link-washburne">Ray Washburne</a>
+      <a href="davis.html" data-testid="link-davis">Ray Davis</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- hero -->
+  <div class="hero rise">
+    <div class="crumb"><a href="#" data-nav="sector">Energy</a> / <a href="#" data-nav="industry">Oil &amp; Gas Midstream</a> / <a href="company.html" data-nav="company">Energy Transfer LP</a></div>
+    <h1>Matthew Ramsey<span class="tag" style="display:table;margin:8px 0 0 -8px">Director</span></h1>
+  </div>
+
+  <!-- KPIs -->
+
+  <!-- transactions -->
+  <section>
+    <div class="sec-head">
+      <h2>Transactions Record</h2>
+      <button class="upvote" data-testid="button-upvote-table" aria-label="upvote transactions table">▲ <span>0</span></button>
+    </div>
+    <div class="chart-box rise" style="margin-bottom:16px">
+      <div class="legend">
+        <span><i style="background:#111315"></i>ET close</span>
+        <span><b class="pos" style="font-size:12px">▲</b> Buy</span>
+        <span><b class="neg" style="font-size:12px">▼</b> Sell</span>
+        <span><b style="font-size:12px;color:#9AA0A6">▲▼</b> Awards, exercises, tax, gifts, other</span>
+      </div>
+      <canvas id="txChart" height="330"></canvas>
+    </div>
+    <div class="filters tx-bar" id="txFilters">
+      <button class="fbtn" data-f="all">All Transactions</button>
+      <button class="fbtn on" data-f="disc">Discretionary</button>
+      <button class="fbtn" data-f="buy">Buys</button>
+      <button class="fbtn" data-f="sell">Sells</button>
+      <button class="fbtn" data-f="other">Grants / Tax / Other</button>
+    </div>
+    <div class="hint tx-note" style="font-size:12px">Forward %-change is measured close-to-close from the trade date.</div>
+    <div class="table-scroll" style="max-height:520px;overflow-y:auto">
+      <table>
+        <thead>
+          <tr><th>Date</th><th>Type</th><th>Units</th><th>Price</th><th>Value</th><th>Owned after</th><th>+6 mo</th><th>+1 yr</th><th>+2 yr</th><th>+3 yr</th></tr>
+        </thead>
+        <tbody id="txTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>After a Ramsey trade, what did ET do next?</h2>
+      <span class="hint">Grouped by trade year. N = number of trades old enough to measure at each horizon.</span>
+      <button class="upvote" data-testid="button-upvote-perf" aria-label="upvote performance">▲ <span>0</span></button>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Matthew Ramsey</th><th>n</th><th>+6 mo</th><th>+1 yr</th><th>+2 yr</th><th>+3 yr</th><th>n</th><th>+6 mo</th><th>+1 yr</th><th>+2 yr</th><th>+3 yr</th></tr>
+          <tr class="group-head"><td></td><td colspan="5">after his buys</td><td colspan="5">after his sells</td></tr>
+        </thead>
+        <tbody id="execPerf"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>ET Price vs. Insider Buy/Sell Levels<span class="info-i" tabindex="0" aria-label="About this section" data-testid="info-levels">i<span class="info-pop" role="tooltip">Camina uses machine learning to calculate buy- and sell- levels, with a dynamic rolling average as a fallback.</span></span></h2>
+      <span class="hint"><span style="color:#1D4ED8">▲</span> Buys · <span style="color:#DC2626">▼</span> Sells · Dashed lines: Buy/Sell Levels.</span>
+      <button class="upvote" data-testid="button-upvote-chart" aria-label="upvote chart">▲ <span>0</span></button>
+    </div>
+    <div class="chart-box rise rise-3">
+      <div class="legend">
+        <span><i style="background:#111315"></i>ET close</span>
+        <span><i style="background:#1D4ED8"></i>buy level</span>
+        <span><i style="background:#DC2626"></i>sell level</span>
+      </div>
+      <canvas id="priceChart" height="330"></canvas>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Ramsey&rsquo;s Holdings Over Time</h2>
+      <span class="hint">Units held by Matthew Ramsey (top) and dollar value (bottom), shown against the ET closing price.</span>
+      <button class="upvote" data-testid="button-upvote-holdings" aria-label="upvote holdings">▲ <span>0</span></button>
+    </div>
+    <div class="chart-box rise split">
+      <div class="legend"><span><i style="background:#111315"></i>Number of units held by Matthew Ramsey</span></div>
+      <div class="pane" style="height:210px"><canvas id="holdingsChart" data-bar-after="splitV"></canvas></div>
+      <div class="legend" style="margin-top:14px"><span><i style="background:#1D4ED8"></i>$ Value of Units Held by Matthew Ramsey</span><span><i style="background:repeating-linear-gradient(90deg,#9AA0A6 0 6px,transparent 6px 10px)"></i>ET Price (right axis)</span></div>
+      <div class="pane" id="splitV" style="height:240px"><canvas id="holdingsValueChart" data-no-bar="1"></canvas></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Inflections</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">Camina algorithmically detects periods in which insiders accelerate their accumulation or disposal of shares; we call these <em>inflections</em>. The chart below depicts any inflections detected in the ET holdings of Matthew Ramsey, if any.</span>
+    </div>
+    <div class="chart-box rise">
+      <div class="legend"><span><i style="background:#111315"></i># units held</span><span><i style="background:repeating-linear-gradient(90deg,#B8BDC3 0 6px,transparent 6px 10px)"></i>ET close</span></div>
+      <canvas id="inflectionChart" height="330"></canvas>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Has Ramsey bought weakness?</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">A <em>weakness buy</em> is an insider purchase made while the stock closed at least 5% below the 50DMA, 7% below the 100DMA, or 10% below the 200DMA, and/or while the RSI was below 40. These conditions are commonly regarded as technical signs of weakness in a stock. If an insider has bought during a period of elevated volatility, marked by the VIX equaling or exceeding 25 on the day, that is noted as well.</span>
+      <button class="upvote" data-testid="button-upvote-weak" aria-label="upvote weakness">▲ <span>0</span></button>
+    </div>
+    <div class="grid cards-3" id="weakCards"></div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Has Ramsey sold strength?</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">A <em>strength sell</em> is an insider sale made while the RSI was 65 or above. This condition is commonly regarded as a technical sign of strength in a stock.</span>
+          <button class="upvote" data-testid="button-upvote-strength" aria-label="upvote strength">▲ <span>0</span></button>
+    </div>
+    <div class="grid cards-3" id="strengthCards"></div>
+  </section>
+
+  <section class="comp-dir">
+    <div class="sec-head">
+      <h2>Director Compensation</h2>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Year</th><th>Paid in cash</th><th>Stock awards</th><th>All other</th><th>Total</th></tr>
+        </thead>
+        <tbody><tr><td class="num">2025</td><td class="num">$100,000</td><td class="num">$125,000</td><td class="num">—</td><td class="num" style="font-weight:650">$225,000</td></tr><tr><td class="num">2024</td><td class="num">$100,000</td><td class="num">$152,950</td><td class="num">—</td><td class="num" style="font-weight:650">$252,950</td></tr><tr><td class="num">2023</td><td class="num">$100,000</td><td class="num">$137,162</td><td class="num">—</td><td class="num" style="font-weight:650">$237,162</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="bio-sec" style="max-width:720px">
+    <div class="sec-head">
+      <h2>Executive Biography</h2>
+    </div>
+    <div class="bio-box" style="font-style:italic;background:var(--panel);border:1px solid var(--border);border-top:0;border-radius:0 0 4px 4px;padding:6px 24px 22px;font-size:15px;line-height:1.75">Matt Ramsey was appointed a director of Energy Transfer&rsquo;s general partner in July 2012 and has served on the audit committee since October 2025. He was Chief Operating Officer of the general partner from October 2018 until his retirement in April 2022, and President and Chief Operating Officer of the general partner of Energy Transfer Operating from November 2015 until its merger into Energy Transfer in April 2021. He was President, Chief Operating Officer and Chairman of the general partner of PennTex Midstream Partners from November 2016 to July 2017, chairman of Sunoco LP&rsquo;s board from April 2015 to March 2022, and a director of USA Compression Partners from April 2018 to March 2022. He was President of RPM Exploration and a director of RSP Permian. He is a Trustee of the Southwestern Medical Foundation and a former Chairman of the University of Texas Chancellor&rsquo;s Council. He holds a B.B.A. in marketing from the University of Texas at Austin and a J.D. from South Texas College of Law.</div>
+  </section>
+
+
+</div>
+
+
+<script src="chart.umd.min.js"></script>
+<script src="data/bundle.js?v=507"></script>
+<script src="app.js?v=540"></script>
+<script src="page-exec.js?v=507z"></script>
+<script src="page-source.js?v=14"></script>
+<script src="mobile.js?v=13"></script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<!-- Kenneth Traub — sample executive page (Tidewater Inc., TDW). Same layout as robotti.html (the standard); figures computed from data/bundle.js. -->
+<html lang="en">
+<head>
+<script>(function(){var m=(Math.min(screen.width,screen.height)<=768&&navigator.maxTouchPoints>0)||/Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent);if(!m&&location.pathname.indexOf("/free/mobile/")>-1)location.replace(location.pathname.replace("/free/mobile/","/free/desktop/")+location.search+location.hash);})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kenneth Traub — Director | TDW</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%231D4ED8'/></svg>">
+<link rel="preload" href="fonts/SourceCodePro-latin-5.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/SchibstedGrotesk-latin-3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Commissioner-latin-1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css?v=506">
+<link rel="stylesheet" href="mobile.css?v=6">
+</head>
+<body data-key="TRAUB KENNETH" data-name="Kenneth Traub" data-short="Traub">
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand">camina.io</span>
+    <nav class="topnav">
+      <span class="nav-group">Company</span>
+      <a href="company.html" data-testid="link-company">Tidewater, Inc.</a>
+      <span class="nav-group">Executives</span>
+      <a href="kneen.html" data-testid="link-ceo">Quintin Kneen<br><em>CEO</em></a>
+      <a href="rubio.html" data-testid="link-rubio">Samuel Rubio<br><em>CFO</em></a>
+      <a href="hudson.html" data-testid="link-hudson">Daniel Hudson<br><em>CLO</em></a>
+      <a href="middleton.html" data-testid="link-middleton">Piers Middleton<br><em>COO</em></a>
+      <a href="darling.html" data-testid="link-darling">David Darling<br><em>Former COO</em></a>
+      <a href="anderson.html" data-testid="link-anderson">Darron Anderson<br><em>SVP</em></a>
+      <span class="nav-group">Directors</span>
+      <a href="robotti.html" data-testid="link-robotti">Robert Robotti</a>
+      <a href="traub.html" class="on" data-testid="link-traub">Kenneth Traub</a>
+      <a href="raspino.html" data-testid="link-raspino">Louis Raspino</a>
+      <a href="fagerstal.html" data-testid="link-fagerstal">Dick Fagerstal</a>
+      <a href="zabrocky.html" data-testid="link-zabrocky">Lois Zabrocky</a>
+      <a href="cougle.html" data-testid="link-cougle">Melissa Cougle</a>
+      <a href="rigdon.html" data-testid="link-rigdon">Larry Rigdon</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- hero -->
+  <div class="hero rise">
+    <div class="crumb"><a href="#" data-nav="sector">Energy</a> / <a href="#" data-nav="industry">Oil &amp; Gas Equipment &amp; Services</a> / <a href="company.html" data-nav="company">Tidewater Inc.</a></div>
+    <h1>Kenneth Traub<span class="tag" style="display:table;margin:8px 0 0 -8px">Director</span></h1>
+  </div>
+
+  <!-- KPIs -->
+
+  <!-- transactions -->
+  <section>
+    <div class="sec-head">
+      <h2>Transactions Record</h2>
+      <button class="upvote" data-testid="button-upvote-table" aria-label="upvote transactions table">▲ <span>0</span></button>
+    </div>
+    <div class="chart-box rise" style="margin-bottom:16px">
+      <div class="legend">
+        <span><i style="background:#111315"></i>TDW close</span>
+        <span><b class="pos" style="font-size:12px">▲</b> Buy</span>
+        <span><b class="neg" style="font-size:12px">▼</b> Sell</span>
+        <span><b style="font-size:12px;color:#9AA0A6">▲▼</b> Awards, exercises, tax, gifts, other</span>
+      </div>
+      <canvas id="txChart" height="330"></canvas>
+    </div>
+    <div class="filters tx-bar" id="txFilters">
+      <button class="fbtn" data-f="all">All Transactions</button>
+      <button class="fbtn on" data-f="disc">Discretionary Trades</button>
+      <button class="fbtn" data-f="buy">Buys</button>
+      <button class="fbtn" data-f="sell">Sells</button>
+      <button class="fbtn" data-f="other">Grants / Tax / Other</button>
+    </div>
+    <div class="hint tx-note" style="font-size:12px">Forward %-change is measured close-to-close from the trade date.</div>
+    <div class="table-scroll" style="max-height:520px;overflow-y:auto">
+      <table>
+        <thead>
+          <tr><th>Date</th><th>Type</th><th>Shares</th><th>Price</th><th>Value</th><th>Owned after<br>($ Value)</th><th>+6 mo</th><th>+1 yr</th><th>+2 yr</th><th>+3 yr</th></tr>
+        </thead>
+        <tbody id="txTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>After a Traub trade, what did TDW do next?</h2>
+      <span class="hint">Grouped by trade year. N = number of trades old enough to measure at each horizon.</span>
+      <button class="upvote" data-testid="button-upvote-perf" aria-label="upvote performance">▲ <span>0</span></button>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Kenneth Traub</th><th>n</th><th>+6 mo</th><th>+1 yr</th><th>+2 yr</th><th>+3 yr</th><th>n</th><th>+6 mo</th><th>+1 yr</th><th>+2 yr</th><th>+3 yr</th></tr>
+          <tr class="group-head"><td></td><td colspan="5">after his buys</td><td colspan="5">after his sells</td></tr>
+        </thead>
+        <tbody id="execPerf"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>TDW Price vs. Insider Buy/Sell Levels<span class="info-i" tabindex="0" aria-label="About this section" data-testid="info-levels">i<span class="info-pop" role="tooltip">Camina uses machine learning to calculate buy- and sell- levels, with a dynamic rolling average as a fallback.</span></span></h2>
+      <span class="hint"><span style="color:#1D4ED8">▲</span> Buys · <span style="color:#DC2626">▼</span> Sells · Dashed lines: Buy/Sell Levels.</span>
+      <button class="upvote" data-testid="button-upvote-chart" aria-label="upvote chart">▲ <span>0</span></button>
+    </div>
+    <div class="chart-box rise rise-3">
+      <div class="legend">
+        <span><i style="background:#111315"></i>TDW close</span>
+        <span><i style="background:#1D4ED8"></i>buy level</span>
+        <span><i style="background:#DC2626"></i>sell level</span>
+      </div>
+      <canvas id="priceChart" height="330"></canvas>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Traub&rsquo;s Holdings Over Time</h2>
+      <span class="hint">Shares held by Kenneth Traub (top) and dollar value (bottom), shown against the TDW closing price.</span>
+      <button class="upvote" data-testid="button-upvote-holdings" aria-label="upvote holdings">▲ <span>0</span></button>
+    </div>
+    <div class="chart-box rise split">
+      <div class="legend"><span><i style="background:#111315"></i>Number of shares held by Kenneth Traub</span></div>
+      <div class="pane" style="height:210px"><canvas id="holdingsChart" data-bar-after="splitV"></canvas></div>
+      <div class="legend" style="margin-top:14px"><span><i style="background:#1D4ED8"></i>$ Value of Shares Held by Kenneth Traub</span><span><i style="background:repeating-linear-gradient(90deg,#9AA0A6 0 6px,transparent 6px 10px)"></i>TDW Price (right axis)</span></div>
+      <div class="pane" id="splitV" style="height:240px"><canvas id="holdingsValueChart" data-no-bar="1"></canvas></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Inflections</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">Camina algorithmically detects periods in which insiders accelerate their accumulation or disposal of shares; we call these <em>inflections</em>. The chart below depicts any inflections detected in the TDW holdings of Kenneth Traub, if any.</span>
+    </div>
+    <div class="chart-box rise">
+      <div class="legend"><span><i style="background:#111315"></i># shares held</span><span><i style="background:repeating-linear-gradient(90deg,#B8BDC3 0 6px,transparent 6px 10px)"></i>TDW close</span></div>
+      <canvas id="inflectionChart" height="330"></canvas>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Has Traub bought weakness?</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">A <em>weakness buy</em> is an insider purchase made while the stock closed at least 5% below the 50DMA, 7% below the 100DMA, or 10% below the 200DMA, and/or while the RSI was below 40. These conditions are commonly regarded as technical signs of weakness in a stock. If an insider has bought during a period of elevated volatility, marked by the VIX equaling or exceeding 25 on the day, that is noted as well.</span>
+      <button class="upvote" data-testid="button-upvote-weak" aria-label="upvote weakness">▲ <span>0</span></button>
+    </div>
+    <div class="grid cards-3" id="weakCards"></div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Has Traub sold strength?</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">A <em>strength sell</em> is an insider sale made while the RSI was 65 or above. This condition is commonly regarded as a technical sign of strength in a stock.</span>
+          <button class="upvote" data-testid="button-upvote-strength" aria-label="upvote strength">▲ <span>0</span></button>
+    </div>
+    <div class="grid cards-3" id="strengthCards"></div>
+  </section>
+
+  <section class="comp-dir" style="width:720px">
+    <div class="sec-head">
+      <h2>Director Compensation</h2>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Year</th><th>Paid in cash</th><th>Stock awards</th><th>All other</th><th>Total</th></tr>
+        </thead>
+        <tbody><tr><td class="num">2025</td><td class="num">$140,000</td><td class="num">$124,959</td><td class="num">$12,327</td><td class="num" style="font-weight:650">$277,286</td></tr><tr><td class="num">2024</td><td class="num">$136,250</td><td class="num">$124,944</td><td class="num">$10,638</td><td class="num" style="font-weight:650">$271,832</td></tr><tr><td class="num">2023</td><td class="num">$96,500</td><td class="num">$124,959</td><td class="num">$35,922</td><td class="num" style="font-weight:650">$257,380</td></tr><tr><td class="num">2022</td><td class="num">$57,906</td><td class="num">$168,982</td><td class="num">—</td><td class="num" style="font-weight:650">$216,888</td></tr><tr><td class="num">2021</td><td class="num">$57,813</td><td class="num">$158,092</td><td class="num">—</td><td class="num" style="font-weight:650">$215,905</td></tr><tr><td class="num">2020</td><td class="num">$52,813</td><td class="num">$168,750</td><td class="num">—</td><td class="num" style="font-weight:650">$221,563</td></tr><tr><td class="num">2019</td><td class="num">$47,813</td><td class="num">$168,750</td><td class="num">—</td><td class="num" style="font-weight:650">$216,563</td></tr><tr><td class="num">2018</td><td class="num">$6,107</td><td class="num">$80,463</td><td class="num">—</td><td class="num" style="font-weight:650">$86,570</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="bio-sec" style="max-width:720px">
+    <div class="sec-head">
+      <h2>Executive Biography</h2>
+    </div>
+    <div class="bio-box" style="font-style:italic;background:var(--panel);border:1px solid var(--border);border-top:0;border-radius:0 0 4px 4px;padding:6px 24px 22px;font-size:15px;line-height:1.75">Kenneth Traub has sat on Tidewater&rsquo;s board since November 2018. He is President, Chief Executive Officer and Chairman of Comtech Telecommunications, where he joined the board in October 2024, became Executive Chairman in November 2024 and took the chief executive role in January 2025. He has been Managing Partner of Delta Value Group since 2019 and of Delta Value Advisors since 2020, and was Managing Partner of Raging Capital Management from December 2015 to January 2019. From 2009 through 2015 he was President and Chief Executive Officer of Ethos Management, and from 1999 until its acquisition by JDS Uniphase in 2008 he held the same roles at American Bank Note Holographics. His board service includes Edgio, GulfMark from November 2017 until its combination with Tidewater in November 2018, MIPS Technologies from 2011 to 2013, iPass from 2009 to 2013, Xyratex in 2013 and 2014, and Vitesse Semiconductor from 2013 to 2015.</div>
+  </section>
+
+
+</div>
+
+
+<script src="chart.umd.min.js"></script>
+<script src="data/bundle.js"></script>
+<script src="data/eps.js?v=506"></script>
+<script src="app.js?v=524"></script>
+<script src="page-exec.js?v=507z"></script>
+<script src="page-source.js?v=14"></script>
+<script src="mobile.js?v=4"></script>
+</body>
+</html>
