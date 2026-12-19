@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<!-- NVDA company page: insider transactions for NVIDIA Corporation. Figures computed from data/bundle.js. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NVDA — Insider Transactions</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%231D4ED8'/></svg>">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css?v=528">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand">camina.io</span>
+    <nav class="topnav">
+      <span class="nav-group">Company</span>
+      <a href="company.html" class="on" data-testid="link-company">NVIDIA Corporation</a>
+      <span class="nav-group">Executives</span>
+      <a href="huang.html" data-testid="link-huang">Jensen Huang<br><em>President and CEO, Director</em></a>
+      <a href="kress.html" data-testid="link-kress">Colette Kress<br><em>EVP and CFO</em></a>
+      <a href="parker.html" data-testid="link-parker">Nicholas Parker<br><em>CCO</em></a>
+      <a href="teter.html" data-testid="link-teter">Timothy Teter<br><em>EVP, GC and Sec</em></a>
+      <a href="puri.html" data-testid="link-puri">Ajay Puri<br><em>EVP, Worldwide Field Operations</em></a>
+      <a href="shoquist.html" data-testid="link-shoquist">Debora Shoquist<br><em>EVP, Operations</em></a>
+      <a href="robertson.html" data-testid="link-robertson">Donald Robertson<br><em>PAO</em></a>
+      <a href="gawel.html" data-testid="link-gawel">Scott Gawel<br><em>PAO</em></a>
+      <span class="nav-group">Directors</span>
+      <a href="coxe.html" data-testid="link-coxe">Tench Coxe</a>
+      <a href="dabiri.html" data-testid="link-dabiri">John Dabiri</a>
+      <a href="drell.html" data-testid="link-drell">Persis Drell</a>
+      <a href="hudson.html" data-testid="link-hudson">Dawn Hudson</a>
+      <a href="johnson.html" data-testid="link-johnson">Nora Johnson</a>
+      <a href="jones.html" data-testid="link-jones">Harvey Jones</a>
+      <a href="lora.html" data-testid="link-lora">Melissa Lora</a>
+      <a href="neal.html" data-testid="link-neal">Stephen Neal</a>
+      <a href="seawell.html" data-testid="link-seawell">Brooke Seawell</a>
+      <a href="shah.html" data-testid="link-shah">Aarti Shah</a>
+      <a href="stevens.html" data-testid="link-stevens">Mark Stevens</a>
+      <a href="burgess.html" data-testid="link-burgess">Robert Burgess</a>
+      <a href="ochoa.html" data-testid="link-ochoa">Ellen Ochoa</a>
+      <a href="mccaffery.html" data-testid="link-mccaffery">Michael McCaffery</a>
+      <a href="perry.html" data-testid="link-perry">Mark Perry</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- hero -->
+  <div class="hero rise">
+    <div class="crumb">Technology / Semiconductors · Nasdaq</div>
+    <h1>NVIDIA Corporation <span style="color:var(--text-faint);font-weight:500">NVDA</span></h1>
+    <div class="sub">Designer of graphics processors and accelerated computing platforms. Information current as of Dec 14, 2026.</div>
+  </div>
+
+  <!-- KPIs -->
+  <section>
+    <div class="kpi-stack rise rise-2">
+      <div class="kpi-box kpi-main"><div class="kpi-label">Close · <span id="kpi-date"></span></div><div class="kpi-value" id="kpi-close" data-testid="text-price"></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>NVDA Price vs. Insider Buy / Sell Levels<span class="info-i" tabindex="0" aria-label="About this section" data-testid="info-levels">i<span class="info-pop" role="tooltip">Camina uses machine learning to calculate buy- and sell- levels, with a dynamic rolling average as a fallback.</span></span></h2>
+      <button class="upvote" data-testid="button-upvote-chart" aria-label="upvote chart">▲ <span>0</span></button>
+    </div><div class="chart-box rise rise-3">
+      <div class="legend">
+        <span><i style="background:#111315"></i>NVDA close</span>
+        <span><b class="pos" style="font-size:12px">&#9650;</b> Buys</span>
+        <span><b class="neg" style="font-size:12px">&#9660;</b> Sells</span>
+        <span><i style="background:#1D4ED8"></i>Buy level</span>
+        <span><i style="background:#DC2626"></i>Sell level</span>
+      </div>
+      <canvas id="priceChart" height="330" data-vix="1"></canvas>
+    </div>
+    <div class="filters tx-bar" id="txFilters">
+      <button class="fbtn" data-f="all">All Transactions</button>
+      <button class="fbtn on" data-f="disc">Discretionary Trades</button>
+      <button class="fbtn" data-f="buy">Buys</button>
+      <button class="fbtn" data-f="sell">Sells</button>
+      <button class="fbtn" data-f="other">Grants / Tax / Other</button>
+    </div>
+    <div class="hint tx-note" style="font-size:14px;color:var(--text-dim)">Forward %-change is measured close-to-close from the trade date. Transactions that are part of cluster buys or sells are highlighted.</div>
+    <div class="table-scroll" style="max-height:424px;overflow-y:auto">
+      <table>
+        <thead>
+          <tr><th>Insider</th><th>Date</th><th>Type</th><th>Shares</th><th>Price</th><th>Value</th><th>Owned after<br>($ Value)</th><th>+6 mo</th><th>+1 yr</th><th>+2 yr</th><th>+3 yr</th></tr>
+        </thead>
+        <tbody id="txTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>After previous insider trades, what did NVDA do next?</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">Grouped by trade year; (N) = number of trades old enough to measure each horizon. Results are averaged.</span>
+      <button class="upvote" data-testid="button-upvote-perf" aria-label="upvote performance">▲ <span>0</span></button>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>All insiders</th><th>Buy n</th><th>+6 mo</th><th>+1 yr</th><th>+2 yr</th><th>+3 yr</th><th>Sell n</th><th>+6 mo</th><th>+1 yr</th><th>+2 yr</th><th>+3 yr</th></tr>
+        </thead>
+        <tbody id="companyPerf"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Cluster Buys and Sells</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">A <em>cluster buy</em> consists of 3 or more executives buying within the same 6 week period. A <em>strong cluster buy</em> consists of 4 or more executives buying within the same 6 week period, including at least one C-suite officer (such as the CEO or CFO). Cluster buys are circled in blue and strong cluster buys are circled in bold blue, when present.<br><br>A <em>cluster sell</em> consists of 3 or more executives selling within the same 6 week period. A <em>strong cluster sell</em> consists of 4 or more executives selling within the same 6 week period, including at least one C-suite officer (such as the CEO or CFO). Cluster sells are circled in red and strong cluster sells are circled in bold red, when present.</span>
+    </div>
+    <div class="table-scroll" id="clusterBuys"></div>
+    <div class="table-scroll" id="clusterSells"></div>
+  </section>
+
+  <section>
+    <div class="ai-block rise">
+      <h3>Summary</h3>
+      <p>Insiders sold 68.4M shares worth $6.66B, equal to 6% of the combined holding at the start of the period. No buys were recorded, so cash flowed in one direction only. Sold value rose from $357M in 2022 to $1.65B in 2026 (4.6 times); the number of shares sold changed -52%, so most of the change in dollars came from price rather than from a change in the pace of selling. Sells were recorded in every one of the 21 quarters from Q4 2021 to Q4 2026, a continuous pattern with no quiet quarter.</p>
+      <p>26 cluster sells accounted for 99% of sold dollars ($6.57B of $6.66B), and nine of them were strong. Cluster sells per year: 4 in 2022, 4 in 2023, 6 in 2024, 6 in 2025 and 6 in 2026. The longest stretch between cluster sells ran 160 days, from Jun 14, 2022 to Nov 21, 2022. The close was higher one year later after 18 of 21 measurable cluster sells, with an average 1-year % change of +80%. No cluster buys occurred.</p>
+      <p>84% of sold dollars (79% of sells by count) were executed with the close within 10% of its trailing 52-week high. On sell days the close averaged 34% above its 200-day average, and 91% of sells were made above it.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Insider Holdings Over Time</h2>
+      <span class="hint">Number of shares held by insiders (top) and combined dollar value of these shares (bottom), shown against the NVDA closing price.</span>
+      <button class="upvote" data-testid="button-upvote-group-holdings" aria-label="upvote combined holdings">▲ <span>0</span></button>
+    </div>
+    <div class="holdings-toggle" id="holdingsToggle" role="radiogroup" aria-label="Holdings view">
+      <button class="fbtn on" data-hv="shares" role="radio" aria-checked="true" data-testid="button-holdings-shares">Number of shares held by all insiders</button>
+      <button class="fbtn" data-hv="value" role="radio" aria-checked="false" data-testid="button-holdings-value">Combined $ value of shares held by all insiders and the NVDA price</button>
+    </div>
+    <div class="chart-box rise split">
+      <div id="holdingsPanes">
+        <div data-hv="shares">
+          <div class="legend"><span><i style="background:#111315"></i>Number of shares held by all insiders</span></div>
+          <div class="pane" style="height:330px"><canvas id="groupHoldingsChart" data-bar-after="holdingsPanes"></canvas></div>
+        </div>
+        <div data-hv="value" hidden>
+          <div class="legend"><span><i style="background:#1D4ED8"></i>Combined $ Value of Shares Held by All Insiders</span><span><i style="background:repeating-linear-gradient(90deg,#9AA0A6 0 6px,transparent 6px 10px)"></i>NVDA Price (right axis)</span></div>
+          <div class="pane" style="height:330px"><canvas id="groupValueChart" data-no-bar="1"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Insider Holdings' Value vs. Cumulative Cash-Out</h2>
+      <span class="hint"><em>Cumulative Cash-Out</em> measures net dollars received by insiders from share transactions. Each sale adds its dollar value, and each purchase subtracts its dollar value. The total is drawn against the combined value of insider holdings. Every range begins at $0 on its first day.</span>
+    </div>
+    <div class="chart-box rise"><div class="legend"><span><i style="background:#1D4ED8"></i>Holdings Value ($)</span><span><i style="background:#DC2626"></i>Cumulative Cash-Out ($)</span><span><i style="background:repeating-linear-gradient(90deg,#9AA0A6 0 6px,transparent 6px 10px)"></i>NVDA Price</span></div>
+    <canvas id="groupCashoutChart" height="330"></canvas></div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Inflections</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">Camina algorithmically detects periods in which insiders accelerate their accumulation or disposal of shares; we call these <em>inflections</em>.</span>
+    </div>
+    <div class="chart-box rise">
+      <div class="legend"><span><i style="background:#111315"></i># shares held</span><span><i style="background:repeating-linear-gradient(90deg,#B8BDC3 0 6px,transparent 6px 10px)"></i>NVDA close</span></div>
+      <canvas id="inflectionChart" height="330"></canvas>
+    </div>
+  </section>
+
+  <section>
+    <div class="ai-block rise">
+      <h3>Summary</h3>
+      <p>From Dec 2021 to Dec 2026 the close changed +341% and the number of shares held changed -9%, so the increase in the dollar value of holdings (+301%) came almost entirely from price. The number of shares held peaked in Nov 2022 and the dollar value peaked 46 months later, in Oct 2026; at the value peak the number of shares held was 10% below its own peak. From the value peak to the end of the period the dollar value fell 48% while the number of shares held was essentially unchanged, a decline that came from price alone.</p>
+      <p>Shares sold equaled 6% of the starting holding, while the combined holding changed -9%; the decline was larger than the shares sold alone. Cumulative cash-out reached $6.61B by Dec 14, 2026, equal to 6% of the $116.5B dollar value of holdings on that date; the amount taken out was a small part of the value insiders held. 99% of the end-of-period value came from shares already held at the start, so the dollar path of holdings followed the price of shares that were held throughout.</p>
+      <p>One inflection was detected (zero upturns, one downturn). The largest move in the number of shares held began with the downturn on Dec 21, 2022 (-10% by Dec 2026).</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Insider Overview</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">(N) = number of trades old enough to measure each horizon.</span>
+      <button class="upvote" data-testid="button-upvote-insiders" aria-label="upvote insider overview">▲ <span>0</span></button>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th rowspan="2">Insider</th><th colspan="5" style="text-align:center">Avg % change after their buys</th><th colspan="5" style="text-align:center">Avg % change after their sells</th></tr>
+          <tr class="group-head"><td>n</td><td>+6 mo</td><td>+1 yr</td><td>+2 yr</td><td>+3 yr</td><td>n</td><td>+6 mo</td><td>+1 yr</td><td>+2 yr</td><td>+3 yr</td></tr>
+        </thead>
+        <tbody id="insiderPerf"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Which NVDA insiders have bought weakness?</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">A <em>weakness buy</em> is an insider purchase made while the stock closed at least 5% below the 50DMA, 7% below the 100DMA, or 10% below the 200DMA, and/or while the RSI was below 40. These conditions are commonly regarded as technical signs of weakness in a stock. If an insider has bought during a period of elevated volatility, marked by the VIX equaling or exceeding 25 on the day, that is noted as well.</span>
+      <button class="upvote" data-testid="button-upvote-weak" aria-label="upvote weakness">▲ <span>0</span></button>
+    </div>
+    <div class="grid cards-3" id="weakCards"></div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Which NVDA insiders have sold strength?</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">A <em>strength sell</em> is an insider sale made while the RSI was 65 or above. This condition is commonly regarded as a technical sign of strength in a stock.</span>
+          <button class="upvote" data-testid="button-upvote-strength" aria-label="upvote strength">▲ <span>0</span></button>
+    </div>
+    <div class="grid cards-3" id="strengthCards"></div>
+  </section>
+
+  <section>
+    <div class="ai-block rise">
+      <h3>Summary</h3>
+      <p>18 of the 23 directors and officers on record sold shares. The number of different insiders selling by year was 7 in 2022, 12 in 2023, 14 in 2024, 15 in 2025 and 8 in 2026; the widest participation was in 2025.</p>
+      <p>32% of sells came with RSI at or above 65 and 7% with RSI below 40; 77% were made with the close above its 50-day average.</p>
+      <p>The close was higher one year after 95% of the 307 measurable sells, with an average 1-year % change of +61%. Across all weeks in the same stretch, the close was higher one year later in 91% of weeks, with an average 1-year % change of +99%.</p>
+    </div>
+  </section>
+
+</div>
+
+<script>window.__CASH_PRICE=1</script>
+<script src="chart.umd.min.js"></script>
+<script src="data/bundle.js"></script>
+<script src="app.js?v=534"></script>
+<script src="page-company.js?v=560"></script>
+<script src="page-source-company.js?v=4"></script>
+</body>
+</html>
