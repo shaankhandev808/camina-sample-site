@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<!-- CRWV company page: insider transactions for CoreWeave, Inc.. Figures computed from data/bundle.js. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRWV — Insider Transactions</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%231D4ED8'/></svg>">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css?v=528">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand">camina.io</span>
+    <nav class="topnav">
+      <span class="nav-group">Company</span>
+      <a href="company.html" class="on" data-testid="link-company">CoreWeave, Inc.</a>
+      <span class="nav-group">Executives</span>
+      <a href="intrator.html" data-testid="link-intrator">Michael Intrator<br><em>CEO and President, Director</em></a>
+      <a href="agrawal.html" data-testid="link-agrawal">Nitin Agrawal<br><em>CFO</em></a>
+      <a href="jain.html" data-testid="link-jain">Sachin Jain<br><em>COO</em></a>
+      <a href="mcbee.html" data-testid="link-mcbee">Brannin McBee<br><em>Chief Development Officer</em></a>
+      <a href="venturo.html" data-testid="link-venturo">Brian Venturo<br><em>CSO, Director</em></a>
+      <a href="jones.html" data-testid="link-jones">Jonathan Jones<br><em>CRO</em></a>
+      <a href="mcveety.html" data-testid="link-mcveety">Kristen McVeety<br><em>GC and Secretary</em></a>
+      <a href="goldberg.html" data-testid="link-goldberg">Chen Goldberg<br><em>EVP, Product and Engineering</em></a>
+      <a href="baker.html" data-testid="link-baker">Jeff Baker<br><em>PAO</em></a>
+      <span class="nav-group">Directors</span>
+      <a href="boone.html" data-testid="link-boone">Karen Boone</a>
+      <a href="cogen.html" data-testid="link-cogen">Jack Cogen</a>
+      <a href="hutchins.html" data-testid="link-hutchins">Glenn Hutchins</a>
+      <a href="whitman.html" data-testid="link-whitman">Margaret Whitman</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- hero -->
+  <div class="hero rise">
+    <div class="crumb">Technology / IT Services · Nasdaq</div>
+    <h1>CoreWeave, Inc. <span style="color:var(--text-faint);font-weight:500">CRWV</span></h1>
+    <div class="sub">Cloud computing provider built on GPU infrastructure. Information current as of Dec 14, 2026.</div>
+  </div>
+
+  <!-- KPIs -->
+  <section>
+    <div class="kpi-stack rise rise-2">
+      <div class="kpi-box kpi-main"><div class="kpi-label">Close · <span id="kpi-date"></span></div><div class="kpi-value" id="kpi-close" data-testid="text-price"></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>CRWV Price vs. Insider Buy / Sell Levels<span class="info-i" tabindex="0" aria-label="About this section" data-testid="info-levels">i<span class="info-pop" role="tooltip">Camina uses machine learning to calculate buy- and sell- levels, with a dynamic rolling average as a fallback.</span></span></h2>
+      <button class="upvote" data-testid="button-upvote-chart" aria-label="upvote chart">▲ <span>0</span></button>
+    </div><div class="chart-box rise rise-3">
+      <div class="legend">
+        <span><i style="background:#111315"></i>CRWV close</span>
+        <span><b class="pos" style="font-size:12px">&#9650;</b> Buys</span>
+        <span><b class="neg" style="font-size:12px">&#9660;</b> Sells</span>
+        <span><i style="background:#1D4ED8"></i>Buy level</span>
+        <span><i style="background:#DC2626"></i>Sell level</span>
+      </div>
+      <canvas id="priceChart" height="330" data-vix="1"></canvas>
+    </div>
+    <div class="filters tx-bar" id="txFilters">
+      <button class="fbtn" data-f="all">All Transactions</button>
+      <button class="fbtn on" data-f="disc">Discretionary Trades</button>
+      <button class="fbtn" data-f="buy">Buys</button>
+      <button class="fbtn" data-f="sell">Sells</button>
+      <button class="fbtn" data-f="other">Grants / Tax / Other</button>
+    </div>
+    <div class="hint tx-note" style="font-size:14px;color:var(--text-dim)">Forward %-change is measured close-to-close from the trade date. Transactions that are part of cluster buys or sells are highlighted.</div>
+    <div class="table-scroll" style="max-height:424px;overflow-y:auto">
+      <table>
+        <thead>
+          <tr><th>Insider</th><th>Date</th><th>Type</th><th>Shares</th><th>Price</th><th>Value</th><th>Owned after<br>($ Value)</th><th>+6 mo</th><th>+1 yr</th><th>+2 yr</th><th>+3 yr</th></tr>
+        </thead>
+        <tbody id="txTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>After previous insider trades, what did CRWV do next?</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">Grouped by trade year; (N) = number of trades old enough to measure each horizon. Results are averaged.</span>
+      <button class="upvote" data-testid="button-upvote-perf" aria-label="upvote performance">▲ <span>0</span></button>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>All insiders</th><th>Buy n</th><th>+6 mo</th><th>+1 yr</th><th>+2 yr</th><th>+3 yr</th><th>Sell n</th><th>+6 mo</th><th>+1 yr</th><th>+2 yr</th><th>+3 yr</th></tr>
+        </thead>
+        <tbody id="companyPerf"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Cluster Buys and Sells</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">A <em>cluster buy</em> consists of 3 or more executives buying within the same 6 week period. A <em>strong cluster buy</em> consists of 4 or more executives buying within the same 6 week period, including at least one C-suite officer (such as the CEO or CFO). Cluster buys are circled in blue and strong cluster buys are circled in bold blue, when present.<br><br>A <em>cluster sell</em> consists of 3 or more executives selling within the same 6 week period. A <em>strong cluster sell</em> consists of 4 or more executives selling within the same 6 week period, including at least one C-suite officer (such as the CEO or CFO). Cluster sells are circled in red and strong cluster sells are circled in bold red, when present.</span>
+    </div>
+    <div class="table-scroll" id="clusterBuys"></div>
+    <div class="table-scroll" id="clusterSells"></div>
+  </section>
+
+  <section>
+    <div class="ai-block rise">
+      <h3>Summary</h3>
+      <p>Insiders sold 46.9M shares worth $4.34B, equal to 134% of the combined holding at the start of the period. They bought 434K shares worth $20.5M, an average of $47.29 per share against $92.46 per share for sells. Sells were recorded in 8 of 9 quarters; the longest run without a sell was 1 quarter, from Q2 2025 to Q2 2025.</p>
+      <p>Thirteen cluster sells accounted for 100% of sold dollars ($4.34B of $4.34B), and twelve of them were strong. Cluster sells per year: 1 in 2024, 4 in 2025 and 8 in 2026. The close was higher one year later after 0 of 3 measurable cluster sells, with an average 1-year % change of -33%. No cluster buys occurred.</p>
+      <p>0% of sold dollars (0% of sells by count) were executed with the close within 10% of its trailing 52-week high. On sell days the close averaged 8% below its 200-day average, and 34% of sells were made above it.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Insider Holdings Over Time</h2>
+      <span class="hint">Number of shares held by insiders (top) and combined dollar value of these shares (bottom), shown against the CRWV closing price.</span>
+      <button class="upvote" data-testid="button-upvote-group-holdings" aria-label="upvote combined holdings">▲ <span>0</span></button>
+    </div>
+    <div class="holdings-toggle" id="holdingsToggle" role="radiogroup" aria-label="Holdings view">
+      <button class="fbtn on" data-hv="shares" role="radio" aria-checked="true" data-testid="button-holdings-shares">Number of shares held by all insiders</button>
+      <button class="fbtn" data-hv="value" role="radio" aria-checked="false" data-testid="button-holdings-value">Combined $ value of shares held by all insiders and the CRWV price</button>
+    </div>
+    <div class="chart-box rise split">
+      <div id="holdingsPanes">
+        <div data-hv="shares">
+          <div class="legend"><span><i style="background:#111315"></i>Number of shares held by all insiders</span></div>
+          <div class="pane" style="height:330px"><canvas id="groupHoldingsChart" data-bar-after="holdingsPanes"></canvas></div>
+        </div>
+        <div data-hv="value" hidden>
+          <div class="legend"><span><i style="background:#1D4ED8"></i>Combined $ Value of Shares Held by All Insiders</span><span><i style="background:repeating-linear-gradient(90deg,#9AA0A6 0 6px,transparent 6px 10px)"></i>CRWV Price (right axis)</span></div>
+          <div class="pane" style="height:330px"><canvas id="groupValueChart" data-no-bar="1"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Insider Holdings' Value vs. Cumulative Cash-Out</h2>
+      <span class="hint"><em>Cumulative Cash-Out</em> measures net dollars received by insiders from share transactions. Each sale adds its dollar value, and each purchase subtracts its dollar value. The total is drawn against the combined value of insider holdings. Every range begins at $0 on its first day.</span>
+    </div>
+    <div class="chart-box rise"><div class="legend"><span><i style="background:#1D4ED8"></i>Holdings Value ($)</span><span><i style="background:#DC2626"></i>Cumulative Cash-Out ($)</span><span><i style="background:repeating-linear-gradient(90deg,#9AA0A6 0 6px,transparent 6px 10px)"></i>CRWV Price</span></div>
+    <canvas id="groupCashoutChart" height="330"></canvas></div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Inflections</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">Camina algorithmically detects periods in which insiders accelerate their accumulation or disposal of shares; we call these <em>inflections</em>.</span>
+    </div>
+    <div class="chart-box rise">
+      <div class="legend"><span><i style="background:#111315"></i># shares held</span><span><i style="background:repeating-linear-gradient(90deg,#B8BDC3 0 6px,transparent 6px 10px)"></i>CRWV close</span></div>
+      <canvas id="inflectionChart" height="330"></canvas>
+    </div>
+  </section>
+
+  <section>
+    <div class="ai-block rise">
+      <h3>Summary</h3>
+      <p>From Mar 2025 to Dec 2026 the close changed -1% and the number of shares held changed -11%, so the decrease in the dollar value of holdings (-12%) reflects both price and a change in the number of shares. From the value peak to the end of the period the dollar value fell 85% while the number of shares held changed -33%, a decline that came from price and share count together.</p>
+      <p>Shares sold equaled 134% of the starting holding, while the combined holding changed -11%; awards and option exercises replaced a large part of what was sold. Cumulative cash-out reached $4.32B by Dec 14, 2026, equal to 352% of the $1.23B dollar value of holdings on that date. 94% of the end-of-period value came from shares already held at the start, so the dollar path of holdings followed the price of shares that were held throughout.</p>
+      <p>One inflection was detected (zero upturns, one downturn). The largest move in the number of shares held began with the downturn on Aug 3, 2025 (-33% by Dec 2026).</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Insider Overview</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">(N) = number of trades old enough to measure each horizon.</span>
+      <button class="upvote" data-testid="button-upvote-insiders" aria-label="upvote insider overview">▲ <span>0</span></button>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th rowspan="2">Insider</th><th colspan="5" style="text-align:center">Avg % change after their buys</th><th colspan="5" style="text-align:center">Avg % change after their sells</th></tr>
+          <tr class="group-head"><td>n</td><td>+6 mo</td><td>+1 yr</td><td>+2 yr</td><td>+3 yr</td><td>n</td><td>+6 mo</td><td>+1 yr</td><td>+2 yr</td><td>+3 yr</td></tr>
+        </thead>
+        <tbody id="insiderPerf"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Which CRWV insiders have bought weakness?</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">A <em>weakness buy</em> is an insider purchase made while the stock closed at least 5% below the 50DMA, 7% below the 100DMA, or 10% below the 200DMA, and/or while the RSI was below 40. These conditions are commonly regarded as technical signs of weakness in a stock. If an insider has bought during a period of elevated volatility, marked by the VIX equaling or exceeding 25 on the day, that is noted as well.</span>
+      <button class="upvote" data-testid="button-upvote-weak" aria-label="upvote weakness">▲ <span>0</span></button>
+    </div>
+    <div class="grid cards-3" id="weakCards"></div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Which CRWV insiders have sold strength?</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">A <em>strength sell</em> is an insider sale made while the RSI was 65 or above. This condition is commonly regarded as a technical sign of strength in a stock.</span>
+          <button class="upvote" data-testid="button-upvote-strength" aria-label="upvote strength">▲ <span>0</span></button>
+    </div>
+    <div class="grid cards-3" id="strengthCards"></div>
+  </section>
+
+  <section>
+    <div class="ai-block rise">
+      <h3>Summary</h3>
+      <p>11 of the 13 directors and officers on record sold shares and 2 bought.</p>
+      <p>6% of sells came with RSI at or above 65 and 21% with RSI below 40; 44% were made with the close above its 50-day average. 0 of the 3 buys (0%) were made in weakness, and 0 with the VIX at or above 25.</p>
+      <p>The close was higher one year after 4% of the 51 measurable sells, with an average 1-year % change of -29%. Across all weeks in the same stretch, the close was higher one year later in 26% of weeks, with an average 1-year % change of +0%.</p>
+    </div>
+  </section>
+
+</div>
+
+<script>window.__CASH_PRICE=1</script>
+<script src="chart.umd.min.js"></script>
+<script src="data/bundle.js"></script>
+<script src="app.js?v=534"></script>
+<script src="page-company.js?v=560"></script>
+<script src="page-source-company.js?v=4"></script>
+</body>
+</html>

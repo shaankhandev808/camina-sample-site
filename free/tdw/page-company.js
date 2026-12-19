@@ -196,8 +196,14 @@ U.cohortTable('companyPerf', buys, sells);
     const t = 'Average ' + fmt(state.mean), w = ctx.measureText(t).width; ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.fillRect(a.left + 4, py - 22, w + 10, 18); ctx.fillStyle = '#111315'; ctx.fillText(t, a.left + 9, py - 8); ctx.restore(); } };
   const allN = Math.max(1, ...['buy', 'sell'].flatMap(k => Object.keys(H).map(h => listOf(k, h).length)));
   /* one y-axis shared by every horizon and kind: the full range of every combination, rounded to a 50% step */
-  const ALLV = ['buy', 'sell'].flatMap(k => Object.keys(H).flatMap(h => listOf(k, h).map(d => d.v)));
-  const YSTEP = 50, YMIN = Math.min(0, Math.floor(Math.min(...ALLV, 0) / YSTEP) * YSTEP), YMAX = Math.max(0, Math.ceil(Math.max(...ALLV, 0) / YSTEP) * YSTEP);
+  /* y-range per selection: -100..+100 by default; extend upward in 100-point
+     steps only when values in the visible selection need more room */
+  const yRange = vs => {
+    let lo = -100, hi = 100;
+    while (vs.some(v => v < lo)) lo -= 100;
+    while (vs.some(v => v > hi)) hi += 100;
+    return [lo, hi];
+  };
   const pad = a => a.concat(Array(Math.max(0, allN - a.length)).fill(null));
   const draw = () => {
     const hz = state.hz, kind = state.kind, lab = H[hz];
@@ -213,15 +219,18 @@ U.cohortTable('companyPerf', buys, sells);
       ch.data.datasets[0].data = pad(vals); ch.data.datasets[0].backgroundColor = colors;
       ch.options.scales.x.title.text = `Each line is one ${kind}, lowest to highest ${lab} % change`;
       ch.options.scales.y.title.text = lab + ' % change after the ' + kind;
+      const yv = yRange(vals);
+      ch.options.scales.y.min = yv[0]; ch.options.scales.y.max = yv[1];
       ch.options.animation = { duration: 450, easing: 'easeOutQuad' }; ch.update(); return;
     }
+    const yv0 = yRange(vals);
     new Chart(cv, {
       type: 'bar',
       data: { labels: Array.from({ length: allN }, (_, i) => i + 1), datasets: [{ data: pad(vals), backgroundColor: colors, borderWidth: 0, barThickness: 6, categoryPercentage: 1, barPercentage: 1 }] },
       options: { responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: 'index', intersect: false, axis: 'x' },
         plugins: { legend: { display: false }, tooltip: { filter: i => state.list[i.dataIndex] != null, callbacks: { title: i => (state.list[i[0].dataIndex] || {}).who + ' · ' + (state.list[i[0].dataIndex] || {}).date, label: c => H[state.hz] + ' later: ' + fmt(c.parsed.y) } } },
         scales: { x: { title: { display: true, text: `Each line is one ${kind}, lowest to highest ${lab} % change` }, ticks: { display: false }, grid: { display: false } },
-                  y: { min: YMIN, max: YMAX, afterBuildTicks: ax => { ax.ticks = []; for (let v = YMIN; v <= YMAX; v += YSTEP) ax.ticks.push({ value: v }); }, title: { display: true, text: lab + ' % change after the ' + kind }, ticks: { callback: v => (v > 0 ? '+' : '') + v.toFixed(0) + '%' }, grid: { color: c => Math.abs(c.tick.value) < 1e-9 ? '#9AA0A6' : 'rgba(0,0,0,.06)' } } } },
+                  y: { min: yv0[0], max: yv0[1], afterBuildTicks: ax => { ax.ticks = []; for (let v = ax.min; v <= ax.max; v += 50) ax.ticks.push({ value: v }); }, title: { display: true, text: lab + ' % change after the ' + kind }, ticks: { callback: v => (v > 0 ? '+' : '') + v.toFixed(0) + '%' }, grid: { color: c => Math.abs(c.tick.value) < 1e-9 ? '#9AA0A6' : 'rgba(0,0,0,.06)' } } } },
       plugins: [meanLine] });
   };
   [['distHz', 'hz'], ['distKind', 'kind']].forEach(([id, prop]) => {
@@ -248,6 +257,25 @@ const rows = Object.entries(byKey).map(([k, ts]) => {
 }).sort((a, b) => (b.buys + b.sells) - (a.buys + a.sells));
 U.perfTable('insiderPerf', rows, 'insider');
 
+/* Insider Overview: 7 rows visible at a time; the rest scroll within the table.
+   The tbody is filled after this script runs, so the sizing also watches for rows. */
+(function () {
+  const tb = document.getElementById('insiderPerf'); if (!tb) return;
+  const size = () => {
+    const sc = tb.closest('.table-scroll'); if (!sc) return;
+    const rs = tb.querySelectorAll('tr'); if (!rs.length) return;
+    const th = tb.closest('table') && tb.closest('table').querySelector('thead');
+    let h = 3 + (th ? th.offsetHeight : 0);
+    for (let i = 0; i < Math.min(7, rs.length); i++) h += rs[i].offsetHeight;
+    sc.style.maxHeight = h + 'px';
+    sc.style.overflowY = 'auto';
+  };
+  new MutationObserver(() => { if (tb.querySelectorAll('tr').length) size(); }).observe(tb, { childList: true });
+  size();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
+  window.addEventListener('load', size, { once: true });
+})();
+
 /* weakness table: weakness buys grouped by insider, with each insider's average % change over all of his trades */
 (function () {
   const el = document.getElementById("weakCards"); if (!el) return;
@@ -273,17 +301,31 @@ U.perfTable('insiderPerf', rows, 'insider');
   const H = ['r6m', 'r1y', 'r2y', 'r3y'];
   const tn = v => v == null ? '<span class="na">Too new.</span>' : U.pctCell(v);
   let html = '<div class="table-scroll"><table class="weak-table"><thead><tr><th>Date</th><th>Price</th><th>Value</th><th>Measure</th><th>+6 mo</th><th>+1 yr</th><th>+2 yr</th><th>+3 yr</th></tr></thead><tbody>';
-  Object.keys(groups).sort((a, b) => order.indexOf(a) - order.indexOf(b)).forEach(k => {
+  const orderedKeys = Object.keys(groups).sort((a, b) => order.indexOf(a) - order.indexOf(b));
+  orderedKeys.forEach((k, gi) => {
     const list = groups[k], st = U.perfStats(list), latest = list[0];
-    html += `<tr class="weak-head"><td colspan="4"><div class="weak-name">${latest.insider}</div><div class="weak-sub">${latest.role} · ${list.length} weakness ${list.length === 1 ? 'buy' : 'buys'} out of ${kinds_buy(k)} ${kinds_buy(k) === 1 ? 'buy' : 'buys'} in total · ${U.fmtCompact(list.reduce((a, b) => a + b.value, 0))} · Average % change of ${list.length === 1 ? 'this buy' : 'these buys'}:</div></td>` +
+    html += `<tr class="weak-head weak-open" data-wg="${gi}"><td colspan="4"><div class="weak-name">${latest.insider}</div><div class="weak-sub">${latest.role} · ${list.length} weakness ${list.length === 1 ? 'buy' : 'buys'} out of ${kinds_buy(k)} ${kinds_buy(k) === 1 ? 'buy' : 'buys'} in total · ${U.fmtCompact(list.reduce((a, b) => a + b.value, 0))} · Average % change of ${list.length === 1 ? 'this buy' : 'these buys'}:</div></td>` +
       H.map(h => `<td>${tn(st[h + '_avg'])}</td>`).join('') + '</tr>';
     list.forEach(t => {
-      html += `<tr><td>${fmtDate(t.date)}</td><td>${t.price != null ? U.fmtUSD(t.price) : '—'}</td><td>${U.fmtCompact(t.value)}</td><td><em>${typeText(t)}</em></td>` +
+      html += `<tr class="weak-d" data-wg="${gi}"><td>${fmtDate(t.date)}</td><td>${t.price != null ? U.fmtUSD(t.price) : '—'}</td><td>${U.fmtCompact(t.value)}</td><td><em>${typeText(t)}</em></td>` +
         H.map(h => `<td>${tn(t[h])}</td>`).join('') + '</tr>';
     });
   });
   el.innerHTML = html + '</tbody></table></div>';
   el.className = '';
+  /* on load only each insider's summary row shows; clicking a row opens or closes that insider's individual buys */
+  el.querySelectorAll('.weak-d').forEach(r => { r.style.display = 'none'; });
+  el.querySelectorAll('.weak-head').forEach(h => {
+    h.style.cursor = 'pointer';
+    h.title = 'Show the individual buys';
+    h.addEventListener('click', () => {
+      const g = h.dataset.wg;
+      const ds = el.querySelectorAll('.weak-d[data-wg="' + g + '"]');
+      const show = ds.length && ds[0].style.display === 'none';
+      ds.forEach(r => { r.style.display = show ? '' : 'none'; });
+      h.title = show ? 'Hide the individual buys' : 'Show the individual buys';
+    });
+  });
 })();
 
 /* strength table: sells made well above the moving averages or with a high RSI, grouped by insider */
