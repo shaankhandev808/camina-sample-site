@@ -571,6 +571,8 @@ table:has(#sellTable):has(th:nth-child(11)) th:nth-child(11) { width: 7.75%; }
 section.is-collapsed > :not(.sec-head) { display: none; }
 section.can-collapse .sec-head { cursor: pointer; }
 .coll-ind { color: var(--text-dim); font-size: 15px; margin-left: 2px; user-select: none; }
+section.can-collapse.arrow-only-head .sec-head { cursor: default; }
+section.can-collapse.arrow-only-head .sec-head .coll-ind { cursor: pointer; }
 
 /* capped tables: keep the scrollbar visible so it's obvious more rows exist (macOS hides overlay scrollbars) */
 .table-scroll { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }

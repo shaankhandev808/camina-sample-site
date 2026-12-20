@@ -571,6 +571,8 @@ table:has(#sellTable):has(th:nth-child(11)) th:nth-child(11) { width: 7.75%; }
 section.is-collapsed > :not(.sec-head) { display: none; }
 section.can-collapse .sec-head { cursor: pointer; }
 .coll-ind { color: var(--text-dim); font-size: 15px; margin-left: 2px; user-select: none; }
+section.can-collapse.arrow-only-head .sec-head { cursor: default; }
+section.can-collapse.arrow-only-head .sec-head .coll-ind { cursor: pointer; }
 
 /* capped tables: keep the scrollbar visible so it's obvious more rows exist (macOS hides overlay scrollbars) */
 .table-scroll { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
@@ -578,3 +580,12 @@ section.can-collapse .sec-head { cursor: pointer; }
 .table-scroll::-webkit-scrollbar-track { background: transparent; }
 .table-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 6px; }
 .table-scroll::-webkit-scrollbar-thumb:hover { background: var(--text-dim); }
+
+/* Insider Overview: click a row to open that insider's transactions (buys, then sells, newest first) */
+#insiderPerf tr.io-head { cursor: pointer; }
+#insiderPerf tr.io-head:hover { background: var(--surface-low); }
+#insiderPerf tr.io-head.io-open { background: var(--surface-low); }
+#insiderPerf tr.io-d { background: var(--surface-low); }
+#insiderPerf tr.io-d td { padding-top: 8px; padding-bottom: 8px; }
+#insiderPerf .io-d-date { white-space: nowrap; color: var(--text-dim); }
+#insiderPerf .io-ind { color: var(--text-dim); font-size: 12px; margin-left: 6px; user-select: none; }

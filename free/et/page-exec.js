@@ -57,7 +57,7 @@ document.getElementById('txFilters').addEventListener('click', e => {
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
   window.addEventListener('load', size, { once: true });
 })();
-U.txChart('txChart', mine);
+
 
 /* upvotes */
 document.querySelectorAll('.upvote').forEach(btn => btn.addEventListener('click', () => {
@@ -71,44 +71,67 @@ lazy("holdingsChart", () => U.holdingsChart("holdingsChart", mine, B.until ? { s
 
 /* each chart is built when it is within about one screen of the viewport */
 
-/* return after each trade: one bar per trade, sorted low to high, average marked. Four charts: buys +1y, buys +3y, sells +1y, sells +3y */
+/* return after each trade: one bar per trade, sorted low to high, average marked. One chart;
+   the user picks the horizon (6 Months, 1 Year, 2 Years, 3 Years) and Buy or Sell. Empty
+   selections keep the (blank) chart in place and say so in the hint — the layout never jumps. */
 (function () {
-  let anchor = document.getElementById('execPerf').closest('section');
+  const cv = document.getElementById('distChart'); if (!cv) return;
   const fmt = v => (v > 0 ? '+' : '') + v.toFixed(1) + '%';
-  const make = (id, trades, kind, key, hz) => {
-    const list = trades.filter(t => t[key] != null).map(t => ({ v: t[key] * 100, who: t.insider, date: t.date }))
-      .sort((p, q) => p.v - q.v);
-    if (list.length < 1) return;
-    const sec = document.createElement('section');
-    sec.innerHTML = `<div class="sec-head"><h2>How did the price move ${hz === '1-year' ? '1 year' : '3 years'} after each ${B.short} ${kind}?</h2>
-      <span class="hint">${hz} % change after each ${kind}, sorted low to high. ${list.length} ${kind}${list.length === 1 ? "" : "s"} old enough to measure.</span>
-      <button class="upvote" data-testid="button-upvote-${id}" aria-label="upvote ${id}">▲ <span>0</span></button></div>
-      <div class="chart-box"><div class="legend plain"><span><i style="background:#1D4ED8"></i>Price rose</span><span><i style="background:#DC2626"></i>Price fell</span><span><i style="background:#111315"></i>Average</span></div>
-      <canvas id="${id}" height="260"></canvas></div>`;
-    anchor.parentNode.insertBefore(sec, anchor.nextSibling); anchor = sec;
-    if (list.length < 1) { sec.querySelector('.chart-box').remove(); sec.querySelector('.hint').textContent = `0 ${kind}s old enough to measure.`; sec.querySelector('.upvote').remove(); return; }
-    const vals = list.map(d => d.v), mean = vals.reduce((x, y) => x + y, 0) / vals.length;
-    const meanLine = { id: 'meanLine', afterDatasetsDraw(c) {
-      const { ctx, chartArea: a, scales: { y } } = c, py = y.getPixelForValue(mean);
-      ctx.save(); ctx.strokeStyle = '#111315'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(a.left, py); ctx.lineTo(a.right, py); ctx.stroke();
-      ctx.fillStyle = '#111315'; ctx.font = '600 12px "JetBrains Mono", monospace'; ctx.textAlign = 'left';
-      const lab = 'Average ' + fmt(mean), w = ctx.measureText(lab).width; ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.fillRect(a.left + 4, py - 22, w + 10, 18); ctx.fillStyle = '#111315'; ctx.fillText(lab, a.left + 9, py - 8); ctx.restore(); } };
-    lazy(id, () => new Chart(document.getElementById(id), {
-      type: 'bar',
-      data: { labels: list.map((d, i) => i + 1), datasets: [{ data: vals, backgroundColor: vals.map(v => v >= 0 ? '#1D4ED8' : '#DC2626'), borderWidth: 0, barThickness: 6, categoryPercentage: 1, barPercentage: 1 }] },
-      options: { responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: 'index', intersect: false, axis: 'x' },
-        plugins: { legend: { display: false }, tooltip: { callbacks: { title: i => list[i[0].dataIndex].who + ' · ' + list[i[0].dataIndex].date, label: c => hz + ' later: ' + fmt(c.parsed.y) } } },
-        scales: { x: { ticks: { display: false }, grid: { display: false } },
-                  y: { ticks: { callback: v => (v > 0 ? '+' : '') + v.toFixed(0) + '%' }, grid: { color: c => Math.abs(c.tick.value) < 1e-9 ? '#9AA0A6' : 'rgba(0,0,0,.06)' } } } },
-      plugins: [meanLine] }));
+  const H = { r6m: '6 Months', r1y: '1 Year', r2y: '2 Years', r3y: '3 Years' };
+  const TR = { buy: myBuys, sell: mySells };
+  const listOf = (kind, hz) => TR[kind].filter(t => t[hz] != null).map(t => ({ v: t[hz] * 100, who: t.insider, date: t.date })).sort((p, q) => p.v - q.v);
+  const state = { list: [], hz: 'r1y', kind: 'buy', mean: null };
+  const meanLine = { id: 'meanLine', afterDatasetsDraw(c) {
+    if (state.mean == null) return;
+    const { ctx, chartArea: a, scales: { y } } = c, py = y.getPixelForValue(state.mean);
+    const mc = state.mean > 0 ? '#1D4ED8' : state.mean < 0 ? '#DC2626' : '#111315';   /* average line: blue on a gain, red on a loss (user 2026-12-19) */
+    ctx.save(); ctx.strokeStyle = mc; ctx.lineWidth = 2; ctx.setLineDash([6, 5]);   /* dashed, like the Buy/Sell Levels (user 2026-12-19) */ ctx.beginPath(); ctx.moveTo(a.left, py); ctx.lineTo(a.right, py); ctx.stroke();
+    ctx.font = '600 12px "JetBrains Mono", monospace'; ctx.textAlign = 'left';
+    const t = 'Average ' + fmt(state.mean), w = ctx.measureText(t).width; ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.fillRect(a.left + 4, py - 22, w + 10, 18); ctx.fillStyle = mc; ctx.fillText(t, a.left + 9, py - 8); ctx.restore(); } };
+  /* y-axis fits the data (a little padding, snapped to a nice step), and 0% is always in the
+     range (user 2026-12-19). Empty selections keep the standard +/-100 blank chart. Returns
+     [min, max, step]. */
+  const yRange = vs => {
+    if (!vs.length) return [-100, 100, 50];
+    const lo = Math.min(0, ...vs), hi = Math.max(0, ...vs), span = hi - lo;
+    const st = [5, 10, 25, 50, 100, 200, 400].find(x => span <= x * 3.2) || 800;
+    return [Math.floor((lo - st * .5) / st) * st, Math.ceil((hi + st * .5) / st) * st, st];
   };
-  make('distBuy1y', myBuys, 'buy', 'r1y', '1-year');
-  make('distBuy3y', myBuys, 'buy', 'r3y', '3-year');
-  make('distSell1y', mySells, 'sell', 'r1y', '1-year');
-  make('distSell3y', mySells, 'sell', 'r3y', '3-year');
+  const draw = () => {
+    const hz = state.hz, kind = state.kind, lab = H[hz];
+    const list = listOf(kind, hz), vals = list.map(d => d.v);
+    state.list = list; state.mean = list.length ? vals.reduce((x, y) => x + y, 0) / vals.length : null;
+    document.getElementById('distHint').textContent = lab + ' % change after each ' + B.short + ' ' + kind + ', sorted low to high. ' + list.length + ' ' + kind + (list.length === 1 ? '' : 's') + ' old enough to measure.';
+    const ch = Chart.getChart(cv);
+    const colors = vals.map(v => v >= 0 ? '#1D4ED8' : '#DC2626');
+    if (ch) {
+      ch.data.labels = list.map((d, i) => i + 1);
+      ch.data.datasets[0].data = vals; ch.data.datasets[0].backgroundColor = colors;
+      const yv = yRange(vals); state.step = yv[2];
+      ch.options.scales.y.min = yv[0]; ch.options.scales.y.max = yv[1];
+      ch.options.animation = { duration: 450, easing: 'easeOutQuad' }; ch.update(); return;
+    }
+    const yv0 = yRange(vals); state.step = yv0[2];
+    new Chart(cv, {
+      type: 'bar',
+      data: { labels: list.map((d, i) => i + 1), datasets: [{ data: vals, backgroundColor: colors, borderWidth: 0, barThickness: 6, categoryPercentage: 1, barPercentage: 1 }] },
+      options: { responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: 'index', intersect: false, axis: 'x' },
+        plugins: { legend: { display: false }, tooltip: { filter: i => state.list[i.dataIndex] != null, callbacks: { title: i => (state.list[i[0].dataIndex] || {}).who + ' · ' + (state.list[i[0].dataIndex] || {}).date, label: c => H[state.hz] + ' later: ' + fmt(c.parsed.y) } } },
+        scales: { x: { ticks: { display: false }, grid: { display: false } },
+                  y: { min: yv0[0], max: yv0[1], afterBuildTicks: ax => { ax.ticks = []; for (let v = ax.min; v <= ax.max; v += (state.step || 50)) ax.ticks.push({ value: v }); }, ticks: { callback: v => (v > 0 ? '+' : '') + v.toFixed(0) + '%' }, grid: { color: c => Math.abs(c.tick.value) < 1e-9 ? '#9AA0A6' : 'rgba(0,0,0,.06)' } } } },
+      plugins: [meanLine] });
+  };
+  [['distHz', 'hz'], ['distKind', 'kind']].forEach(([id, prop]) => {
+    document.getElementById(id).addEventListener('click', e => {
+      const b = e.target.closest('.fbtn'); if (!b) return;
+      document.getElementById(id).querySelectorAll('.fbtn').forEach(x => { x.classList.remove('on'); x.setAttribute('aria-checked', 'false'); });
+      b.classList.add('on'); b.setAttribute('aria-checked', 'true');
+      state[prop] = (prop === 'hz') ? b.dataset.hz : b.dataset.kind; draw(); });
+  });
+  lazy('distChart', draw);
 })();
 
-/* inflections: same detection as the company page, applied to Robotti's own holdings */
+/* inflections: same detection as the company page, applied to this insider's own holdings */
 lazy('inflectionChart', () => U.holdingsChart('inflectionChart', mine, { aggregate: true, noPrice: true, inflections: true }));
 
 /* weakness table: weakness buys grouped by insider, with each insider's average % change over all of his trades */
@@ -242,10 +265,12 @@ lazy('inflectionChart', () => U.holdingsChart('inflectionChart', mine, { aggrega
       if (sec.dataset.collapseDone) return;
       sec.dataset.collapseDone = '1';
       sec.classList.add('can-collapse');
+      if (h2.querySelector('.dist-pick')) sec.classList.add('arrow-only-head');
       const head = sec.querySelector('.sec-head');
       head.title = 'Hide this section';
       head.addEventListener('click', e => {
-        if (e.target.closest('.upvote') || e.target.closest('.info-i')) return;
+        if (e.target.closest('button, a, input, select, textarea')) return;   /* buttons inside a heading must not toggle the section */   
+        if (h2.querySelector('.dist-pick') && !e.target.closest('.coll-ind')) return;   /* headings holding pickers: only the arrow toggles (user 2026-12-19) */
         const nowOpen = !sec.classList.toggle('is-collapsed');
         const ind = h2.querySelector('.coll-ind'); if (ind) ind.textContent = nowOpen ? '\u25BE' : '\u25B8';
         head.title = nowOpen ? 'Hide this section' : 'Show this section';

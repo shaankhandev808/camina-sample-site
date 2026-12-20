@@ -10,7 +10,7 @@
 <link rel="preload" href="fonts/SchibstedGrotesk-latin-3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Commissioner-latin-1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=530">
+<link rel="stylesheet" href="styles.css?v=533">
 </head>
 <body data-key="ALTMAN SAMUEL" data-name="Samuel Altman" data-short="Altman" data-until="2024-11-21">
 
@@ -52,19 +52,19 @@
   <!-- transactions -->
   <section>
     <div class="sec-head">
-      <h2>Transactions Record</h2>
-      <button class="upvote" data-testid="button-upvote-table" aria-label="upvote transactions table">▲ <span>0</span></button>
+      <h2>OKLO Price vs. Insider Buy/Sell Levels</h2>
+      <span class="hint"><span style="color:#1D4ED8">▲</span> Buys · <span style="color:#DC2626">▼</span> Sells · Dashed lines: Buy/Sell Levels.</span>
+      <button class="upvote" data-testid="button-upvote-chart" aria-label="upvote chart">▲ <span>0</span></button>
     </div>
-    <div class="chart-box rise" style="margin-bottom:16px">
+    <div class="chart-box rise rise-3">
       <div class="legend">
         <span><i style="background:#111315"></i>OKLO close</span>
-        <span><b class="pos" style="font-size:12px">▲</b> Buy</span>
-        <span><b class="neg" style="font-size:12px">▼</b> Sell</span>
-        <span><b style="font-size:12px;color:#9AA0A6">▲▼</b> Awards, exercises, tax, gifts, other</span>
+        <span><i style="background:#1D4ED8"></i>buy level</span>
+        <span><i style="background:#DC2626"></i>sell level</span>
       </div>
-      <canvas id="txChart" height="330"></canvas>
+      <canvas id="priceChart" height="330"></canvas>
     </div>
-    <div class="filters tx-bar" id="txFilters">
+      <div class="filters tx-bar" id="txFilters">
       <button class="fbtn" data-f="all">All Transactions</button>
       <button class="fbtn on" data-f="disc">Discretionary Trades</button>
       <button class="fbtn" data-f="buy">Buys</button>
@@ -99,23 +99,19 @@
     </div>
   </section>
 
+  
   <section>
-    <div class="sec-head">
-      <h2>OKLO Price vs. Insider Buy/Sell Levels</h2>
-      <span class="hint"><span style="color:#1D4ED8">▲</span> Buys · <span style="color:#DC2626">▼</span> Sells · Dashed lines: Buy/Sell Levels.</span>
-      <button class="upvote" data-testid="button-upvote-chart" aria-label="upvote chart">▲ <span>0</span></button>
-    </div>
-    <div class="chart-box rise rise-3">
-      <div class="legend">
-        <span><i style="background:#111315"></i>OKLO close</span>
-        <span><i style="background:#1D4ED8"></i>buy level</span>
-        <span><i style="background:#DC2626"></i>sell level</span>
-      </div>
-      <canvas id="priceChart" height="330"></canvas>
-    </div>
+    <div class="sec-head"><h2><span class="dist-line">How did OKLO's price move
+        <span class="dist-pick" id="distHz" role="radiogroup" aria-label="Time after the trade"><button class="fbtn" data-hz="r6m" role="radio" aria-checked="false">6 Months</button><button class="fbtn on" data-hz="r1y" role="radio" aria-checked="true">1 Year</button><button class="fbtn" data-hz="r2y" role="radio" aria-checked="false">2 Years</button><button class="fbtn" data-hz="r3y" role="radio" aria-checked="false">3 Years</button></span></span>
+        <span class="dist-line">after each Altman
+        <span class="dist-pick" id="distKind" role="radiogroup" aria-label="Transaction type"><button class="fbtn on" data-kind="buy" role="radio" aria-checked="true">Buy</button><button class="fbtn" data-kind="sell" role="radio" aria-checked="false">Sell</button></span>?</span></h2>
+      <span class="hint" id="distHint"></span>
+      <button class="upvote" data-testid="button-upvote-dist" aria-label="upvote distribution">▲ <span>0</span></button></div>
+    <div class="chart-box"><div class="legend plain"><span><i style="background:#1D4ED8"></i>Price rose</span><span><i style="background:#DC2626"></i>Price fell</span></div>
+    <canvas id="distChart" height="260"></canvas></div>
   </section>
 
-  <section>
+<section>
     <div class="sec-head">
       <h2>Altman&rsquo;s Holdings Over Time</h2>
       <span class="hint">Shares held by Samuel Altman (top) and dollar value (bottom), shown against the OKLO closing price.</span>
@@ -167,7 +163,7 @@
 <script src="chart.umd.min.js"></script>
 <script src="data/bundle.js"></script>
 <script src="app.js?v=525"></script>
-<script src="page-exec.js?v=508"></script>
+<script src="page-exec.js?v=513"></script>
 <script src="page-source.js?v=14"></script>
 </body>
 </html>

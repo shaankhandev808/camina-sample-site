@@ -182,7 +182,7 @@ U.cohortTable('companyPerf', buys, sells);
       <span class="dist-pick" id="distKind" role="radiogroup" aria-label="Transaction type"><button class="fbtn on" data-kind="buy" role="radio" aria-checked="true">Buy</button><button class="fbtn" data-kind="sell" role="radio" aria-checked="false">Sell</button></span>?</span></h2>
     <span class="hint" id="distHint"></span>
     <button class="upvote" data-testid="button-upvote-dist" aria-label="upvote distribution">▲ <span>0</span></button></div>
-    <div class="chart-box"><div class="legend plain"><span><i style="background:#1D4ED8"></i>Price rose</span><span><i style="background:#DC2626"></i>Price fell</span><span><i style="background:#111315"></i>Average</span></div>
+    <div class="chart-box"><div class="legend plain"><span><i style="background:#1D4ED8"></i>Price rose</span><span><i style="background:#DC2626"></i>Price fell</span></div>
     <canvas id="distChart" height="260"></canvas></div>`;
   anchor.parentNode.insertBefore(sec, anchor.nextSibling);
   const TR = { buy: buys, sell: sells };
@@ -191,18 +191,22 @@ U.cohortTable('companyPerf', buys, sells);
   const meanLine = { id: 'meanLine', afterDatasetsDraw(c) {
     if (state.mean == null) return;
     const { ctx, chartArea: a, scales: { y } } = c, py = y.getPixelForValue(state.mean);
-    ctx.save(); ctx.strokeStyle = '#111315'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(a.left, py); ctx.lineTo(a.right, py); ctx.stroke();
-    ctx.fillStyle = '#111315'; ctx.font = '600 12px "JetBrains Mono", monospace'; ctx.textAlign = 'left';
-    const t = 'Average ' + fmt(state.mean), w = ctx.measureText(t).width; ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.fillRect(a.left + 4, py - 22, w + 10, 18); ctx.fillStyle = '#111315'; ctx.fillText(t, a.left + 9, py - 8); ctx.restore(); } };
+    const mc = state.mean > 0 ? '#1D4ED8' : state.mean < 0 ? '#DC2626' : '#111315';   /* average line: blue on a gain, red on a loss (user 2026-12-19) */
+    ctx.save(); ctx.strokeStyle = mc; ctx.lineWidth = 2; ctx.setLineDash([6, 5]);   /* dashed, like the Buy/Sell Levels (user 2026-12-19) */ ctx.beginPath(); ctx.moveTo(a.left, py); ctx.lineTo(a.right, py); ctx.stroke();
+    ctx.font = '600 12px "JetBrains Mono", monospace'; ctx.textAlign = 'left';
+    const t = 'Average ' + fmt(state.mean), w = ctx.measureText(t).width; ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.fillRect(a.left + 4, py - 22, w + 10, 18); ctx.fillStyle = mc; ctx.fillText(t, a.left + 9, py - 8); ctx.restore(); } };
   const allN = Math.max(1, ...['buy', 'sell'].flatMap(k => Object.keys(H).map(h => listOf(k, h).length)));
   /* one y-axis shared by every horizon and kind: the full range of every combination, rounded to a 50% step */
   /* y-range per selection: -100..+100 by default; extend upward in 100-point
      steps only when values in the visible selection need more room */
+  /* y-axis fits the data (a little padding, snapped to a nice step), and 0% is always in the
+     range (user 2026-12-19). Empty selections keep the standard +/-100 blank chart. Returns
+     [min, max, step]. */
   const yRange = vs => {
-    let lo = -100, hi = 100;
-    while (vs.some(v => v < lo)) lo -= 100;
-    while (vs.some(v => v > hi)) hi += 100;
-    return [lo, hi];
+    if (!vs.length) return [-100, 100, 50];
+    const lo = Math.min(0, ...vs), hi = Math.max(0, ...vs), span = hi - lo;
+    const st = [5, 10, 25, 50, 100, 200, 400].find(x => span <= x * 3.2) || 800;
+    return [Math.floor((lo - st * .5) / st) * st, Math.ceil((hi + st * .5) / st) * st, st];
   };
   const pad = a => a.concat(Array(Math.max(0, allN - a.length)).fill(null));
   const draw = () => {
@@ -215,18 +219,18 @@ U.cohortTable('companyPerf', buys, sells);
     if (ch) {
       ch.data.labels = Array.from({ length: allN }, (_, i) => i + 1);
       ch.data.datasets[0].data = pad(vals); ch.data.datasets[0].backgroundColor = colors;
-      const yv = yRange(vals);
+      const yv = yRange(vals); state.step = yv[2];
       ch.options.scales.y.min = yv[0]; ch.options.scales.y.max = yv[1];
       ch.options.animation = { duration: 450, easing: 'easeOutQuad' }; ch.update(); return;
     }
-    const yv0 = yRange(vals);
+    const yv0 = yRange(vals); state.step = yv0[2];
     new Chart(cv, {
       type: 'bar',
       data: { labels: Array.from({ length: allN }, (_, i) => i + 1), datasets: [{ data: pad(vals), backgroundColor: colors, borderWidth: 0, barThickness: 6, categoryPercentage: 1, barPercentage: 1 }] },
       options: { responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: 'index', intersect: false, axis: 'x' },
         plugins: { legend: { display: false }, tooltip: { filter: i => state.list[i.dataIndex] != null, callbacks: { title: i => (state.list[i[0].dataIndex] || {}).who + ' · ' + (state.list[i[0].dataIndex] || {}).date, label: c => H[state.hz] + ' later: ' + fmt(c.parsed.y) } } },
         scales: { x: { ticks: { display: false }, grid: { display: false } },
-                  y: { min: yv0[0], max: yv0[1], afterBuildTicks: ax => { ax.ticks = []; for (let v = ax.min; v <= ax.max; v += 50) ax.ticks.push({ value: v }); }, ticks: { callback: v => (v > 0 ? '+' : '') + v.toFixed(0) + '%' }, grid: { color: c => Math.abs(c.tick.value) < 1e-9 ? '#9AA0A6' : 'rgba(0,0,0,.06)' } } } },
+                  y: { min: yv0[0], max: yv0[1], afterBuildTicks: ax => { ax.ticks = []; for (let v = ax.min; v <= ax.max; v += (state.step || 50)) ax.ticks.push({ value: v }); }, ticks: { callback: v => (v > 0 ? '+' : '') + v.toFixed(0) + '%' }, grid: { color: c => Math.abs(c.tick.value) < 1e-9 ? '#9AA0A6' : 'rgba(0,0,0,.06)' } } } },
       plugins: [meanLine] });
   };
   [['distHz', 'hz'], ['distKind', 'kind']].forEach(([id, prop]) => {
@@ -253,13 +257,15 @@ const rows = Object.entries(byKey).map(([k, ts]) => {
 }).sort((a, b) => (b.buys + b.sells) - (a.buys + a.sells));
 U.perfTable('insiderPerf', rows, 'insider');
 
-/* Insider Overview: 5 rows visible at a time; the rest scroll within the table.
-   The tbody is filled after this script runs, so the sizing also watches for rows. */
+/* Insider Overview: 5 insider rows visible at a time; the rest scroll within the table.
+   Sizing counts only the insider head rows, so opening a row's transactions does not change
+   the window height. The tbody is filled after this script runs, so the sizing also watches for rows. */
 (function () {
   const tb = document.getElementById('insiderPerf'); if (!tb) return;
   const size = () => {
     const sc = tb.closest('.table-scroll'); if (!sc) return;
-    const rs = tb.querySelectorAll('tr'); if (!rs.length) return;
+    const hs = tb.querySelectorAll('tr.io-head');
+    const rs = hs.length ? hs : tb.querySelectorAll('tr'); if (!rs.length) return;
     const th = tb.closest('table') && tb.closest('table').querySelector('thead');
     let h = 3 + (th ? th.offsetHeight : 0);
     for (let i = 0; i < Math.min(5, rs.length); i++) h += rs[i].offsetHeight;
@@ -270,6 +276,51 @@ U.perfTable('insiderPerf', rows, 'insider');
   size();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
   window.addEventListener('load', size, { once: true });
+})();
+
+/* Insider Overview: clicking an insider's row opens his transactions right under it — buys first,
+   then sells, each most recent first, with each trade's % change under the matching column group.
+   Clicking the name link still goes to the insider's page (TDW experiment; review before generalizing). */
+(function () {
+  const tb = document.getElementById('insiderPerf'); if (!tb) return;
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const fd = d => MON[+d.slice(5, 7) - 1] + ' ' + (+d.slice(8, 10)) + ', ' + d.slice(0, 4);
+  const pc = v => v == null ? '<td><span class="na">Too new.</span></td>' : '<td>' + U.pctCell(v) + '</td>';
+  const dash5 = '<td colspan="5"></td>';
+  const tRow = t => {
+    /* date only: the column group already says whether each row is a buy or a sell */
+    const cell5 = k5 => t.kind === k5 ? '<td class="num"><span class="na">—</span></td>' + pc(t.r6m) + pc(t.r1y) + pc(t.r2y) + pc(t.r3y) : dash5;
+    return '<tr class="io-d"><td class="io-d-date">' + fd(t.date) + '</td>' + cell5('buy') + cell5('sell') + '</tr>';
+  };
+  const enhance = () => {
+    const heads = [...tb.querySelectorAll('tr:not(.io-d)')];
+    if (!heads.length || heads[0].classList.contains('io-head')) return true;
+    heads.forEach((h, i) => {
+      h.classList.add('io-head');
+      const mine = byKey[rows[i].key].filter(t => t.kind === 'buy' || t.kind === 'sell');
+      const roleEl = h.querySelector('.name .role');
+      if (roleEl) roleEl.insertAdjacentHTML('beforebegin', '<span class="io-ind" aria-hidden="true">▸</span>');
+      else h.querySelector('.name').insertAdjacentHTML('beforeend', '<span class="io-ind" aria-hidden="true">▸</span>');
+      h.title = 'Show this insider\'s transactions';
+      h.addEventListener('click', e => {
+        if (e.target.closest('a')) return;           /* the name link still goes to the insider's page */
+        const open = h.classList.toggle('io-open');
+        const ind = h.querySelector('.io-ind'); if (ind) ind.textContent = open ? '▾' : '▸';
+        h.title = open ? 'Hide this insider\'s transactions' : 'Show this insider\'s transactions';
+        if (!open) { let n = h.nextElementSibling; while (n && n.classList.contains('io-d')) { const x = n; n = n.nextElementSibling; x.remove(); } return; }
+        const bs = mine.filter(t => t.kind === 'buy').sort((a, b) => b.date.localeCompare(a.date));
+        const ss = mine.filter(t => t.kind === 'sell').sort((a, b) => b.date.localeCompare(a.date));
+        const frag = document.createElement('tbody');
+        frag.innerHTML = bs.map(tRow).join('') + ss.map(tRow).join('');
+        let ref = h;
+        [...frag.children].forEach(r => { ref.after(r); ref = r; });
+      });
+    });
+    return true;
+  };
+  /* the tbody is filled after this script runs; enhance as soon as rows appear (idempotent) */
+  new MutationObserver(enhance).observe(tb, { childList: true });
+  enhance();
 })();
 
 /* Insider Transactions (under the price chart): 5 rows visible at a time; the rest scroll.
@@ -511,10 +562,12 @@ document.querySelectorAll('.upvote').forEach(btn => btn.addEventListener('click'
         if (sec.dataset.collapseDone) return;
         sec.dataset.collapseDone = '1';
         sec.classList.add('can-collapse');
+        if (h2.querySelector('.dist-pick')) sec.classList.add('arrow-only-head');
         const head = sec.querySelector('.sec-head');
         head.title = 'Hide this section';
         head.addEventListener('click', e => {
-          if (e.target.closest('.upvote') || e.target.closest('.info-i')) return;
+          if (e.target.closest('button, a, input, select, textarea')) return;   /* buttons inside a heading (horizon/kind pickers, upvotes) must not toggle the section */
+          if (h2.querySelector('.dist-pick') && !e.target.closest('.coll-ind')) return;   /* headings holding pickers: only the arrow toggles (user 2026-12-19) */
           const nowOpen = !sec.classList.toggle('is-collapsed');
           const ind = h2.querySelector('.coll-ind'); if (ind) ind.textContent = nowOpen ? '\u25BE' : '\u25B8';
           head.title = nowOpen ? 'Hide this section' : 'Show this section';
