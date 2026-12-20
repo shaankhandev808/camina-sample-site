@@ -227,7 +227,7 @@ U.cohortTable('companyPerf', buys, sells);
       options: { responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: 'index', intersect: false, axis: 'x' },
         plugins: { legend: { display: false }, tooltip: { filter: i => state.list[i.dataIndex] != null, callbacks: { title: i => (state.list[i[0].dataIndex] || {}).who + ' · ' + (state.list[i[0].dataIndex] || {}).date, label: c => H[state.hz] + ' later: ' + fmt(c.parsed.y) } } },
         scales: { x: { ticks: { display: false }, grid: { display: false } },
-                  y: { min: yv0[0], max: yv0[1], afterBuildTicks: ax => { ax.ticks = []; for (let v = YMIN; v <= YMAX; v += (state.step || 50)) ax.ticks.push({ value: v }); }, ticks: { callback: v => (v > 0 ? '+' : '') + v.toFixed(0) + '%' }, grid: { color: c => Math.abs(c.tick.value) < 1e-9 ? '#9AA0A6' : 'rgba(0,0,0,.06)' } } } },
+                  y: { min: yv0[0], max: yv0[1], afterBuildTicks: ax => { ax.ticks = []; for (let v = ax.min; v <= ax.max; v += (state.step || 50)) ax.ticks.push({ value: v }); }, ticks: { callback: v => (v > 0 ? '+' : '') + v.toFixed(0) + '%' }, grid: { color: c => Math.abs(c.tick.value) < 1e-9 ? '#9AA0A6' : 'rgba(0,0,0,.06)' } } } },
       plugins: [meanLine] });
   };
   [['distHz', 'hz'], ['distKind', 'kind']].forEach(([id, prop]) => {
