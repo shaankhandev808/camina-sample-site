@@ -196,7 +196,7 @@ tbody tr:hover { background: var(--surface-low); }
 }
 .paper-sec h2 {
   font-family: var(--display); font-size: clamp(30px, 3.6vw, 44px); line-height: 1.12;
-  font-weight: 700; letter-spacing: -0.8px; width: 732px; max-width: 100%; margin-bottom: 16px;
+  font-weight: 700; letter-spacing: -0.8px; width: 732px; max-width: 100%; margin-bottom: 24px;
 }
 .sec-lede { font-size: 16.5px; line-height: 1.6; color: var(--text-dim); width: 732px; max-width: 100%; margin-bottom: 36px; }
 .sec-lede .em-blue { color: var(--primary); font-weight: 600; }
