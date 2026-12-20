@@ -74,8 +74,10 @@ const tog = document.getElementById("holdingsToggle"); if (tog) tog.addEventList
   const b = e.target.closest("[data-hv]"); if (!b) return;
   const hv = b.dataset.hv, box = document.getElementById("holdingsToggle").parentNode.querySelector(".chart-box");
   document.getElementById("holdingsToggle").querySelectorAll("[data-hv]").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-checked", x === b ? "true" : "false"); });
-  box.querySelectorAll("[data-hv]").forEach(p => { p.hidden = p.dataset.hv !== hv; });
-  const ch = Chart.getChart(box.querySelector("[data-hv]:not([hidden]) canvas")); if (ch) ch.resize();
+  window.__fadeSwap(Array.from(box.querySelectorAll("canvas")), function () {
+    box.querySelectorAll("[data-hv]").forEach(p => { p.hidden = p.dataset.hv !== hv; });
+    const ch = Chart.getChart(box.querySelector("[data-hv]:not([hidden]) canvas")); if (ch) ch.resize();
+  });
 });
 
 /* each chart is built when it is within about one screen of the viewport */
@@ -118,7 +120,7 @@ const tog = document.getElementById("holdingsToggle"); if (tog) tog.addEventList
       ch.data.datasets[0].data = vals; ch.data.datasets[0].backgroundColor = colors;
       const yv = yRange(vals); state.step = yv[2];
       ch.options.scales.y.min = yv[0]; ch.options.scales.y.max = yv[1];
-      ch.options.animation = { duration: 450, easing: 'easeOutQuad' }; ch.update(); return;
+      ch.update(); return;
     }
     const yv0 = yRange(vals); state.step = yv0[2];
     new Chart(cv, {
@@ -135,7 +137,7 @@ const tog = document.getElementById("holdingsToggle"); if (tog) tog.addEventList
       const b = e.target.closest('.fbtn'); if (!b) return;
       document.getElementById(id).querySelectorAll('.fbtn').forEach(x => { x.classList.remove('on'); x.setAttribute('aria-checked', 'false'); });
       b.classList.add('on'); b.setAttribute('aria-checked', 'true');
-      state[prop] = (prop === 'hz') ? b.dataset.hz : b.dataset.kind; draw(); });
+      state[prop] = (prop === 'hz') ? b.dataset.hz : b.dataset.kind; window.__fadeSwap([document.getElementById('distChart')], draw); });
   });
   lazy('distChart', draw);
 })();

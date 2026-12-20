@@ -208,7 +208,7 @@ U.cohortTable('companyPerf', buys, sells);
     const st = [5, 10, 25, 50, 100, 200, 400].find(x => span <= x * 3.2) || 800;
     return [Math.floor((lo - st * .5) / st) * st, Math.ceil((hi + st * .5) / st) * st, st];
   };
-  const pad = a => a.concat(Array(Math.max(0, allN - a.length)).fill(null));
+  const pad = a => a;   /* bars spread across the full width, same as the executive pages (user 2026-12-20) */
   const draw = () => {
     const hz = state.hz, kind = state.kind, lab = H[hz];
     const list = listOf(kind, hz), vals = list.map(d => d.v);
@@ -217,16 +217,16 @@ U.cohortTable('companyPerf', buys, sells);
     const cv = document.getElementById('distChart'), ch = Chart.getChart(cv);
     const colors = pad(vals.map(v => v >= 0 ? '#1D4ED8' : '#DC2626'));
     if (ch) {
-      ch.data.labels = Array.from({ length: allN }, (_, i) => i + 1);
+      ch.data.labels = vals.map((_, i) => i + 1);
       ch.data.datasets[0].data = pad(vals); ch.data.datasets[0].backgroundColor = colors;
       const yv = yRange(vals); state.step = yv[2];
       ch.options.scales.y.min = yv[0]; ch.options.scales.y.max = yv[1];
-      ch.options.animation = { duration: 450, easing: 'easeOutQuad' }; ch.update(); return;
+      ch.update(); return;
     }
     const yv0 = yRange(vals); state.step = yv0[2];
     new Chart(cv, {
       type: 'bar',
-      data: { labels: Array.from({ length: allN }, (_, i) => i + 1), datasets: [{ data: pad(vals), backgroundColor: colors, borderWidth: 0, barThickness: 6, categoryPercentage: 1, barPercentage: 1 }] },
+      data: { labels: vals.map((_, i) => i + 1), datasets: [{ data: pad(vals), backgroundColor: colors, borderWidth: 0, barThickness: 6, categoryPercentage: 1, barPercentage: 1 }] },
       options: { responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: 'index', intersect: false, axis: 'x' },
         plugins: { legend: { display: false }, tooltip: { filter: i => state.list[i.dataIndex] != null, callbacks: { title: i => (state.list[i[0].dataIndex] || {}).who + ' · ' + (state.list[i[0].dataIndex] || {}).date, label: c => H[state.hz] + ' later: ' + fmt(c.parsed.y) } } },
         scales: { x: { ticks: { display: false }, grid: { display: false } },
@@ -238,7 +238,7 @@ U.cohortTable('companyPerf', buys, sells);
       const b = e.target.closest('.fbtn'); if (!b) return;
       document.getElementById(id).querySelectorAll('.fbtn').forEach(x => { x.classList.remove('on'); x.setAttribute('aria-checked', 'false'); });
       b.classList.add('on'); b.setAttribute('aria-checked', 'true');
-      state[prop] = (prop === 'hz') ? b.dataset.hz : b.dataset.kind; draw(); });
+      state[prop] = (prop === 'hz') ? b.dataset.hz : b.dataset.kind; window.__fadeSwap([document.getElementById('distChart')], draw); });
   });
   lazy('distChart', draw);
 })();
@@ -454,8 +454,10 @@ const tog = document.getElementById("holdingsToggle"); if (tog) tog.addEventList
   const b = e.target.closest("[data-hv]"); if (!b) return;
   const hv = b.dataset.hv, box = document.getElementById("holdingsToggle").parentNode.querySelector(".chart-box");
   document.getElementById("holdingsToggle").querySelectorAll("[data-hv]").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-checked", x === b ? "true" : "false"); });
-  box.querySelectorAll("[data-hv]").forEach(p => { p.hidden = p.dataset.hv !== hv; });
-  const ch = Chart.getChart(box.querySelector("[data-hv]:not([hidden]) canvas")); if (ch) ch.resize();
+  window.__fadeSwap(Array.from(box.querySelectorAll("canvas")), function () {
+    box.querySelectorAll("[data-hv]").forEach(p => { p.hidden = p.dataset.hv !== hv; });
+    const ch = Chart.getChart(box.querySelector("[data-hv]:not([hidden]) canvas")); if (ch) ch.resize();
+  });
 });
 lazy("inflectionChart", () => U.holdingsChart("inflectionChart", D.TRADES.filter(t => !(D.GROUP_EXCLUDE || []).includes(t.name_key)), { aggregate: true, noPrice: true, inflections: true, from: D.GROUP_FROM || "2022-06-14" }));
 

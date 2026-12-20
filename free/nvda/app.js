@@ -1,3 +1,10 @@
+/* fade-through for chart switches: dims the canvas, swaps data, brings it back (user 2026-12-20) */
+window.__fadeSwap = function (cvs, fn) {
+  cvs = (cvs || []).filter(Boolean);
+  if (!cvs.length || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { fn(); return; }
+  cvs.forEach(function (c) { c.style.transition = 'opacity .14s ease-out'; c.style.opacity = '0.12'; });
+  setTimeout(function () { fn(); cvs.forEach(function (c) { c.style.transition = 'opacity .32s ease-in'; c.style.opacity = '1'; }); }, 150);
+};
 window.weakText = c => { const m = [], o = []; (c || []).forEach(x => { const k = /^below (\d+)-DMA$/.exec(x); if (k) m.push(k[1] + 'DMA'); else if (!/^VIX/.test(x)) o.push(x); }); return [m.length ? 'Below ' + m.join(', ') : '', ...o].filter(Boolean).join(' · '); };
 /* ============================================================================
    app.js — shared rendering for the TDW sample company & insider pages.
@@ -71,7 +78,7 @@ window.weakText = c => { const m = [], o = []; (c || []).forEach(x => { const k 
       if (closeLbl) closeLbl.lastChild.textContent = pe ? (D.TICKER || 'TDW') + ' P/E' : (vx ? 'VIX close' : priceTxt);
       if (legend) legend.querySelectorAll('span').forEach(s => { if (/level/i.test(s.textContent)) s.style.display = vx ? 'none' : ''; });
       box.classList.toggle('pe-mode', pe || vx);
-      priceChart(canvasId, Object.assign({}, opts, { mode: b.dataset.mode }));
+      window.__fadeSwap([document.getElementById(canvasId)], function () { priceChart(canvasId, Object.assign({}, opts, { mode: b.dataset.mode })); });
     });
   }
 
@@ -545,9 +552,11 @@ window.weakText = c => { const m = [], o = []; (c || []).forEach(x => { const k 
     bar.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
       bar.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+      window.__fadeSwap([el], function () {
       const r = build(+b.dataset.years);
       chart.data.labels = r.labels; chart.data.datasets[0].data = r.value; chart.data.datasets[1].data = r.cashOut; if (showPx) chart.data.datasets[2].data = r.px;
       chart.update();
+      });
     });
   }
 
@@ -790,6 +799,7 @@ window.weakText = c => { const m = [], o = []; (c || []).forEach(x => { const k 
       const f = full.sets[k];
       Object.keys(f).forEach(key => { ds[key] = Array.isArray(f[key]) ? f[key].slice(cut) : f[key]; });
     });
+    chart.stop();
     chart.update();
   }
   /* left-axis tick labels are drawn left-aligned at the chart's left edge, so axis text lines up with titles, legends and tables */
@@ -845,7 +855,7 @@ window.weakText = c => { const m = [], o = []; (c || []).forEach(x => { const k 
           const b = e.target.closest('button'); if (!b) return;
           const y = +b.dataset.years; chosen[el.id] = y;
           bar.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
-          const ch = Chart.getChart(el); if (ch) { apply(ch, y); if (ch.$partner) apply(ch.$partner, y); }
+          const ch = Chart.getChart(el); if (ch) { window.__fadeSwap([ch.canvas, ch.$partner && ch.$partner.canvas], function () { apply(ch, y); if (ch.$partner) apply(ch.$partner, y); }); }
         });
       }
       const y = chosen[el.id] || 5;

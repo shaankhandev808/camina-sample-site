@@ -152,7 +152,7 @@
   bar.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     years = +b.dataset.years; bar.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
-    if (chart) draw();
+    if (chart) window.__fadeSwap([document.getElementById('sourceChart')], draw);
   });
   let done = false; const go = () => { if (done) return; done = true; if (io) io.disconnect(); draw(); };
   let io = null;
