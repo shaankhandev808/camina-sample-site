@@ -388,7 +388,7 @@ tbody tr:hover { background: var(--surface-low); }
 /* slim top nav: brand only, aligned with the content column */
 .site-header { background: var(--surface); border-bottom: 1px solid var(--border); }
 .site-header .header-inner { padding-top: 10px; padding-bottom: 10px; }
-.brand { font-family: var(--display); font-weight: 600; letter-spacing: -0.2px; font-size: 17px; color: var(--text); }
+.brand { font-family: var(--display); font-weight: 600; letter-spacing: -0.2px; font-size: 22px; color: var(--text); }
 .brand b { color: var(--primary); }
 .footer-brand { font-size: 22px; color: #fff; display: block; margin-bottom: 12px; }
 .footer-brand b { color: var(--primary); }
