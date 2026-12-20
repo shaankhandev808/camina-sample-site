@@ -176,10 +176,10 @@ U.cohortTable('companyPerf', buys, sells);
   const fmt = v => (v > 0 ? '+' : '') + v.toFixed(1) + '%';
   const H = { r6m: '6 Months', r1y: '1 Year', r2y: '2 Years', r3y: '3 Years' };
   const sec = document.createElement('section');
-  sec.innerHTML = `<div class="sec-head"><h2>How did ${D.TICKER || 'TDW'}'s price move
-      <span class="dist-pick" id="distHz" role="radiogroup" aria-label="Time after the trade">${Object.keys(H).map(k => `<button class="fbtn${k === 'r1y' ? ' on' : ''}" data-hz="${k}" role="radio" aria-checked="${k === 'r1y'}">${H[k]}</button>`).join('')}</span>
-      after each insider
-      <span class="dist-pick" id="distKind" role="radiogroup" aria-label="Transaction type"><button class="fbtn on" data-kind="buy" role="radio" aria-checked="true">Buy</button><button class="fbtn" data-kind="sell" role="radio" aria-checked="false">Sell</button></span>?</h2>
+  sec.innerHTML = `<div class="sec-head"><h2><span class="dist-line">How did ${D.TICKER || 'TDW'}'s price move
+      <span class="dist-pick" id="distHz" role="radiogroup" aria-label="Time after the trade">${Object.keys(H).map(k => `<button class="fbtn${k === 'r1y' ? ' on' : ''}" data-hz="${k}" role="radio" aria-checked="${k === 'r1y'}">${H[k]}</button>`).join('')}</span></span>
+      <span class="dist-line">after each insider
+      <span class="dist-pick" id="distKind" role="radiogroup" aria-label="Transaction type"><button class="fbtn on" data-kind="buy" role="radio" aria-checked="true">Buy</button><button class="fbtn" data-kind="sell" role="radio" aria-checked="false">Sell</button></span>?</span></h2>
     <span class="hint" id="distHint"></span>
     <button class="upvote" data-testid="button-upvote-dist" aria-label="upvote distribution">▲ <span>0</span></button></div>
     <div class="chart-box"><div class="legend plain"><span><i style="background:#1D4ED8"></i>Price rose</span><span><i style="background:#DC2626"></i>Price fell</span><span><i style="background:#111315"></i>Average</span></div>
@@ -204,15 +204,11 @@ U.cohortTable('companyPerf', buys, sells);
     const list = listOf(kind, hz), vals = list.map(d => d.v);
     state.list = list; state.mean = list.length ? vals.reduce((x, y) => x + y, 0) / vals.length : null;
     document.getElementById('distHint').textContent = `${lab} % change after each ${kind}, sorted low to high. ${list.length} ${kind}${list.length === 1 ? '' : 's'} old enough to measure.`;
-    const box = sec.querySelector('.chart-box'); let nt = box.querySelector('.note'); if (nt) nt.remove();
-    if (!list.length) { nt = document.createElement('div'); nt.className = 'note'; nt.textContent = `No ${kind}s have a ${lab} result yet.`; box.appendChild(nt); }
     const cv = document.getElementById('distChart'), ch = Chart.getChart(cv);
     const colors = pad(vals.map(v => v >= 0 ? '#1D4ED8' : '#DC2626'));
     if (ch) {
       ch.data.labels = Array.from({ length: allN }, (_, i) => i + 1);
       ch.data.datasets[0].data = pad(vals); ch.data.datasets[0].backgroundColor = colors;
-      ch.options.scales.x.title.text = `Each line is one ${kind}, lowest to highest ${lab} % change`;
-      ch.options.scales.y.title.text = lab + ' % change after the ' + kind;
       ch.options.animation = { duration: 450, easing: 'easeOutQuad' }; ch.update(); return;
     }
     new Chart(cv, {
@@ -220,8 +216,8 @@ U.cohortTable('companyPerf', buys, sells);
       data: { labels: Array.from({ length: allN }, (_, i) => i + 1), datasets: [{ data: pad(vals), backgroundColor: colors, borderWidth: 0, barThickness: 6, categoryPercentage: 1, barPercentage: 1 }] },
       options: { responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: 'index', intersect: false, axis: 'x' },
         plugins: { legend: { display: false }, tooltip: { filter: i => state.list[i.dataIndex] != null, callbacks: { title: i => (state.list[i[0].dataIndex] || {}).who + ' · ' + (state.list[i[0].dataIndex] || {}).date, label: c => H[state.hz] + ' later: ' + fmt(c.parsed.y) } } },
-        scales: { x: { title: { display: true, text: `Each line is one ${kind}, lowest to highest ${lab} % change` }, ticks: { display: false }, grid: { display: false } },
-                  y: { min: YMIN, max: YMAX, afterBuildTicks: ax => { ax.ticks = []; for (let v = YMIN; v <= YMAX; v += YSTEP) ax.ticks.push({ value: v }); }, title: { display: true, text: lab + ' % change after the ' + kind }, ticks: { callback: v => (v > 0 ? '+' : '') + v.toFixed(0) + '%' }, grid: { color: c => Math.abs(c.tick.value) < 1e-9 ? '#9AA0A6' : 'rgba(0,0,0,.06)' } } } },
+        scales: { x: { ticks: { display: false }, grid: { display: false } },
+                  y: { min: YMIN, max: YMAX, afterBuildTicks: ax => { ax.ticks = []; for (let v = YMIN; v <= YMAX; v += YSTEP) ax.ticks.push({ value: v }); }, ticks: { callback: v => (v > 0 ? '+' : '') + v.toFixed(0) + '%' }, grid: { color: c => Math.abs(c.tick.value) < 1e-9 ? '#9AA0A6' : 'rgba(0,0,0,.06)' } } } },
       plugins: [meanLine] });
   };
   [['distHz', 'hz'], ['distKind', 'kind']].forEach(([id, prop]) => {
@@ -248,6 +244,45 @@ const rows = Object.entries(byKey).map(([k, ts]) => {
 }).sort((a, b) => (b.buys + b.sells) - (a.buys + a.sells));
 U.perfTable('insiderPerf', rows, 'insider');
 
+/* Insider Overview: 5 rows visible at a time; the rest scroll within the table.
+   The tbody is filled after this script runs, so the sizing also watches for rows. */
+(function () {
+  const tb = document.getElementById('insiderPerf'); if (!tb) return;
+  const size = () => {
+    const sc = tb.closest('.table-scroll'); if (!sc) return;
+    const rs = tb.querySelectorAll('tr'); if (!rs.length) return;
+    const th = tb.closest('table') && tb.closest('table').querySelector('thead');
+    let h = 3 + (th ? th.offsetHeight : 0);
+    for (let i = 0; i < Math.min(5, rs.length); i++) h += rs[i].offsetHeight;
+    sc.style.maxHeight = h + 'px';
+    sc.style.overflowY = 'auto';
+  };
+  new MutationObserver(() => { if (tb.querySelectorAll('tr').length) size(); }).observe(tb, { childList: true });
+  size();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
+  window.addEventListener('load', size, { once: true });
+})();
+
+/* Insider Transactions (under the price chart): 5 rows visible at a time; the rest scroll.
+   Rows are rebuilt on every filter pick, so the sizing watches for any row changes; the delayed
+   re-measure catches rows that finish wrapping a moment after the rebuild. */
+(function () {
+  const tb = document.getElementById('txTable'); if (!tb) return;
+  const size = () => {
+    const sc = tb.closest('.table-scroll'); if (!sc) return;
+    const rs = tb.querySelectorAll('tr'); if (!rs.length) return;
+    const th = tb.closest('table') && tb.closest('table').querySelector('thead');
+    let h = 3 + (th ? th.offsetHeight : 0);
+    for (let i = 0; i < Math.min(5, rs.length); i++) h += rs[i].offsetHeight;
+    sc.style.maxHeight = h + 'px';
+    sc.style.overflowY = 'auto';
+  };
+  new MutationObserver(() => { size(); setTimeout(size, 200); }).observe(tb, { childList: true });
+  size();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
+  window.addEventListener('load', size, { once: true });
+})();
+
 /* weakness table: weakness buys grouped by insider, with each insider's average % change over all of his trades */
 (function () {
   const el = document.getElementById("weakCards"); if (!el) return;
@@ -273,17 +308,31 @@ U.perfTable('insiderPerf', rows, 'insider');
   const H = ['r6m', 'r1y', 'r2y', 'r3y'];
   const tn = v => v == null ? '<span class="na">Too new.</span>' : U.pctCell(v);
   let html = '<div class="table-scroll"><table class="weak-table"><thead><tr><th>Date</th><th>Price</th><th>Value</th><th>Measure</th><th>+6 mo</th><th>+1 yr</th><th>+2 yr</th><th>+3 yr</th></tr></thead><tbody>';
-  Object.keys(groups).sort((a, b) => order.indexOf(a) - order.indexOf(b)).forEach(k => {
+  const orderedKeys = Object.keys(groups).sort((a, b) => order.indexOf(a) - order.indexOf(b));
+  orderedKeys.forEach((k, gi) => {
     const list = groups[k], st = U.perfStats(list), latest = list[0];
-    html += `<tr class="weak-head"><td colspan="4"><div class="weak-name">${latest.insider}</div><div class="weak-sub">${latest.role} · ${list.length} weakness ${list.length === 1 ? 'buy' : 'buys'} out of ${kinds_buy(k)} ${kinds_buy(k) === 1 ? 'buy' : 'buys'} in total · ${U.fmtCompact(list.reduce((a, b) => a + b.value, 0))} · Average % change of ${list.length === 1 ? 'this buy' : 'these buys'}:</div></td>` +
+    html += `<tr class="weak-head weak-open" data-wg="${gi}"><td colspan="4"><div class="weak-name">${latest.insider}</div><div class="weak-sub">${latest.role} · ${list.length} weakness ${list.length === 1 ? 'buy' : 'buys'} out of ${kinds_buy(k)} ${kinds_buy(k) === 1 ? 'buy' : 'buys'} in total · ${U.fmtCompact(list.reduce((a, b) => a + b.value, 0))} · Average % change of ${list.length === 1 ? 'this buy' : 'these buys'}:</div></td>` +
       H.map(h => `<td>${tn(st[h + '_avg'])}</td>`).join('') + '</tr>';
     list.forEach(t => {
-      html += `<tr><td>${fmtDate(t.date)}</td><td>${t.price != null ? U.fmtUSD(t.price) : '—'}</td><td>${U.fmtCompact(t.value)}</td><td><em>${typeText(t)}</em></td>` +
+      html += `<tr class="weak-d" data-wg="${gi}"><td>${fmtDate(t.date)}</td><td>${t.price != null ? U.fmtUSD(t.price) : '—'}</td><td>${U.fmtCompact(t.value)}</td><td><em>${typeText(t)}</em></td>` +
         H.map(h => `<td>${tn(t[h])}</td>`).join('') + '</tr>';
     });
   });
   el.innerHTML = html + '</tbody></table></div>';
   el.className = '';
+  /* on load only each insider's summary row shows; clicking a row opens or closes that insider's individual buys */
+  el.querySelectorAll('.weak-d').forEach(r => { r.style.display = 'none'; });
+  el.querySelectorAll('.weak-head').forEach(h => {
+    h.style.cursor = 'pointer';
+    h.title = 'Show the individual buys';
+    h.addEventListener('click', () => {
+      const g = h.dataset.wg;
+      const ds = el.querySelectorAll('.weak-d[data-wg="' + g + '"]');
+      const show = ds.length && ds[0].style.display === 'none';
+      ds.forEach(r => { r.style.display = show ? '' : 'none'; });
+      h.title = show ? 'Hide the individual buys' : 'Show the individual buys';
+    });
+  });
 })();
 
 /* strength table: sells made well above the moving averages or with a high RSI, grouped by insider */
@@ -312,17 +361,30 @@ U.perfTable('insiderPerf', rows, 'insider');
   const tn = v => v == null ? '<span class="na">Too new.</span>' : U.pctCell(v);
   if (!weakBuys.length) { el.innerHTML = '<div class="table-scroll"><div style="padding:16px 24px;color:var(--text-dim);font-size:14px">No valid strength sells took place.</div></div>'; el.className = ''; return; }
   let html = '<div class="table-scroll"><table class="weak-table"><thead><tr><th>Date</th><th>Price</th><th>Value</th><th>Measure</th><th>+6 mo</th><th>+1 yr</th><th>+2 yr</th><th>+3 yr</th></tr></thead><tbody>';
-  Object.keys(groups).sort((a, b) => order.indexOf(a) - order.indexOf(b)).forEach(k => {
+  Object.keys(groups).sort((a, b) => order.indexOf(a) - order.indexOf(b)).forEach((k, gi) => {
     const list = groups[k], st = U.perfStats(list), latest = list[0];
-    html += `<tr class="weak-head"><td colspan="4"><div class="weak-name">${latest.insider}</div><div class="weak-sub">${latest.role} · ${list.length} strength ${list.length === 1 ? 'sell' : 'sells'} out of ${kinds_buy(k)} ${kinds_buy(k) === 1 ? 'sell' : 'sells'} in total · ${U.fmtCompact(list.reduce((a, b) => a + b.value, 0))} · Average % change of ${list.length === 1 ? 'this sell' : 'these sells'}:</div></td>` +
+    html += `<tr class="weak-head weak-open" data-wg="${gi}"><td colspan="4"><div class="weak-name">${latest.insider}</div><div class="weak-sub">${latest.role} · ${list.length} strength ${list.length === 1 ? 'sell' : 'sells'} out of ${kinds_buy(k)} ${kinds_buy(k) === 1 ? 'sell' : 'sells'} in total · ${U.fmtCompact(list.reduce((a, b) => a + b.value, 0))} · Average % change of ${list.length === 1 ? 'this sell' : 'these sells'}:</div></td>` +
       H.map(h => `<td>${tn(st[h + '_avg'])}</td>`).join('') + '</tr>';
     list.forEach(t => {
-      html += `<tr><td>${fmtDate(t.date)}</td><td>${t.price != null ? U.fmtUSD(t.price) : '—'}</td><td>${U.fmtCompact(t.value)}</td><td><em>${typeText(t)}</em></td>` +
+      html += `<tr class="weak-d" data-wg="${gi}"><td>${fmtDate(t.date)}</td><td>${t.price != null ? U.fmtUSD(t.price) : '—'}</td><td>${U.fmtCompact(t.value)}</td><td><em>${typeText(t)}</em></td>` +
         H.map(h => `<td>${tn(t[h])}</td>`).join('') + '</tr>';
     });
   });
   el.innerHTML = html + '</tbody></table></div>';
   el.className = '';
+  /* on load only each insider's summary row shows; clicking a row opens or closes that insider's individual sells */
+  el.querySelectorAll('.weak-d').forEach(r => { r.style.display = 'none'; });
+  el.querySelectorAll('.weak-head').forEach(h => {
+    h.style.cursor = 'pointer';
+    h.title = 'Show the individual sells';
+    h.addEventListener('click', () => {
+      const g = h.dataset.wg;
+      const ds = el.querySelectorAll('.weak-d[data-wg="' + g + '"]');
+      const show = ds.length && ds[0].style.display === 'none';
+      ds.forEach(r => { r.style.display = show ? '' : 'none'; });
+      h.title = show ? 'Hide the individual sells' : 'Show the individual sells';
+    });
+  });
 })();
 
 /* combined insider holdings: two views (shares, dollar value + price). Both are drawn once when the section
@@ -406,6 +468,57 @@ document.querySelectorAll('.upvote').forEach(btn => btn.addEventListener('click'
   render(buyEl, 'buys', detect('buy', 42, 3, 4), 'Threshold: 3 or more executives buying within 6 weeks.');
   render(sellEl, 'sells', detect('sell', 42, 3, 4), 'Threshold: 3 or more executives selling within 6 weeks.');
 
+  /* cluster tables: 5 cluster rows visible at a time; the rest scroll within the table,
+     like the Insider Overview sizing above */
+  [buyEl, sellEl].forEach(el => {
+    const tb = el.querySelector('tbody'); if (!tb) return;
+    const size = () => {
+      const rs = tb.querySelectorAll('tr'); if (!rs.length) return;
+      const thead = el.querySelector('thead'), cap = el.querySelector('.cluster-cap');
+      let h = 3 + (thead ? thead.offsetHeight : 0) + (cap ? cap.offsetHeight : 0);
+      for (let i = 0; i < Math.min(5, rs.length); i++) h += rs[i].offsetHeight;
+      el.style.maxHeight = h + 'px';
+      el.style.overflowY = 'auto';
+    };
+    size();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
+    window.addEventListener('load', size, { once: true });
+  });
+
+  /* collapsible sections: every section can be opened or closed by clicking its heading.
+     On load everything starts expanded (user's call 2026-12-19); he folds sections away as he likes.
+     Charts drawn while a section is closed resize when it reopens. */
+  (function () {
+    const setup = () => {
+      document.querySelectorAll('section').forEach(sec => {
+        const h2 = sec.querySelector('.sec-head h2'); if (!h2) return;
+        if (!h2.querySelector('.coll-ind')) {
+          /* (re)append the indicator — the cluster-title rewrite below can wipe it out */
+          const ind = document.createElement('span');
+          ind.className = 'coll-ind';
+          ind.textContent = sec.classList.contains('is-collapsed') ? '\u25B8' : '\u25BE';
+          h2.appendChild(ind);
+        }
+        if (sec.dataset.collapseDone) return;
+        sec.dataset.collapseDone = '1';
+        sec.classList.add('can-collapse');
+        const head = sec.querySelector('.sec-head');
+        head.title = 'Hide this section';
+        head.addEventListener('click', e => {
+          if (e.target.closest('.upvote') || e.target.closest('.info-i')) return;
+          const nowOpen = !sec.classList.toggle('is-collapsed');
+          const ind = h2.querySelector('.coll-ind'); if (ind) ind.textContent = nowOpen ? '\u25BE' : '\u25B8';
+          head.title = nowOpen ? 'Hide this section' : 'Show this section';
+          /* give the lazy chart loader a tick; then resize any charts drawn while hidden */
+          setTimeout(() => sec.querySelectorAll('canvas').forEach(cv => { const ch = Chart.getChart(cv); if (ch) ch.resize(); }), 80);
+        });
+      });
+    };
+    setup();
+    /* the Source section is inserted by page-source-company.js after this script runs; the observer also re-adds a wiped indicator */
+    new MutationObserver(setup).observe(document.body, { childList: true, subtree: true });
+  })();
+
   /* ---- chart above the tables: price, individual buys and sells, circles around clusters ---- */
   (function () {
     const cb = detect('buy', 42, 3, 4), cs = detect('sell', 42, 3, 4);
@@ -413,9 +526,11 @@ document.querySelectorAll('.upvote').forEach(btn => btn.addEventListener('click'
     (function () {
       const h = clSec.querySelector('h2'), hint = clSec.querySelector('.sec-head .hint');
       if (!h || !hint) return;
+      /* keep the collapse indicator when the title is rewritten to name only the kind that occurs */
+      const setTitle = txt => { const ind = h.querySelector('.coll-ind'); h.textContent = txt; if (ind) h.appendChild(ind); };
       if (cb.length && cs.length) return;                    /* both kinds: leave the full "Cluster Buys and Sells" text */
-      if (cs.length && !cb.length) { h.textContent = 'Cluster Sells'; hint.innerHTML = 'A <em>cluster sell</em> consists of 3 or more executives selling within the same 6 week period. A <em>strong cluster sell</em> consists of 4 or more executives selling within the same 6 week period, including at least one C-suite officer (such as the CEO or CFO). Cluster sells are circled in red and strong cluster sells are circled in bold red, when present.'; }
-      if (cb.length && !cs.length) { h.textContent = 'Cluster Buys'; hint.innerHTML = 'A <em>cluster buy</em> consists of 3 or more executives buying within the same 6 week period. A <em>strong cluster buy</em> consists of 4 or more executives buying within the same 6 week period, including at least one C-suite officer (such as the CEO or CFO). Cluster buys are circled in blue and strong cluster buys are circled in bold blue, when present.'; }
+      if (cs.length && !cb.length) { setTitle('Cluster Sells'); hint.innerHTML = 'A <em>cluster sell</em> consists of 3 or more executives selling within the same 6 week period. A <em>strong cluster sell</em> consists of 4 or more executives selling within the same 6 week period, including at least one C-suite officer (such as the CEO or CFO). Cluster sells are circled in red and strong cluster sells are circled in bold red, when present.'; }
+      if (cb.length && !cs.length) { setTitle('Cluster Buys'); hint.innerHTML = 'A <em>cluster buy</em> consists of 3 or more executives buying within the same 6 week period. A <em>strong cluster buy</em> consists of 4 or more executives buying within the same 6 week period, including at least one C-suite officer (such as the CEO or CFO). Cluster buys are circled in blue and strong cluster buys are circled in bold blue, when present.'; }
       if (!cb.length && !cs.length) clSec.style.display = 'none';
     })();
     window.__clusters = { cb, cs }; { const sc = window.Chart && Chart.getChart('sellChart'); if (sc) sc.update('none'); } if (window.__annotateTx) window.__annotateTx(); { const tc = window.Chart && Chart.getChart('txChart'); if (tc) tc.update('none'); }

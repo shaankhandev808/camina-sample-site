@@ -39,6 +39,26 @@ document.getElementById('txFilters').addEventListener('click', e => {
   b.classList.add('on'); mkTx(b.dataset.f);
 });
 
+/* Transactions Record: 5 rows visible at a time; the rest scroll.
+   Rows are rebuilt on every filter pick, so the sizing watches for any row changes; the delayed
+   re-measure catches rows that finish wrapping a moment after the rebuild. */
+(function () {
+  const tb = document.getElementById('txTable'); if (!tb) return;
+  const size = () => {
+    const sc = tb.closest('.table-scroll'); if (!sc) return;
+    const rs = tb.querySelectorAll('tr'); if (!rs.length) return;
+    const th = tb.closest('table') && tb.closest('table').querySelector('thead');
+    let h = 3 + (th ? th.offsetHeight : 0);
+    for (let i = 0; i < Math.min(5, rs.length); i++) h += rs[i].offsetHeight;
+    sc.style.maxHeight = h + 'px';
+    sc.style.overflowY = 'auto';
+  };
+  new MutationObserver(() => { size(); setTimeout(size, 200); }).observe(tb, { childList: true });
+  size();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
+  window.addEventListener('load', size, { once: true });
+})();
+
 /* upvotes */
 document.querySelectorAll('.upvote').forEach(btn => btn.addEventListener('click', () => {
   const n = btn.querySelector('span');
@@ -78,8 +98,8 @@ lazy("holdingsChart", () => U.holdingsChart("holdingsChart", mine, B.until ? { s
       data: { labels: list.map((d, i) => i + 1), datasets: [{ data: vals, backgroundColor: vals.map(v => v >= 0 ? '#1D4ED8' : '#DC2626'), borderWidth: 0, barThickness: 6, categoryPercentage: 1, barPercentage: 1 }] },
       options: { responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: 'index', intersect: false, axis: 'x' },
         plugins: { legend: { display: false }, tooltip: { callbacks: { title: i => list[i[0].dataIndex].who + ' · ' + list[i[0].dataIndex].date, label: c => hz + ' later: ' + fmt(c.parsed.y) } } },
-        scales: { x: { title: { display: true, text: `Each line is one ${kind}, lowest to highest ${hz} % change` }, ticks: { display: false }, grid: { display: false } },
-                  y: { title: { display: true, text: hz + ' % change after the ' + kind }, ticks: { callback: v => (v > 0 ? '+' : '') + v.toFixed(0) + '%' }, grid: { color: c => Math.abs(c.tick.value) < 1e-9 ? '#9AA0A6' : 'rgba(0,0,0,.06)' } } } },
+        scales: { x: { ticks: { display: false }, grid: { display: false } },
+                  y: { ticks: { callback: v => (v > 0 ? '+' : '') + v.toFixed(0) + '%' }, grid: { color: c => Math.abs(c.tick.value) < 1e-9 ? '#9AA0A6' : 'rgba(0,0,0,.06)' } } } },
       plugins: [meanLine] }));
   };
   make('distBuy1y', myBuys, 'buy', 'r1y', '1-year');
@@ -116,17 +136,30 @@ lazy('inflectionChart', () => U.holdingsChart('inflectionChart', mine, { aggrega
   const tn = v => v == null ? '<span class="na">Too new.</span>' : U.pctCell(v);
   if (!weakBuys.length) { el.innerHTML = '<div class="table-scroll"><div style="padding:16px 24px;color:var(--text-dim);font-size:14px">No valid weakness buys took place.</div></div>'; el.className = ''; return; }
   let html = '<div class="table-scroll"><table class="weak-table"><thead><tr><th>Date</th><th>Price</th><th>Value</th><th>Measure</th><th>+6 mo</th><th>+1 yr</th><th>+2 yr</th><th>+3 yr</th></tr></thead><tbody>';
-  Object.keys(groups).sort((a, b) => order.indexOf(a) - order.indexOf(b)).forEach(k => {
+  Object.keys(groups).sort((a, b) => order.indexOf(a) - order.indexOf(b)).forEach((k, gi) => {
     const list = groups[k], st = U.perfStats(list), latest = list[0];
-    html += `<tr class="weak-head"><td colspan="4"><div class="weak-name">${latest.insider}</div><div class="weak-sub">${latest.role} · ${list.length} weakness ${list.length === 1 ? 'buy' : 'buys'} out of ${kinds_buy(k)} ${kinds_buy(k) === 1 ? 'buy' : 'buys'} in total · ${U.fmtCompact(list.reduce((a, b) => a + b.value, 0))} · Average % change of ${list.length === 1 ? 'this buy' : 'these buys'}:</div></td>` +
+    html += `<tr class="weak-head weak-open" data-wg="${gi}"><td colspan="4"><div class="weak-name">${latest.insider}</div><div class="weak-sub">${latest.role} · ${list.length} weakness ${list.length === 1 ? 'buy' : 'buys'} out of ${kinds_buy(k)} ${kinds_buy(k) === 1 ? 'buy' : 'buys'} in total · ${U.fmtCompact(list.reduce((a, b) => a + b.value, 0))} · Average % change of ${list.length === 1 ? 'this buy' : 'these buys'}:</div></td>` +
       H.map(h => `<td>${tn(st[h + '_avg'])}</td>`).join('') + '</tr>';
     list.forEach(t => {
-      html += `<tr><td>${fmtDate(t.date)}</td><td>${t.price != null ? U.fmtUSD(t.price) : '—'}</td><td>${U.fmtCompact(t.value)}</td><td><em>${typeText(t)}</em></td>` +
+      html += `<tr class="weak-d" data-wg="${gi}"><td>${fmtDate(t.date)}</td><td>${t.price != null ? U.fmtUSD(t.price) : '—'}</td><td>${U.fmtCompact(t.value)}</td><td><em>${typeText(t)}</em></td>` +
         H.map(h => `<td>${tn(t[h])}</td>`).join('') + '</tr>';
     });
   });
   el.innerHTML = html + '</tbody></table></div>';
   el.className = '';
+  /* on load only each insider's summary row shows; clicking a row opens or closes that insider's individual buys */
+  el.querySelectorAll('.weak-d').forEach(r => { r.style.display = 'none'; });
+  el.querySelectorAll('.weak-head').forEach(h => {
+    h.style.cursor = 'pointer';
+    h.title = 'Show the individual buys';
+    h.addEventListener('click', () => {
+      const g = h.dataset.wg;
+      const ds = el.querySelectorAll('.weak-d[data-wg="' + g + '"]');
+      const show = ds.length && ds[0].style.display === 'none';
+      ds.forEach(r => { r.style.display = show ? '' : 'none'; });
+      h.title = show ? 'Hide the individual buys' : 'Show the individual buys';
+    });
+  });
 })();
 
 /* strength table: sells made well above the moving averages or with a high RSI, grouped by insider */
@@ -155,17 +188,30 @@ lazy('inflectionChart', () => U.holdingsChart('inflectionChart', mine, { aggrega
   const tn = v => v == null ? '<span class="na">Too new.</span>' : U.pctCell(v);
   if (!weakBuys.length) { el.innerHTML = '<div class="table-scroll"><div style="padding:16px 24px;color:var(--text-dim);font-size:14px">No valid strength sells took place.</div></div>'; el.className = ''; return; }
   let html = '<div class="table-scroll"><table class="weak-table"><thead><tr><th>Date</th><th>Price</th><th>Value</th><th>Measure</th><th>+6 mo</th><th>+1 yr</th><th>+2 yr</th><th>+3 yr</th></tr></thead><tbody>';
-  Object.keys(groups).sort((a, b) => order.indexOf(a) - order.indexOf(b)).forEach(k => {
+  Object.keys(groups).sort((a, b) => order.indexOf(a) - order.indexOf(b)).forEach((k, gi) => {
     const list = groups[k], st = U.perfStats(list), latest = list[0];
-    html += `<tr class="weak-head"><td colspan="4"><div class="weak-name">${latest.insider}</div><div class="weak-sub">${latest.role} · ${list.length} strength ${list.length === 1 ? 'sell' : 'sells'} out of ${kinds_buy(k)} ${kinds_buy(k) === 1 ? 'sell' : 'sells'} in total · ${U.fmtCompact(list.reduce((a, b) => a + b.value, 0))} · Average % change of ${list.length === 1 ? 'this sell' : 'these sells'}:</div></td>` +
+    html += `<tr class="weak-head weak-open" data-wg="${gi}"><td colspan="4"><div class="weak-name">${latest.insider}</div><div class="weak-sub">${latest.role} · ${list.length} strength ${list.length === 1 ? 'sell' : 'sells'} out of ${kinds_buy(k)} ${kinds_buy(k) === 1 ? 'sell' : 'sells'} in total · ${U.fmtCompact(list.reduce((a, b) => a + b.value, 0))} · Average % change of ${list.length === 1 ? 'this sell' : 'these sells'}:</div></td>` +
       H.map(h => `<td>${tn(st[h + '_avg'])}</td>`).join('') + '</tr>';
     list.forEach(t => {
-      html += `<tr><td>${fmtDate(t.date)}</td><td>${t.price != null ? U.fmtUSD(t.price) : '—'}</td><td>${U.fmtCompact(t.value)}</td><td><em>${typeText(t)}</em></td>` +
+      html += `<tr class="weak-d" data-wg="${gi}"><td>${fmtDate(t.date)}</td><td>${t.price != null ? U.fmtUSD(t.price) : '—'}</td><td>${U.fmtCompact(t.value)}</td><td><em>${typeText(t)}</em></td>` +
         H.map(h => `<td>${tn(t[h])}</td>`).join('') + '</tr>';
     });
   });
   el.innerHTML = html + '</tbody></table></div>';
   el.className = '';
+  /* on load only each insider's summary row shows; clicking a row opens or closes that insider's individual sells */
+  el.querySelectorAll('.weak-d').forEach(r => { r.style.display = 'none'; });
+  el.querySelectorAll('.weak-head').forEach(h => {
+    h.style.cursor = 'pointer';
+    h.title = 'Show the individual sells';
+    h.addEventListener('click', () => {
+      const g = h.dataset.wg;
+      const ds = el.querySelectorAll('.weak-d[data-wg="' + g + '"]');
+      const show = ds.length && ds[0].style.display === 'none';
+      ds.forEach(r => { r.style.display = show ? '' : 'none'; });
+      h.title = show ? 'Hide the individual sells' : 'Show the individual sells';
+    });
+  });
 })();
 
 
@@ -177,4 +223,36 @@ lazy('inflectionChart', () => U.holdingsChart('inflectionChart', mine, { aggrega
   const cell = v => v ? U.fmtUSD(v, 0) : '<span class="na">—</span>';
   const cols = D.COMP_COLS || ['salary', 'stock_awards', 'option_awards', 'other', 'total'];
   compEl.innerHTML = D.COMP[B.key].map(c => `<tr><td class="num">${c.year}</td>` + cols.map(k => `<td class="num"${k === 'total' ? ' style="font-weight:650"' : ''}>${cell(c[k])}</td>`).join('') + '</tr>').join('');
+})();
+
+/* collapsible sections: every section can be opened or closed by clicking its heading.
+   On load everything starts expanded (user's call 2026-12-19); he folds sections away as he likes.
+   The observer also picks up the distribution-chart sections this script inserts after execPerf,
+   and any section page-source.js adds. */
+(function () {
+  const setup = () => {
+    document.querySelectorAll('section').forEach(sec => {
+      const h2 = sec.querySelector('.sec-head h2'); if (!h2) return;
+      if (!h2.querySelector('.coll-ind')) {
+        const ind = document.createElement('span');
+        ind.className = 'coll-ind';
+        ind.textContent = sec.classList.contains('is-collapsed') ? '\u25B8' : '\u25BE';
+        h2.appendChild(ind);
+      }
+      if (sec.dataset.collapseDone) return;
+      sec.dataset.collapseDone = '1';
+      sec.classList.add('can-collapse');
+      const head = sec.querySelector('.sec-head');
+      head.title = 'Hide this section';
+      head.addEventListener('click', e => {
+        if (e.target.closest('.upvote') || e.target.closest('.info-i')) return;
+        const nowOpen = !sec.classList.toggle('is-collapsed');
+        const ind = h2.querySelector('.coll-ind'); if (ind) ind.textContent = nowOpen ? '\u25BE' : '\u25B8';
+        head.title = nowOpen ? 'Hide this section' : 'Show this section';
+        setTimeout(() => sec.querySelectorAll('canvas').forEach(cv => { const ch = Chart.getChart(cv); if (ch) ch.resize(); }), 80);
+      });
+    });
+  };
+  setup();
+  new MutationObserver(setup).observe(document.body, { childList: true, subtree: true });
 })();

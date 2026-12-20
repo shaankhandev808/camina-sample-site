@@ -7,7 +7,7 @@
 <title>AAPL — Insider Transactions</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%231D4ED8'/></svg>">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=528">
+<link rel="stylesheet" href="styles.css?v=530">
 </head>
 <body>
 
@@ -60,7 +60,7 @@
 
   <section>
     <div class="sec-head">
-      <h2>AAPL Price vs. Insider Buy / Sell Levels<span class="info-i" tabindex="0" aria-label="About this section" data-testid="info-levels">i<span class="info-pop" role="tooltip">Camina uses machine learning to calculate buy- and sell- levels, with a dynamic rolling average as a fallback.</span></span></h2>
+      <h2>AAPL Price vs. Insider Buy / Sell Levels</h2>
       <button class="upvote" data-testid="button-upvote-chart" aria-label="upvote chart">▲ <span>0</span></button>
     </div><div class="chart-box rise rise-3">
       <div class="legend">
@@ -116,23 +116,14 @@
   </section>
 
   <section>
-    <div class="ai-block rise">
-      <h3>Summary</h3>
-      <p>Insiders sold 5.0M shares worth $1.06B, equal to 39% of the combined holding at the start of the period. No buys were recorded, so cash flowed in one direction only. Sells were recorded in 19 of 20 quarters; the longest run without a sell was 1 quarter, from Q1 2026 to Q1 2026.</p>
-      <p>Thirteen cluster sells accounted for 87% of sold dollars ($916M of $1.06B), and eight of them were strong. Cluster sells per year: 3 in 2022, 2 in 2023, 3 in 2024, 2 in 2025 and 3 in 2026. The longest stretch between cluster sells ran 182 days, from Oct 2, 2025 to Apr 2, 2026. The close was higher one year later after 9 of 10 measurable cluster sells, with an average 1-year % change of +16%. No cluster buys occurred.</p>
-      <p>73% of sold dollars (79% of sells by count) were executed with the close within 10% of its trailing 52-week high. On sell days the close averaged 9% above its 200-day average, and 83% of sells were made above it.</p>
-    </div>
-  </section>
-
-  <section>
     <div class="sec-head">
       <h2>Insider Holdings Over Time</h2>
       <span class="hint">Number of shares held by insiders (top) and combined dollar value of these shares (bottom), shown against the AAPL closing price.</span>
       <button class="upvote" data-testid="button-upvote-group-holdings" aria-label="upvote combined holdings">▲ <span>0</span></button>
     </div>
     <div class="holdings-toggle" id="holdingsToggle" role="radiogroup" aria-label="Holdings view">
-      <button class="fbtn on" data-hv="shares" role="radio" aria-checked="true" data-testid="button-holdings-shares">Number of shares held by all insiders</button>
-      <button class="fbtn" data-hv="value" role="radio" aria-checked="false" data-testid="button-holdings-value">Combined $ value of shares held by all insiders and the AAPL price</button>
+      <button class="fbtn on" data-hv="shares" role="radio" aria-checked="true" data-testid="button-holdings-shares">Number of Shares Held by All Insiders</button>
+      <button class="fbtn" data-hv="value" role="radio" aria-checked="false" data-testid="button-holdings-value">Combined Dollar Value of Shares Held by All Insiders Versus AAPL Price</button>
     </div>
     <div class="chart-box rise split">
       <div id="holdingsPanes">
@@ -165,15 +156,6 @@
     <div class="chart-box rise">
       <div class="legend"><span><i style="background:#111315"></i># shares held</span><span><i style="background:repeating-linear-gradient(90deg,#B8BDC3 0 6px,transparent 6px 10px)"></i>AAPL close</span></div>
       <canvas id="inflectionChart" height="330"></canvas>
-    </div>
-  </section>
-
-  <section>
-    <div class="ai-block rise">
-      <h3>Summary</h3>
-      <p>From Dec 2021 to Dec 2026 the close changed +96% and the number of shares held changed -13%, so the increase in the dollar value of holdings (+70%) came almost entirely from price. The number of shares held peaked in Oct 2022 and the dollar value peaked 50 months later, in Nov 2026; at the value peak the number of shares held was 13% below its own peak.</p>
-      <p>Shares sold equaled 39% of the starting holding, while the combined holding changed -13%; awards and option exercises replaced a large part of what was sold. Cumulative cash-out reached $837M by Dec 14, 2026, equal to 30% of the $2.83B dollar value of holdings on that date; the amount taken out was a small part of the value insiders held. 80% of the end-of-period value came from shares already held at the start, so the dollar path of holdings followed the price of shares that were held throughout.</p>
-      <p>The combined holding did not reverse direction by an amount large enough to register as an inflection; it moved from 9.8M to 8.5M shares (-13%) in one direction on balance.</p>
     </div>
   </section>
 
@@ -212,22 +194,13 @@
     <div class="grid cards-3" id="strengthCards"></div>
   </section>
 
-  <section>
-    <div class="ai-block rise">
-      <h3>Summary</h3>
-      <p>12 of the 20 directors and officers on record sold shares. The number of different insiders selling by year was 6 in 2023, 7 in 2024, 7 in 2025 and 8 in 2026; the widest participation was in 2026.</p>
-      <p>19% of sells came with RSI at or above 65 and 5% with RSI below 40; 69% were made with the close above its 50-day average.</p>
-      <p>The close was higher one year after 90% of the 67 measurable sells, with an average 1-year % change of +16%. Across all weeks in the same stretch, the close was higher one year later in 90% of weeks, with an average 1-year % change of +20%.</p>
-    </div>
-  </section>
-
 </div>
 
 <script>window.__CASH_PRICE=1</script>
 <script src="chart.umd.min.js"></script>
 <script src="data/bundle.js"></script>
 <script src="app.js?v=534"></script>
-<script src="page-company.js?v=560"></script>
+<script src="page-company.js?v=563"></script>
 <script src="page-source-company.js?v=4"></script>
 </body>
 </html>

@@ -7,7 +7,7 @@
 <title>NBIS — Insider Transactions</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%231D4ED8'/></svg>">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=528">
+<link rel="stylesheet" href="styles.css?v=530">
 </head>
 <body>
 
@@ -54,7 +54,7 @@
 
   <section>
     <div class="sec-head">
-      <h2>NBIS Price vs. Insider Buy / Sell Levels<span class="info-i" tabindex="0" aria-label="About this section" data-testid="info-levels">i<span class="info-pop" role="tooltip">Camina uses machine learning to calculate buy- and sell- levels, with a dynamic rolling average as a fallback.</span></span></h2>
+      <h2>NBIS Price vs. Insider Buy / Sell Levels</h2>
       <button class="upvote" data-testid="button-upvote-chart" aria-label="upvote chart">▲ <span>0</span></button>
     </div><div class="chart-box rise rise-3">
       <div class="legend">
@@ -110,23 +110,14 @@
   </section>
 
   <section>
-    <div class="ai-block rise">
-      <h3>Summary</h3>
-      <p>Insiders sold 1.5M shares worth $322M, equal to 40% of the combined holding at the start of the period. They bought 2K shares worth $330K, an average of $164.07 per share against $211.78 per share for sells.</p>
-      <p>Six cluster sells accounted for 100% of sold dollars ($322M of $322M), and five of them were strong. Cluster sells per year: 6 in 2026. No cluster buys occurred.</p>
-      <p>42% of sold dollars (38% of sells by count) were executed with the close within 10% of its trailing 52-week high. On sell days the close averaged 53% above its 200-day average, and 88% of sells were made above it. On buy days the close averaged 4% below its 200-day average.</p>
-    </div>
-  </section>
-
-  <section>
     <div class="sec-head">
       <h2>Insider Holdings Over Time</h2>
       <span class="hint">Number of shares held by insiders (top) and combined dollar value of these shares (bottom), shown against the NBIS closing price.</span>
       <button class="upvote" data-testid="button-upvote-group-holdings" aria-label="upvote combined holdings">▲ <span>0</span></button>
     </div>
     <div class="holdings-toggle" id="holdingsToggle" role="radiogroup" aria-label="Holdings view">
-      <button class="fbtn on" data-hv="shares" role="radio" aria-checked="true" data-testid="button-holdings-shares">Number of shares held by all insiders</button>
-      <button class="fbtn" data-hv="value" role="radio" aria-checked="false" data-testid="button-holdings-value">Combined $ value of shares held by all insiders and the NBIS price</button>
+      <button class="fbtn on" data-hv="shares" role="radio" aria-checked="true" data-testid="button-holdings-shares">Number of Shares Held by All Insiders</button>
+      <button class="fbtn" data-hv="value" role="radio" aria-checked="false" data-testid="button-holdings-value">Combined Dollar Value of Shares Held by All Insiders Versus NBIS Price</button>
     </div>
     <div class="chart-box rise split">
       <div id="holdingsPanes">
@@ -159,15 +150,6 @@
     <div class="chart-box rise">
       <div class="legend"><span><i style="background:#111315"></i># shares held</span><span><i style="background:repeating-linear-gradient(90deg,#B8BDC3 0 6px,transparent 6px 10px)"></i>NBIS close</span></div>
       <canvas id="inflectionChart" height="330"></canvas>
-    </div>
-  </section>
-
-  <section>
-    <div class="ai-block rise">
-      <h3>Summary</h3>
-      <p>From Oct 2024 to Dec 2026 the close changed +329% and the number of shares held changed -25%, so the increase in the dollar value of holdings (+220%) came almost entirely from price. The number of shares held peaked in Oct 2024 and the dollar value peaked 20 months later, in Jun 2026; at the value peak the number of shares held was 5% below its own peak. From the value peak to the end of the period the dollar value fell 77% while the number of shares held changed -21%, a decline that came from price and share count together.</p>
-      <p>Shares sold equaled 40% of the starting holding, while the combined holding changed -25%; the decline was close to the shares sold. Cumulative cash-out reached $322M by Dec 14, 2026, equal to 134% of the $240M dollar value of holdings on that date. 91% of the end-of-period value came from shares already held at the start, so the dollar path of holdings followed the price of shares that were held throughout.</p>
-      <p>The combined holding did not reverse direction by an amount large enough to register as an inflection; it moved from 3.8M to 2.9M shares (-25%) in one direction on balance.</p>
     </div>
   </section>
 
@@ -206,21 +188,13 @@
     <div class="grid cards-3" id="strengthCards"></div>
   </section>
 
-  <section>
-    <div class="ai-block rise">
-      <h3>Summary</h3>
-      <p>10 of the 14 directors and officers on record sold shares and 1 bought.</p>
-      <p>29% of sells came with RSI at or above 65 and 5% with RSI below 40; 74% were made with the close above its 50-day average. 11 of the 11 buys (100%) were made in weakness, and 0 with the VIX at or above 25.</p>
-    </div>
-  </section>
-
 </div>
 
 <script>window.__CASH_PRICE=1</script>
 <script src="chart.umd.min.js"></script>
 <script src="data/bundle.js"></script>
 <script src="app.js?v=534"></script>
-<script src="page-company.js?v=560"></script>
+<script src="page-company.js?v=563"></script>
 <script src="page-source-company.js?v=4"></script>
 </body>
 </html>

@@ -7,7 +7,7 @@
 <title>MSFT — Insider Transactions</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%231D4ED8'/></svg>">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=528">
+<link rel="stylesheet" href="styles.css?v=530">
 </head>
 <body>
 
@@ -58,7 +58,7 @@
 
   <section>
     <div class="sec-head">
-      <h2>MSFT Price vs. Insider Buy / Sell Levels<span class="info-i" tabindex="0" aria-label="About this section" data-testid="info-levels">i<span class="info-pop" role="tooltip">Camina uses machine learning to calculate buy- and sell- levels, with a dynamic rolling average as a fallback.</span></span></h2>
+      <h2>MSFT Price vs. Insider Buy / Sell Levels</h2>
       <button class="upvote" data-testid="button-upvote-chart" aria-label="upvote chart">▲ <span>0</span></button>
     </div><div class="chart-box rise rise-3">
       <div class="legend">
@@ -114,23 +114,14 @@
   </section>
 
   <section>
-    <div class="ai-block rise">
-      <h3>Summary</h3>
-      <p>Insiders sold 1.3M shares worth $524M, equal to 48% of the combined holding at the start of the period. They bought 12K shares worth $4.4M, an average of $365.49 per share against $406.86 per share for sells. Sells were recorded in 18 of 20 quarters; the longest run without a sell was 1 quarter, from Q2 2022 to Q2 2022.</p>
-      <p>Ten cluster sells accounted for 74% of sold dollars ($388M of $524M), and four of them were strong. Cluster sells per year: 1 in 2022, 2 in 2023, 3 in 2024, 2 in 2025 and 2 in 2026. The longest stretch between cluster sells ran 231 days, from Sep 12, 2022 to May 1, 2023. The close was higher one year later after 5 of 8 measurable cluster sells, with an average 1-year % change of +13%. No cluster buys occurred.</p>
-      <p>71% of sold dollars (67% of sells by count) were executed with the close within 10% of its trailing 52-week high. On sell days the close averaged 8% above its 200-day average, and 72% of sells were made above it. On buy days the close averaged 4% below its 200-day average.</p>
-    </div>
-  </section>
-
-  <section>
     <div class="sec-head">
       <h2>Insider Holdings Over Time</h2>
       <span class="hint">Number of shares held by insiders (top) and combined dollar value of these shares (bottom), shown against the MSFT closing price.</span>
       <button class="upvote" data-testid="button-upvote-group-holdings" aria-label="upvote combined holdings">▲ <span>0</span></button>
     </div>
     <div class="holdings-toggle" id="holdingsToggle" role="radiogroup" aria-label="Holdings view">
-      <button class="fbtn on" data-hv="shares" role="radio" aria-checked="true" data-testid="button-holdings-shares">Number of shares held by all insiders</button>
-      <button class="fbtn" data-hv="value" role="radio" aria-checked="false" data-testid="button-holdings-value">Combined $ value of shares held by all insiders and the MSFT price</button>
+      <button class="fbtn on" data-hv="shares" role="radio" aria-checked="true" data-testid="button-holdings-shares">Number of Shares Held by All Insiders</button>
+      <button class="fbtn" data-hv="value" role="radio" aria-checked="false" data-testid="button-holdings-value">Combined Dollar Value of Shares Held by All Insiders Versus MSFT Price</button>
     </div>
     <div class="chart-box rise split">
       <div id="holdingsPanes">
@@ -163,15 +154,6 @@
     <div class="chart-box rise">
       <div class="legend"><span><i style="background:#111315"></i># shares held</span><span><i style="background:repeating-linear-gradient(90deg,#B8BDC3 0 6px,transparent 6px 10px)"></i>MSFT close</span></div>
       <canvas id="inflectionChart" height="330"></canvas>
-    </div>
-  </section>
-
-  <section>
-    <div class="ai-block rise">
-      <h3>Summary</h3>
-      <p>From Dec 2021 to Dec 2026 the close changed +31% and the number of shares held changed -4%, so the increase in the dollar value of holdings (+26%) came almost entirely from price. The number of shares held peaked in Aug 2022 and the dollar value peaked 49 months later, in Oct 2026; at the value peak the number of shares held was 4% below its own peak. From the value peak to the end of the period the dollar value fell 22% while the number of shares held changed -2%, a decline that came from price and share count together.</p>
-      <p>Shares sold equaled 48% of the starting holding, while the combined holding changed -4%; awards and option exercises replaced a large part of what was sold. Cumulative cash-out reached $508M by Dec 15, 2026, equal to 48% of the $1.07B dollar value of holdings on that date; the amount taken out was a small part of the value insiders held. Awards supplied 47% of the end-of-period value, 53% came from shares held at the start, so holdings were rebuilt mainly through awards during the period.</p>
-      <p>Eleven inflections were detected (five upturns, six downturns). All five upturns fell in July or August (2022, 2023, 2024, 2025 and 2026), a repeated calendar pattern. Five of the six downturns fell in October or November (2022, 2023, 2024, 2025 and 2026), a repeated calendar pattern. The largest move in the number of shares held began with the upturn on Aug 17, 2025 (+10% by Oct 2025). The close was higher 12 months after 3 of 4 upturns. The close was higher 12 months after 4 of 5 downturns.</p>
     </div>
   </section>
 
@@ -210,22 +192,13 @@
     <div class="grid cards-3" id="strengthCards"></div>
   </section>
 
-  <section>
-    <div class="ai-block rise">
-      <h3>Summary</h3>
-      <p>10 of the 18 directors and officers on record sold shares and 3 bought. Between 6 and 7 different insiders sold in each year, a stable level of participation.</p>
-      <p>27% of sells came with RSI at or above 65 and 4% with RSI below 40; 67% were made with the close above its 50-day average. 3 of the 4 buys (75%) were made in weakness, and 2 with the VIX at or above 25.</p>
-      <p>The close was higher one year after 73% of the 55 measurable sells, with an average 1-year % change of +14%. Across all weeks in the same stretch, the close was higher one year later in 75% of weeks, with an average 1-year % change of +17%. After buys, the close was higher one year later in 33% of 3 measurable cases, with an average 1-year % change of -10%.</p>
-    </div>
-  </section>
-
 </div>
 
 <script>window.__CASH_PRICE=1</script>
 <script src="chart.umd.min.js"></script>
 <script src="data/bundle.js"></script>
 <script src="app.js?v=534"></script>
-<script src="page-company.js?v=560"></script>
+<script src="page-company.js?v=563"></script>
 <script src="page-source-company.js?v=4"></script>
 </body>
 </html>
