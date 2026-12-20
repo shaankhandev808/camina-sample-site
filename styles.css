@@ -350,6 +350,7 @@ tbody tr:hover { background: var(--surface-low); }
 /* centered to match the pricing section above it */
 #prelaunch { text-align: left; }
 #prelaunch h2, #prelaunch .sec-lede, #prelaunch .prelaunch-form { margin-left: 0; margin-right: auto; }
+#prelaunch .sec-lede { margin-bottom: 16px; }
 .prelaunch-form { display: flex; gap: 12px; align-items: stretch; flex-wrap: wrap; max-width: 732px; justify-content: flex-start; }
 .prelaunch-form input[type="email"] {
   flex: 1 1 320px; font-size: 15px; padding: 12px 14px; color: var(--text);

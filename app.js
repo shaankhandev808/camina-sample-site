@@ -366,7 +366,7 @@ function caminaArrow(color, up) {
       eidson: {
         src: 'assets/eidson-holdings.png',
         alt: 'C. Andrew Eidson\u2019s actual holdings over time at AMR, three-year view: $24M held in February 2024, 80% sold within a month',
-        cap: 'CEO Andrew Eidson of $AMR held $24 million in company stock in February 2024, sold 80% of it in a month, and has held only $1\u20132 million in stock ever since: this is insider dumping.'
+        cap: 'CEO Andrew Eidson of Alpha Metallurgical Resources $AMR held $24 million in company stock in February 2024, sold 80% of it in a month, and has held only $1\u20132 million in stock ever since: this is insider dumping.'
       }
     };
     // Both screenshots live in the DOM at once; a click only toggles which is
