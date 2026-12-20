@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<!-- M. Katherine Banks — sample executive page (Peabody Energy Corporation, BTU). Same layout as robotti.html (the standard); figures computed from data/bundle.js. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M. Katherine Banks — Director | BTU</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%231D4ED8'/></svg>">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css?v=533">
+</head>
+<body data-key="BANKS MARGARET" data-name="M. Katherine Banks" data-short="Banks">
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand">camina.io</span>
+    <nav class="topnav">
+      <span class="nav-group">Company</span>
+      <a href="company.html" data-testid="link-company">Peabody Energy</a>
+      <span class="nav-group">Executives</span>
+      <a href="grech.html" data-testid="link-grech">James Grech<br><em>President &amp; CEO</em></a>
+      <a href="spurbeck.html" data-testid="link-spurbeck">Mark Spurbeck<br><em>EVP &amp; CFO</em></a>
+      <a href="yeates.html" data-testid="link-yeates">Darren Yeates<br><em>EVP &amp; COO</em></a>
+      <a href="jarboe.html" data-testid="link-jarboe">Scott Jarboe<br><em>Chief Administrative Officer</em></a>
+      <a href="roberts.html" data-testid="link-roberts">Malcolm Roberts<br><em>EVP & CCO</em></a>
+      <a href="kellow.html" data-testid="link-kellow">Glenn Kellow<br><em>Former CEO</em></a>
+      <a href="hathhorn.html" data-testid="link-hathhorn">Marc Hathhorn<br><em>Former President, Global Ops</em></a>
+      <a href="williamson.html" data-testid="link-williamson">Kemal Williamson<br><em>Former President, U.S. Ops</em></a>
+      <a href="meintjes.html" data-testid="link-meintjes">Charles Meintjes<br><em>Former EVP & COO</em></a>
+      <a href="schwetz.html" data-testid="link-schwetz">Amy Schwetz<br><em>Former EVP & CFO</em></a>
+      <a href="dorch.html" data-testid="link-dorch">Verona Dorch<br><em>Former Chief Legal Officer</em></a>
+      <a href="richard.html" data-testid="link-richard">Paul Richard<br><em>Former Chief HR Officer</em></a>
+      <span class="nav-group">Directors</span>
+      <a href="malone.html" data-testid="link-malone">Robert Malone</a>
+      <a href="bertone.html" data-testid="link-bertone">Andrea Bertone</a>
+      <a href="champion.html" data-testid="link-champion">William Champion</a>
+      <a href="chirekos.html" data-testid="link-chirekos">Nicholas Chirekos</a>
+      <a href="gorman.html" data-testid="link-gorman">Stephen Gorman</a>
+      <a href="laymon.html" data-testid="link-laymon">Joe Laymon</a>
+      <a href="banks.html" class="on" data-testid="link-banks">M. Katherine Banks</a>
+      <a href="hodges.html" data-testid="link-hodges">Georganne Hodges</a>
+      <a href="walker.html" data-testid="link-walker">Clayton Walker</a>
+      <a href="algaze.html" data-testid="link-algaze">Samantha Algaze</a>
+      <a href="miller.html" data-testid="link-miller">David Miller</a>
+      <a href="sutherlin.html" data-testid="link-sutherlin">Michael Sutherlin</a>
+      <a href="madden.html" data-testid="link-madden">Teresa Madden</a>
+      <a href="moore.html" data-testid="link-moore">Kenneth Moore</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- hero -->
+  <div class="hero rise">
+    <div class="crumb"><a href="#" data-nav="sector">Energy</a> / <a href="#" data-nav="industry">Coal</a> / <a href="company.html" data-nav="company">Peabody Energy Corporation</a></div>
+    <h1>M. Katherine Banks<span class="tag" style="display:table;margin:8px 0 0 -8px">Director</span></h1>
+  </div>
+
+  <!-- KPIs -->
+
+  <!-- transactions -->
+  <section>
+    <div class="sec-head">
+      <h2>BTU Price vs. Insider Buy/Sell Levels</h2>
+      <span class="hint"><span style="color:#1D4ED8">▲</span> Buys · <span style="color:#DC2626">▼</span> Sells · Dashed lines: Buy/Sell Levels.</span>
+      <button class="upvote" data-testid="button-upvote-chart" aria-label="upvote chart">▲ <span>0</span></button>
+    </div>
+    <div class="chart-box rise rise-3">
+      <div class="legend">
+        <span><i style="background:#111315"></i>BTU close</span>
+        <span><i style="background:#1D4ED8"></i>buy level</span>
+        <span><i style="background:#DC2626"></i>sell level</span>
+      </div>
+      <canvas id="priceChart" height="330"></canvas>
+    </div>
+      <div class="filters tx-bar" id="txFilters">
+      <button class="fbtn" data-f="all">All Transactions</button>
+      <button class="fbtn on" data-f="disc">Discretionary Trades</button>
+      <button class="fbtn" data-f="buy">Buys</button>
+      <button class="fbtn" data-f="sell">Sells</button>
+      <button class="fbtn" data-f="other">Grants / Tax / Other</button>
+    </div>
+    <div class="hint tx-note" style="font-size:12px">Forward %-change is measured close-to-close from the trade date.</div>
+    <div class="table-scroll" style="max-height:520px;overflow-y:auto">
+      <table>
+        <thead>
+          <tr><th>Date</th><th>Type</th><th>Shares</th><th>Price</th><th>Value</th><th>Owned after<br>($ Value)</th><th>+6 mo</th><th>+1 yr</th><th>+2 yr</th><th>+3 yr</th></tr>
+        </thead>
+        <tbody id="txTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>After a Banks trade, what did BTU do next?</h2>
+      <span class="hint">Grouped by trade year. N = number of trades old enough to measure at each horizon.</span>
+      <button class="upvote" data-testid="button-upvote-perf" aria-label="upvote performance">▲ <span>0</span></button>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>M. Katherine Banks</th><th>n</th><th>+6 mo</th><th>+1 yr</th><th>+2 yr</th><th>+3 yr</th><th>n</th><th>+6 mo</th><th>+1 yr</th><th>+2 yr</th><th>+3 yr</th></tr>
+          <tr class="group-head"><td></td><td colspan="5">after his buys</td><td colspan="5">after his sells</td></tr>
+        </thead>
+        <tbody id="execPerf"></tbody>
+      </table>
+    </div>
+  </section>
+
+  
+  <section>
+    <div class="sec-head"><h2><span class="dist-line">How did BTU's price move
+        <span class="dist-pick" id="distHz" role="radiogroup" aria-label="Time after the trade"><button class="fbtn" data-hz="r6m" role="radio" aria-checked="false">6 Months</button><button class="fbtn on" data-hz="r1y" role="radio" aria-checked="true">1 Year</button><button class="fbtn" data-hz="r2y" role="radio" aria-checked="false">2 Years</button><button class="fbtn" data-hz="r3y" role="radio" aria-checked="false">3 Years</button></span></span>
+        <span class="dist-line">after each Banks
+        <span class="dist-pick" id="distKind" role="radiogroup" aria-label="Transaction type"><button class="fbtn on" data-kind="buy" role="radio" aria-checked="true">Buy</button><button class="fbtn" data-kind="sell" role="radio" aria-checked="false">Sell</button></span>?</span></h2>
+      <span class="hint" id="distHint"></span>
+      <button class="upvote" data-testid="button-upvote-dist" aria-label="upvote distribution">▲ <span>0</span></button></div>
+    <div class="chart-box"><div class="legend plain"><span><i style="background:#1D4ED8"></i>Price rose</span><span><i style="background:#DC2626"></i>Price fell</span></div>
+    <canvas id="distChart" height="260"></canvas></div>
+  </section>
+
+<section>
+    <div class="sec-head">
+      <h2>Banks&rsquo;s Holdings Over Time</h2>
+      <span class="hint">Shares held by M. Katherine Banks or their dollar value, shown against the BTU closing price.</span>
+      <button class="upvote" data-testid="button-upvote-holdings" aria-label="upvote holdings">▲ <span>0</span></button>
+    </div>
+    <div class="holdings-toggle" id="holdingsToggle" role="radiogroup" aria-label="Holdings view">
+      <button class="fbtn on" data-hv="shares" role="radio" aria-checked="true" data-testid="button-holdings-shares">Number of Shares Held by M. Katherine Banks</button>
+      <button class="fbtn" data-hv="value" role="radio" aria-checked="false" data-testid="button-holdings-value">Dollar Value of Shares Held by M. Katherine Banks Versus BTU Price</button>
+    </div>
+    <div class="chart-box rise split">
+      <div id="holdingsPanes">
+        <div data-hv="shares">
+          <div class="legend"><span><i style="background:#111315"></i>Number of shares held by M. Katherine Banks</span></div>
+          <div class="pane" style="height:330px"><canvas id="holdingsChart" data-bar-after="holdingsPanes"></canvas></div>
+        </div>
+        <div data-hv="value" hidden>
+          <div class="legend"><span><i style="background:#1D4ED8"></i>$ Value of Shares Held by M. Katherine Banks</span><span><i style="background:repeating-linear-gradient(90deg,#9AA0A6 0 6px,transparent 6px 10px)"></i>BTU Price (right axis)</span></div>
+          <div class="pane" style="height:330px"><canvas id="holdingsValueChart" data-no-bar="1"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Inflections</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">Camina algorithmically detects periods in which insiders accelerate their accumulation or disposal of shares; we call these <em>inflections</em>. The chart below depicts any inflections detected in the BTU holdings of M. Katherine Banks, if any.</span>
+    </div>
+    <div class="chart-box rise">
+      <div class="legend"><span><i style="background:#111315"></i># shares held</span><span><i style="background:repeating-linear-gradient(90deg,#B8BDC3 0 6px,transparent 6px 10px)"></i>BTU close</span></div>
+      <canvas id="inflectionChart" height="330"></canvas>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Has Banks bought weakness?</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">A <em>weakness buy</em> is an insider purchase made while the stock closed at least 5% below the 50DMA, 7% below the 100DMA, or 10% below the 200DMA, and/or while the RSI was below 40. These conditions are commonly regarded as technical signs of weakness in a stock. If an insider has bought during a period of elevated volatility, marked by the VIX equaling or exceeding 25 on the day, that is noted as well.</span>
+      <button class="upvote" data-testid="button-upvote-weak" aria-label="upvote weakness">▲ <span>0</span></button>
+    </div>
+    <div class="grid cards-3" id="weakCards"></div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Has Banks sold strength?</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">A <em>strength sell</em> is an insider sale made while the RSI was 65 or above. This condition is commonly regarded as a technical sign of strength in a stock.</span>
+          <button class="upvote" data-testid="button-upvote-strength" aria-label="upvote strength">▲ <span>0</span></button>
+    </div>
+    <div class="grid cards-3" id="strengthCards"></div>
+  </section>
+
+  <section class="comp-dir">
+    <div class="sec-head">
+      <h2>Director Compensation</h2>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Year</th><th>Paid in cash</th><th>Stock awards</th><th>All other</th><th>Total</th></tr>
+        </thead>
+        <tbody><tr><td class="num">2025</td><td class="num">$150,500</td><td class="num">$124,995</td><td class="num">—</td><td class="num" style="font-weight:650">$275,495</td></tr><tr><td class="num">2024</td><td class="num">$140,000</td><td class="num">$124,979</td><td class="num">—</td><td class="num" style="font-weight:650">$264,979</td></tr><tr><td class="num">2023</td><td class="num">$35,000</td><td class="num">$58,333</td><td class="num">—</td><td class="num" style="font-weight:650">$93,333</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="bio-sec" style="max-width:720px">
+    <div class="sec-head">
+      <h2>Executive Biography</h2>
+    </div>
+    <div class="bio-box" style="font-style:italic;background:var(--panel);border:1px solid var(--border);border-top:0;border-radius:0 0 4px 4px;padding:6px 24px 22px;font-size:15px;line-height:1.75">Dr. Katherine Banks was appointed to the board of Peabody in October 2023, with seats on its Audit and Health, Safety, Security and Environmental committees. She is the former President of Texas A&amp;M University and has more than 40 years of experience in engineering, technology and academia.</div>
+  </section>
+
+
+</div>
+
+
+<script src="chart.umd.min.js"></script>
+<script src="data/bundle.js?v=507"></script>
+<script src="app.js?v=525"></script>
+<script src="page-exec.js?v=514"></script>
+<script src="page-source.js?v=14"></script>
+</body>
+</html>

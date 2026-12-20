@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<!-- John McDonald — executive page (AMC Entertainment Holdings, Inc., AMC). Figures computed from data/bundle.js. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>John McDonald — Former Executive Vice President, Us Operations | AMC</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%231D4ED8'/></svg>">
+<link rel="preload" href="fonts/SourceCodePro-latin-5.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/SchibstedGrotesk-latin-3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Commissioner-latin-1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css?v=533">
+</head>
+<body data-key="MCDONALD JOHN" data-name="John McDonald" data-short="McDonald" data-until="2022-03-31">
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand">camina.io</span>
+    <nav class="topnav">
+      <span class="nav-group">Company</span>
+      <a href="company.html" data-testid="link-company">AMC Entertainment Holdings, Inc.</a>
+      <span class="nav-group">Executives</span>
+      <a href="aron.html" data-testid="link-aron">Adam Aron<br><em>Chairman, CEO and President, Director</em></a>
+      <a href="goodman.html" data-testid="link-goodman">Sean Goodman<br><em>EVP International Operations, CFO and Treasurer</em></a>
+      <a href="chavarria.html" data-testid="link-chavarria">Carla Chavarria<br><em>SVP, CHRO</em></a>
+      <a href="cox.html" data-testid="link-cox">Chris Cox<br><em>SVP, CAO</em></a>
+      <a href="ellis.html" data-testid="link-ellis">Daniel Ellis<br><em>EVP, Chief Operations, Development and Marketing Officer</em></a>
+      <a href="densonrandolph.html" data-testid="link-densonrandolph">Nikkole Denson-Randolph<br><em>SVP, Chief Us Content Officer</em></a>
+      <a href="gladbach.html" data-testid="link-gladbach">Edwin Gladbach<br><em>SVP, GC And Secretary</em></a>
+      <a href="way.html" data-testid="link-way">Mark Way<br><em>EVP</em></a>
+      <a href="copaken.html" data-testid="link-copaken">Ellen Copaken<br><em>SVP, Business Development</em></a>
+      <a href="frank.html" data-testid="link-frank">Elizabeth Frank<br><em>Former EVP, Worldwide Programming</em></a>
+      <a href="connor.html" data-testid="link-connor">Kevin Connor<br><em>Former SVP, Gen Counsel and Secretary</em></a>
+      <a href="mcdonald.html" class="on" data-testid="link-mcdonald">John McDonald<br><em>Former EVP, Us Operations</em></a>
+      <a href="colanero.html" data-testid="link-colanero">Stephen Colanero<br><em>Former EVP and CMO</em></a>
+      <span class="nav-group">Directors</span>
+      <a href="clark.html" data-testid="link-clark">Denise Clark</a>
+      <a href="glover.html" data-testid="link-glover">Marcus Glover</a>
+      <a href="jain.html" data-testid="link-jain">Sonia Jain</a>
+      <a href="koch.html" data-testid="link-koch">Howard Koch</a>
+      <a href="lader.html" data-testid="link-lader">Philip Lader</a>
+      <a href="locke.html" data-testid="link-locke">Gary Locke</a>
+      <a href="putnam.html" data-testid="link-putnam">Kerith Putnam</a>
+      <a href="saich.html" data-testid="link-saich">Anthony Saich</a>
+      <a href="sussman.html" data-testid="link-sussman">Adam Sussman</a>
+      <a href="pawlus.html" data-testid="link-pawlus">Kathleen Pawlus</a>
+      <a href="wittlinger.html" data-testid="link-wittlinger">Lee Wittlinger</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- hero -->
+  <div class="hero rise">
+    <div class="crumb">Communication Services / Movies &amp; Entertainment · NYSE</div>
+    <h1>John McDonald<span class="tag" style="display:table;margin:8px 0 0 -8px">Former Executive Vice President, Us Operations</span></h1>
+  </div>
+
+  <!-- KPIs -->
+
+  <!-- transactions -->
+  <section>
+    <div class="sec-head">
+      <h2>AMC Price vs. Insider Buy/Sell Levels</h2>
+      <span class="hint"><span style="color:#1D4ED8">▲</span> Buys · <span style="color:#DC2626">▼</span> Sells · Dashed lines: Buy/Sell Levels.</span>
+      <button class="upvote" data-testid="button-upvote-chart" aria-label="upvote chart">▲ <span>0</span></button>
+    </div>
+    <div class="chart-box rise rise-3">
+      <div class="legend">
+        <span><i style="background:#111315"></i>AMC close</span>
+        <span><i style="background:#1D4ED8"></i>buy level</span>
+        <span><i style="background:#DC2626"></i>sell level</span>
+      </div>
+      <canvas id="priceChart" height="330"></canvas>
+    </div>
+      <div class="filters tx-bar" id="txFilters">
+      <button class="fbtn" data-f="all">All Transactions</button>
+      <button class="fbtn on" data-f="disc">Discretionary Trades</button>
+      <button class="fbtn" data-f="buy">Buys</button>
+      <button class="fbtn" data-f="sell">Sells</button>
+      <button class="fbtn" data-f="other">Grants / Tax / Other</button>
+    </div>
+    <div class="hint tx-note" style="font-size:12px">Forward %-change is measured close-to-close from the trade date.</div>
+    <div class="table-scroll" style="max-height:520px;overflow-y:auto">
+      <table>
+        <thead>
+          <tr><th>Date</th><th>Type</th><th>Shares</th><th>Price</th><th>Value</th><th>Owned after<br>($ Value)</th><th>+6 mo</th><th>+1 yr</th><th>+2 yr</th><th>+3 yr</th></tr>
+        </thead>
+        <tbody id="txTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>After a McDonald trade, what did AMC do next?</h2>
+      <span class="hint">Grouped by trade year. N = number of trades old enough to measure at each horizon.</span>
+      <button class="upvote" data-testid="button-upvote-perf" aria-label="upvote performance">▲ <span>0</span></button>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>John McDonald</th><th>n</th><th>+6 mo</th><th>+1 yr</th><th>+2 yr</th><th>+3 yr</th><th>n</th><th>+6 mo</th><th>+1 yr</th><th>+2 yr</th><th>+3 yr</th></tr>
+          <tr class="group-head"><td></td><td colspan="5">after his buys</td><td colspan="5">after his sells</td></tr>
+        </thead>
+        <tbody id="execPerf"></tbody>
+      </table>
+    </div>
+  </section>
+
+  
+  <section>
+    <div class="sec-head"><h2><span class="dist-line">How did AMC's price move
+        <span class="dist-pick" id="distHz" role="radiogroup" aria-label="Time after the trade"><button class="fbtn" data-hz="r6m" role="radio" aria-checked="false">6 Months</button><button class="fbtn on" data-hz="r1y" role="radio" aria-checked="true">1 Year</button><button class="fbtn" data-hz="r2y" role="radio" aria-checked="false">2 Years</button><button class="fbtn" data-hz="r3y" role="radio" aria-checked="false">3 Years</button></span></span>
+        <span class="dist-line">after each McDonald
+        <span class="dist-pick" id="distKind" role="radiogroup" aria-label="Transaction type"><button class="fbtn on" data-kind="buy" role="radio" aria-checked="true">Buy</button><button class="fbtn" data-kind="sell" role="radio" aria-checked="false">Sell</button></span>?</span></h2>
+      <span class="hint" id="distHint"></span>
+      <button class="upvote" data-testid="button-upvote-dist" aria-label="upvote distribution">▲ <span>0</span></button></div>
+    <div class="chart-box"><div class="legend plain"><span><i style="background:#1D4ED8"></i>Price rose</span><span><i style="background:#DC2626"></i>Price fell</span></div>
+    <canvas id="distChart" height="260"></canvas></div>
+  </section>
+
+<section>
+    <div class="sec-head">
+      <h2>McDonald&rsquo;s Holdings Over Time</h2>
+      <span class="hint">Shares held by John McDonald or their dollar value, shown against the AMC closing price.</span>
+      <button class="upvote" data-testid="button-upvote-holdings" aria-label="upvote holdings">▲ <span>0</span></button>
+    </div>
+    <div class="holdings-toggle" id="holdingsToggle" role="radiogroup" aria-label="Holdings view">
+      <button class="fbtn on" data-hv="shares" role="radio" aria-checked="true" data-testid="button-holdings-shares">Number of Shares Held by John McDonald</button>
+      <button class="fbtn" data-hv="value" role="radio" aria-checked="false" data-testid="button-holdings-value">Dollar Value of Shares Held by John McDonald Versus AMC Price</button>
+    </div>
+    <div class="chart-box rise split">
+      <div id="holdingsPanes">
+        <div data-hv="shares">
+          <div class="legend"><span><i style="background:#111315"></i>Number of shares held by John McDonald</span></div>
+          <div class="pane" style="height:330px"><canvas id="holdingsChart" data-bar-after="holdingsPanes"></canvas></div>
+        </div>
+        <div data-hv="value" hidden>
+          <div class="legend"><span><i style="background:#1D4ED8"></i>$ Value of Shares Held by John McDonald</span><span><i style="background:repeating-linear-gradient(90deg,#9AA0A6 0 6px,transparent 6px 10px)"></i>AMC Price (right axis)</span></div>
+          <div class="pane" style="height:330px"><canvas id="holdingsValueChart" data-no-bar="1"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Inflections</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">Camina algorithmically detects periods in which insiders accelerate their accumulation or disposal of shares; we call these <em>inflections</em>. The chart below depicts any inflections detected in the AMC holdings of John McDonald, if any.</span>
+    </div>
+    <div class="chart-box rise">
+      <div class="legend"><span><i style="background:#111315"></i># shares held</span><span><i style="background:repeating-linear-gradient(90deg,#B8BDC3 0 6px,transparent 6px 10px)"></i>AMC close</span></div>
+      <canvas id="inflectionChart" height="330"></canvas>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Has McDonald bought weakness?</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">A <em>weakness buy</em> is an insider purchase made while the stock closed at least 5% below the 50DMA, 7% below the 100DMA, or 10% below the 200DMA, and/or while the RSI was below 40. These conditions are commonly regarded as technical signs of weakness in a stock. If an insider has bought during a period of elevated volatility, marked by the VIX equaling or exceeding 25 on the day, that is noted as well.</span>
+      <button class="upvote" data-testid="button-upvote-weak" aria-label="upvote weakness">▲ <span>0</span></button>
+    </div>
+    <div class="grid cards-3" id="weakCards"></div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Has McDonald sold strength?</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">A <em>strength sell</em> is an insider sale made while the RSI was 65 or above. This condition is commonly regarded as a technical sign of strength in a stock.</span>
+          <button class="upvote" data-testid="button-upvote-strength" aria-label="upvote strength">▲ <span>0</span></button>
+    </div>
+    <div class="grid cards-3" id="strengthCards"></div>
+  </section>
+
+  <section class="comp-dir">
+    <div class="sec-head">
+      <h2>Executive Compensation</h2>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Year</th><th>Salary</th><th>Stock awards</th><th>Non-equity incentive</th><th>Pension change</th><th>All other</th><th>Total</th></tr>
+        </thead>
+        <tbody><tr><td class="num">2021</td><td class="num">$571,323</td><td class="num">$1,286,416</td><td class="num">$724,500</td><td class="num">$414,566</td><td class="num">$15,393</td><td class="num" style="font-weight:650">$3,012,198</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  
+
+</div>
+
+
+<script src="chart.umd.min.js"></script>
+<script src="data/bundle.js"></script>
+<script src="app.js?v=525"></script>
+<script src="page-exec.js?v=514"></script>
+<script src="page-source.js?v=14"></script>
+</body>
+</html>

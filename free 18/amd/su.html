@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<!-- Lisa Su — executive page (Advanced Micro Devices, Inc., AMD). Figures computed from data/bundle.js. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lisa Su — Chair, President and Chief Executive Officer, Director | AMD</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%231D4ED8'/></svg>">
+<link rel="preload" href="fonts/SourceCodePro-latin-5.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/SchibstedGrotesk-latin-3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Commissioner-latin-1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css?v=533">
+</head>
+<body data-key="SU LISA" data-name="Lisa Su" data-short="Su">
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand">camina.io</span>
+    <nav class="topnav">
+      <span class="nav-group">Company</span>
+      <a href="company.html" data-testid="link-company">Advanced Micro Devices, Inc.</a>
+      <span class="nav-group">Executives</span>
+      <a href="su.html" class="on" data-testid="link-su">Lisa Su<br><em>Chair, President and CEO, Director</em></a>
+      <a href="hu.html" data-testid="link-hu">Jean Hu<br><em>EVP, CFO and Treasurer</em></a>
+      <a href="grasby.html" data-testid="link-grasby">Darren Grasby<br><em>EVP, Chief Sales Officer and President EMEA</em></a>
+      <a href="papermaster.html" data-testid="link-papermaster">Mark Papermaster<br><em>CTO and EVP</em></a>
+      <a href="guido.html" data-testid="link-guido">Philip Guido<br><em>EVP and CCO</em></a>
+      <a href="hahn.html" data-testid="link-hahn">Ava Hahn<br><em>SVP, GC and Corporate Secretary</em></a>
+      <a href="norrod.html" data-testid="link-norrod">Forrest Norrod<br><em>EVP and General Manager, Data Center Solutions</em></a>
+      <a href="huynh.html" data-testid="link-huynh">Jack Huynh<br><em>SVP and General Manager, Computing and Graphics</em></a>
+      <a href="peng.html" data-testid="link-peng">Victor Peng<br><em>Former President</em></a>
+      <a href="wolin.html" data-testid="link-wolin">Harry Wolin<br><em>Former SVP</em></a>
+      <a href="kumar.html" data-testid="link-kumar">Devinder Kumar<br><em>Former EVP</em></a>
+      <a href="bergman.html" data-testid="link-bergman">Rick Bergman<br><em>Former EVP, Computing and Graphics</em></a>
+      <span class="nav-group">Directors</span>
+      <a href="denzel.html" data-testid="link-denzel">Nora Denzel</a>
+      <a href="householder.html" data-testid="link-householder">Joseph Householder</a>
+      <a href="vanderslice.html" data-testid="link-vanderslice">Elizabeth Vanderslice</a>
+      <a href="olson.html" data-testid="link-olson">Jon Olson</a>
+      <a href="talwalkar.html" data-testid="link-talwalkar">Abhijit Talwalkar</a>
+      <a href="caldwell.html" data-testid="link-caldwell">John Caldwell</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- hero -->
+  <div class="hero rise">
+    <div class="crumb">Technology / Semiconductors · Nasdaq</div>
+    <h1>Lisa Su<span class="tag" style="display:table;margin:8px 0 0 -8px">Chair, President and Chief Executive Officer, Director</span></h1>
+  </div>
+
+  <!-- KPIs -->
+
+  <!-- transactions -->
+  <section>
+    <div class="sec-head">
+      <h2>AMD Price vs. Insider Buy/Sell Levels</h2>
+      <span class="hint"><span style="color:#1D4ED8">▲</span> Buys · <span style="color:#DC2626">▼</span> Sells · Dashed lines: Buy/Sell Levels.</span>
+      <button class="upvote" data-testid="button-upvote-chart" aria-label="upvote chart">▲ <span>0</span></button>
+    </div>
+    <div class="chart-box rise rise-3">
+      <div class="legend">
+        <span><i style="background:#111315"></i>AMD close</span>
+        <span><i style="background:#1D4ED8"></i>buy level</span>
+        <span><i style="background:#DC2626"></i>sell level</span>
+      </div>
+      <canvas id="priceChart" height="330"></canvas>
+    </div>
+      <div class="filters tx-bar" id="txFilters">
+      <button class="fbtn" data-f="all">All Transactions</button>
+      <button class="fbtn on" data-f="disc">Discretionary Trades</button>
+      <button class="fbtn" data-f="buy">Buys</button>
+      <button class="fbtn" data-f="sell">Sells</button>
+      <button class="fbtn" data-f="other">Grants / Tax / Other</button>
+    </div>
+    <div class="hint tx-note" style="font-size:12px">Forward %-change is measured close-to-close from the trade date.</div>
+    <div class="table-scroll" style="max-height:520px;overflow-y:auto">
+      <table>
+        <thead>
+          <tr><th>Date</th><th>Type</th><th>Shares</th><th>Price</th><th>Value</th><th>Owned after<br>($ Value)</th><th>+6 mo</th><th>+1 yr</th><th>+2 yr</th><th>+3 yr</th></tr>
+        </thead>
+        <tbody id="txTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>After a Su trade, what did AMD do next?</h2>
+      <span class="hint">Grouped by trade year. N = number of trades old enough to measure at each horizon.</span>
+      <button class="upvote" data-testid="button-upvote-perf" aria-label="upvote performance">▲ <span>0</span></button>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Lisa Su</th><th>n</th><th>+6 mo</th><th>+1 yr</th><th>+2 yr</th><th>+3 yr</th><th>n</th><th>+6 mo</th><th>+1 yr</th><th>+2 yr</th><th>+3 yr</th></tr>
+          <tr class="group-head"><td></td><td colspan="5">after her buys</td><td colspan="5">after her sells</td></tr>
+        </thead>
+        <tbody id="execPerf"></tbody>
+      </table>
+    </div>
+  </section>
+
+  
+  <section>
+    <div class="sec-head"><h2><span class="dist-line">How did AMD's price move
+        <span class="dist-pick" id="distHz" role="radiogroup" aria-label="Time after the trade"><button class="fbtn" data-hz="r6m" role="radio" aria-checked="false">6 Months</button><button class="fbtn on" data-hz="r1y" role="radio" aria-checked="true">1 Year</button><button class="fbtn" data-hz="r2y" role="radio" aria-checked="false">2 Years</button><button class="fbtn" data-hz="r3y" role="radio" aria-checked="false">3 Years</button></span></span>
+        <span class="dist-line">after each Su
+        <span class="dist-pick" id="distKind" role="radiogroup" aria-label="Transaction type"><button class="fbtn on" data-kind="buy" role="radio" aria-checked="true">Buy</button><button class="fbtn" data-kind="sell" role="radio" aria-checked="false">Sell</button></span>?</span></h2>
+      <span class="hint" id="distHint"></span>
+      <button class="upvote" data-testid="button-upvote-dist" aria-label="upvote distribution">▲ <span>0</span></button></div>
+    <div class="chart-box"><div class="legend plain"><span><i style="background:#1D4ED8"></i>Price rose</span><span><i style="background:#DC2626"></i>Price fell</span></div>
+    <canvas id="distChart" height="260"></canvas></div>
+  </section>
+
+<section>
+    <div class="sec-head">
+      <h2>Su&rsquo;s Holdings Over Time</h2>
+      <span class="hint">Shares held by Lisa Su or their dollar value, shown against the AMD closing price.</span>
+      <button class="upvote" data-testid="button-upvote-holdings" aria-label="upvote holdings">▲ <span>0</span></button>
+    </div>
+    <div class="holdings-toggle" id="holdingsToggle" role="radiogroup" aria-label="Holdings view">
+      <button class="fbtn on" data-hv="shares" role="radio" aria-checked="true" data-testid="button-holdings-shares">Number of Shares Held by Lisa Su</button>
+      <button class="fbtn" data-hv="value" role="radio" aria-checked="false" data-testid="button-holdings-value">Dollar Value of Shares Held by Lisa Su Versus AMD Price</button>
+    </div>
+    <div class="chart-box rise split">
+      <div id="holdingsPanes">
+        <div data-hv="shares">
+          <div class="legend"><span><i style="background:#111315"></i>Number of shares held by Lisa Su</span></div>
+          <div class="pane" style="height:330px"><canvas id="holdingsChart" data-bar-after="holdingsPanes"></canvas></div>
+        </div>
+        <div data-hv="value" hidden>
+          <div class="legend"><span><i style="background:#1D4ED8"></i>$ Value of Shares Held by Lisa Su</span><span><i style="background:repeating-linear-gradient(90deg,#9AA0A6 0 6px,transparent 6px 10px)"></i>AMD Price (right axis)</span></div>
+          <div class="pane" style="height:330px"><canvas id="holdingsValueChart" data-no-bar="1"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Inflections</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">Camina algorithmically detects periods in which insiders accelerate their accumulation or disposal of shares; we call these <em>inflections</em>. The chart below depicts any inflections detected in the AMD holdings of Lisa Su, if any.</span>
+    </div>
+    <div class="chart-box rise">
+      <div class="legend"><span><i style="background:#111315"></i># shares held</span><span><i style="background:repeating-linear-gradient(90deg,#B8BDC3 0 6px,transparent 6px 10px)"></i>AMD close</span></div>
+      <canvas id="inflectionChart" height="330"></canvas>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Has Su bought weakness?</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">A <em>weakness buy</em> is an insider purchase made while the stock closed at least 5% below the 50DMA, 7% below the 100DMA, or 10% below the 200DMA, and/or while the RSI was below 40. These conditions are commonly regarded as technical signs of weakness in a stock. If an insider has bought during a period of elevated volatility, marked by the VIX equaling or exceeding 25 on the day, that is noted as well.</span>
+      <button class="upvote" data-testid="button-upvote-weak" aria-label="upvote weakness">▲ <span>0</span></button>
+    </div>
+    <div class="grid cards-3" id="weakCards"></div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>Has Su sold strength?</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">A <em>strength sell</em> is an insider sale made while the RSI was 65 or above. This condition is commonly regarded as a technical sign of strength in a stock.</span>
+          <button class="upvote" data-testid="button-upvote-strength" aria-label="upvote strength">▲ <span>0</span></button>
+    </div>
+    <div class="grid cards-3" id="strengthCards"></div>
+  </section>
+
+  <section class="comp-dir">
+    <div class="sec-head">
+      <h2>Executive Compensation</h2>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Year</th><th>Salary</th><th>Stock awards</th><th>Option awards</th><th>Non-equity incentive</th><th>All other</th><th>Total</th></tr>
+        </thead>
+        <tbody><tr><td class="num">2025</td><td class="num">$1,291,258</td><td class="num">$41,669,390</td><td class="num">$8,951,513</td><td class="num">$3,125,430</td><td class="num">$124,188</td><td class="num" style="font-weight:650">$55,161,779</td></tr><tr><td class="num">2024</td><td class="num">$1,230,000</td><td class="num">$21,699,384</td><td class="num">$6,234,410</td><td class="num">$1,776,120</td><td class="num">$56,478</td><td class="num" style="font-weight:650">$30,996,392</td></tr><tr><td class="num">2023</td><td class="num">$1,200,000</td><td class="num">$21,848,258</td><td class="num">$5,838,512</td><td class="num">$1,432,800</td><td class="num">$28,711</td><td class="num" style="font-weight:650">$30,348,281</td></tr><tr><td class="num">2022</td><td class="num">$1,148,889</td><td class="num">$21,900,270</td><td class="num">$6,198,972</td><td class="num">$918,800</td><td class="num">$52,990</td><td class="num" style="font-weight:650">$30,219,921</td></tr><tr><td class="num">2021</td><td class="num">$1,076,317</td><td class="num">$19,929,804</td><td class="num">$5,161,344</td><td class="num">$3,190,000</td><td class="num">$140,642</td><td class="num" style="font-weight:650">$29,498,107</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="bio-sec" style="max-width:720px">
+    <div class="sec-head">
+      <h2>Executive Biography</h2>
+    </div>
+    <div class="bio-box" style="font-style:italic;background:var(--panel);border:1px solid var(--border);border-top:0;border-radius:0 0 4px 4px;padding:6px 24px 22px;font-size:15px;line-height:1.75">Lisa Su has served as AMD&rsquo;s President and Chief Executive Officer and a member of the Board since October 2014. She has served as Chair of the Board since February 2022. As Chair and CEO, Su has led AMD&rsquo;s transformation into a leader in high-performance and adaptive computing. Under her leadership, AMD has achieved sustained growth across data center and artificial intelligence, client computing, gaming, and embedded solutions.</div>
+  </section>
+
+
+</div>
+
+
+<script src="chart.umd.min.js"></script>
+<script src="data/bundle.js"></script>
+<script src="app.js?v=525"></script>
+<script src="page-exec.js?v=514"></script>
+<script src="page-source.js?v=14"></script>
+</body>
+</html>
