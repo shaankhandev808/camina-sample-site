@@ -41,30 +41,8 @@
   </div>
 </section>
 
-<!-- ================= 2. BUY / SELL LEVELS ================= -->
-<section class="paper-sec alt" id="levels">
-  <div class="wrap">
-    <h2>See when insiders think your favorite stock is too <em>cheap</em> to ignore.</h2>
-    <p class="sec-lede">Warren Buffett said, "Money is made on the buy." The lower your cost-basis, the wider your margin of safety — but how cheap is cheap? Insiders answer that question with their own money: the price at which they buy exposes when they think their stock is cheap, and the price at which they dump exposes when they think their stock is expensive.<br><br>We show you these <span class="em-blue">Insider Buy and Sell Levels</span> so you can judge for yourself.</p>
-
-    <div class="product-frame rise">
-      <div class="frame-bar"><span class="frame-title">Peabody Energy Corp $BTU</span><span class="actual-shot">-Actual screenshot-</span></div>
-      <div class="chart-box chart-levels">
-        <div class="chart-legend">
-          <span><b class="lg-tri up"></b>Buys</span>
-          <span><b class="lg-tri dn"></b>Sells</span>
-          <span><i class="lg-line" style="background:#111315"></i>BTU Close</span>
-          <span><i class="lg-line" style="background:#1D4ED8"></i>Buy Level</span>
-          <span><i class="lg-line" style="background:#DC2626"></i>Sell Level</span>
-        </div>
-        <canvas id="chart-btu-levels" aria-label="BTU Price vs. Insider Buy / Sell Levels, three-year chart on camina.io"></canvas>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 3. SKIN IN THE GAME ================= -->
-<section class="paper-sec" id="skin-in-game">
+<!-- ================= 2. SKIN IN THE GAME ================= -->
+<section class="paper-sec alt" id="skin-in-game">
   <div class="wrap">
     <h2>Never get caught <em>off-guard</em>.</h2>
     <p class="sec-lede">See if insiders are dumping a stock YOU own. Are you more bullish on a stock than the decision-makers running the company? With Camina, you can always be sure insiders have skin in the game.</p>
@@ -88,6 +66,28 @@
         <button type="button" class="fbtn" data-years="1">1 Year</button>
         <button type="button" class="fbtn on" data-years="3">3 Years</button>
         <button type="button" class="fbtn" data-years="5">5 Years</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. BUY / SELL LEVELS ================= -->
+<section class="paper-sec alt" id="levels">
+  <div class="wrap">
+    <h2>See when insiders think your favorite stock is too <em>cheap</em> to ignore.</h2>
+    <p class="sec-lede">Warren Buffett said, "Money is made on the buy." The lower your cost-basis, the wider your margin of safety — but how cheap is cheap? Insiders answer that question with their own money: the price at which they buy exposes when they think their stock is cheap, and the price at which they dump exposes when they think their stock is expensive.<br><br>We show you these <span class="em-blue">Insider Buy and Sell Levels</span> so you can judge for yourself.</p>
+
+    <div class="product-frame rise">
+      <div class="frame-bar"><span class="frame-title">Peabody Energy Corp $BTU</span><span class="actual-shot">-Actual screenshot-</span></div>
+      <div class="chart-box chart-levels">
+        <div class="chart-legend">
+          <span><b class="lg-tri up"></b>Buys</span>
+          <span><b class="lg-tri dn"></b>Sells</span>
+          <span><i class="lg-line" style="background:#111315"></i>BTU Close</span>
+          <span><i class="lg-line" style="background:#1D4ED8"></i>Buy Level</span>
+          <span><i class="lg-line" style="background:#DC2626"></i>Sell Level</span>
+        </div>
+        <canvas id="chart-btu-levels" aria-label="BTU Price vs. Insider Buy / Sell Levels, three-year chart on camina.io"></canvas>
       </div>
     </div>
   </div>
@@ -164,6 +164,7 @@
       <li>Screen across 11,000 equities and 40 million data points in under one second.</li>
       <li>See which insiders sell their RSU's as soon as they're awarded. They want no skin in the game.</li>
       <li>See when insiders step in to buy the dip, and when they avoid catching a falling knife.</li>
+      <li>Build your watchlists. Any new transactions relevant to you will appear on your feed minutes after hitting the SEC servers. We'll also flag cluster buys or sells, inflections, or anomalous patterns relevant to your watchlist.</li>
     </ul>
   </div>
 </section>
@@ -194,27 +195,10 @@
   </div>
 </section>
 
-<!-- ================= 8. PRICE ================= -->
-<section class="paper-sec price-sec" id="pricing">
-  <div class="wrap">
-    <h2>All for an <span class="em-blue">unbeatable</span> price:</h2>
-    <div class="price-cards rise">
-      <div class="price-card">
-        <span class="kpi-label">Monthly</span>
-        <span class="price-big">$19<span class="price-per">/mo.</span></span>
-      </div>
-      <div class="price-card">
-        <span class="kpi-label">Annual, prepaid</span>
-        <span class="price-big">$15<span class="price-per">/mo.</span></span>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ================= 9. PRE-LAUNCH OFFER ================= -->
 <section class="paper-sec alt" id="prelaunch">
   <div class="wrap">
-    <p class="sec-lede">Coming January 2027. Sign up for the launch announcement and get a 20% off coupon code.</p>
+    <p class="sec-lede">Coming January 2027. Sign up for the launch announcement.</p>
 
     <form class="prelaunch-form rise" id="prelaunch-form" novalidate>
       <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>

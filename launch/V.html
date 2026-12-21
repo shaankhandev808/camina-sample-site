@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camina</title>
+<meta name="description" content="Camina shows what executives do with their own money — with the context that tells you whether it matters. Backward-looking insider analytics for retail investors; not investment advice. $19/month.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%231D4ED8'/></svg>">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="styles.css?v=6">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <span class="brand">camina<b>.io</b></span>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= 1. HERO / THE FEED ================= -->
+<section class="hero-sec" id="realtime">
+  <div class="wrap">
+    <h1>Watch what insiders <em>do</em>,<br>not what they say.</h1>
+    <p class="lede">A CEO knows more about the company he runs than any analyst, newsletter, or CNBC host. When he buys or sells stock in his own company, he's showing you what he actually believes. We put every CEO's trades—as well as <em>every</em> corporate insider's trades—in front of you the moment it's public.</p>
+
+    <div class="product-frame rise">
+      <div class="table-scroll">
+        <table class="feed-table" aria-label="Illustrative insider transaction feed">
+          <thead>
+            <tr>
+              <th>Date / Time</th><th class="l">Company</th><th class="l">Executive</th><th class="l">Type</th>
+              <th>Shares</th><th>Price</th><th>Value</th><th class="l">Context</th>
+            </tr>
+          </thead>
+          <tbody id="feed-body"><!-- populated by app.js --></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2. SKIN IN THE GAME ================= -->
+<section class="paper-sec alt" id="skin-in-game">
+  <div class="wrap">
+    <h2>Never get caught <em>off-guard</em>.</h2>
+    <p class="sec-lede">See if insiders are dumping a stock YOU own. Are you more bullish on a stock than the decision-makers running the company? With Camina, you can always be sure insiders have skin in the game.</p>
+
+    <div class="product-frame rise">
+      <div class="frame-bar"><span class="frame-title">Alpha Metallurgical Resources $AMR</span><span class="actual-shot">-Actual screenshot-</span></div>
+      <!-- Cluster Sells chart rendered from the live camina.io AMR dataset (weekly
+           closes, individual insider buys/sells, and the cluster circles the site
+           itself detects), so it is vector-sharp at any size. -->
+      <div class="chart-box chart-levels">
+        <div class="chart-legend">
+          <span><i class="lg-line" style="background:#111315"></i>AMR Close</span>
+          <span><b class="lg-tri up"></b>Buy</span>
+          <span><b class="lg-tri dn"></b>Sell</span>
+          <span><i class="lg-circle"></i>Cluster sells</span>
+          <span><i class="lg-circle strong"></i>Strong cluster sells</span>
+        </div>
+        <canvas id="chart-amr-clusters" aria-label="AMR Price with Cluster Sells circled, three-year view, as shown on camina.io"></canvas>
+      </div>
+      <div class="frame-toolbar range-bar" id="amr-range" aria-label="Chart time range">
+        <button type="button" class="fbtn" data-years="1">1 Year</button>
+        <button type="button" class="fbtn on" data-years="3">3 Years</button>
+        <button type="button" class="fbtn" data-years="5">5 Years</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. BUY / SELL LEVELS ================= -->
+<section class="paper-sec alt" id="levels">
+  <div class="wrap">
+    <h2>See when insiders think your favorite stock is too <em>cheap</em> to ignore.</h2>
+    <p class="sec-lede">Warren Buffett said, "Money is made on the buy." The lower your cost-basis, the wider your margin of safety — but how cheap is cheap? Insiders answer that question with their own money: the price at which they buy exposes when they think their stock is cheap, and the price at which they dump exposes when they think their stock is expensive.<br><br>We show you these <span class="em-blue">Insider Buy and Sell Levels</span> so you can judge for yourself.</p>
+
+    <div class="product-frame rise">
+      <div class="frame-bar"><span class="frame-title">Peabody Energy Corp $BTU</span><span class="actual-shot">-Actual screenshot-</span></div>
+      <div class="chart-box chart-levels">
+        <div class="chart-legend">
+          <span><b class="lg-tri up"></b>Buys</span>
+          <span><b class="lg-tri dn"></b>Sells</span>
+          <span><i class="lg-line" style="background:#111315"></i>BTU Close</span>
+          <span><i class="lg-line" style="background:#1D4ED8"></i>Buy Level</span>
+          <span><i class="lg-line" style="background:#DC2626"></i>Sell Level</span>
+        </div>
+        <canvas id="chart-btu-levels" aria-label="BTU Price vs. Insider Buy / Sell Levels, three-year chart on camina.io"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4. EXECUTIVE TRACK RECORD ================= -->
+<section class="paper-sec" id="track-record">
+  <div class="wrap">
+    <h2>Before you read too much into an insider trade, see <em>what happened after the last one</em>.</h2>
+    <p class="sec-lede">We show what happened after each of an insider's past buys and sells — so you can weigh each new trade against the record behind it.</p>
+
+    <div class="product-frame rise">
+      <div class="frame-bar"><span class="frame-title">Kelcy Warren · Executive Chairman · Energy Transfer, LP $ET</span><span class="actual-shot">-Actual screenshot-</span></div>
+      <!-- Chart rendered from the live camina.io dataset (ET weekly closes and
+           Kelcy Warren's insider trades fetched from the actual page), so it is
+           vector-sharp at any size instead of a static screenshot. --><div class="chart-box chart-record"><canvas id="chart-record" aria-label="Kelcy Warren’s actual Transactions Record chart at Energy Transfer, three-year view, as shown on camina.io"></canvas></div>
+      <div class="frame-toolbar range-bar" id="warren-range" aria-label="Chart time range">
+        <button type="button" class="fbtn" data-years="1">1 Year</button>
+        <button type="button" class="fbtn on" data-years="3">3 Years</button>
+        <button type="button" class="fbtn" data-years="5">5 Years</button>
+      </div>
+      <!-- Transactions Record filter tabs and table rendered by app.js from
+           Kelcy Warren's actual trade data (the same rows as his camina.io
+           page), so the record is browsable instead of a screenshot. -->
+      <div class="frame-toolbar tx-filters" id="warren-tx-filters" aria-label="Filter transactions">
+        <button type="button" class="fbtn" data-f="all">All Transactions</button>
+        <button type="button" class="fbtn on" data-f="disc">Discretionary Trades</button>
+        <button type="button" class="fbtn" data-f="buy">Buys</button>
+        <button type="button" class="fbtn" data-f="sell">Sells</button>
+        <button type="button" class="fbtn" data-f="other">Grants / Tax / Other</button>
+      </div>
+      <p class="record-note">Forward %-change is measured close-to-close from the trade date.</p>
+      <div class="table-scroll warren-tx-scroll">
+        <table class="record-table">
+          <thead>
+            <tr><th>Date</th><th>Type</th><th>Units</th><th>Price</th><th>Value</th><th>Owned after<span class="th-sub">($ Value)</span></th><th>+6 mo</th><th>+1 yr</th><th>+2 yr</th><th>+3 yr</th></tr>
+          </thead>
+          <tbody id="warren-tx"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5. ROUTINE VS. DUMPING ================= -->
+<section class="paper-sec alt" id="routine-vs-dump">
+  <div class="wrap">
+    <h2>Differentiate between routine selling versus insider <em>dumping.</em></h2>
+    <p class="sec-lede">Most insider sells are routine, but some are not. We use Machine Learning to identify instances of insiders dumping their shares as fast as the market can absorb them.</p>
+
+    <div class="product-frame rise" id="holdings-switch">
+      <div class="frame-toolbar" aria-label="Choose an example">
+        <button type="button" class="fbtn on" data-shot="cook">Routine Selling</button>
+        <button type="button" class="fbtn" data-shot="eidson">Dumping</button>
+      </div>
+      <div class="frame-caption above" id="holdings-caption">Director Timothy Cook of Apple has owned roughly 3.2 million shares of company stock throughout the last three years. The value of his holdings have increased overall due to share price appreciation, and his occasional sales barely made a dent.</div>
+      <img class="record-shot" id="holdings-shot" src="assets/cook-holdings.png" alt="Tim Cook’s actual holdings over time at Apple, three-year view: roughly 3.2 million shares held steadily while their value rose with the share price">
+      <img class="record-shot holdings-hidden" id="holdings-shot-2" src="assets/eidson-holdings.png" alt="C. Andrew Eidson’s actual holdings over time at AMR, three-year view: $24M held in February 2024, 80% sold within a month">
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6. HEDGE-FUND-GRADE FEATURES ================= -->
+<section class="paper-sec alt" id="features">
+  <div class="wrap">
+    <h2>Unlock hedge fund-level insights and analytics&mdash;designed for <em>everyday investors</em>.</h2>
+    <p class="sec-lede">For decades, hedge funds, institutional investors, and algorithmic traders have leveraged insider trading data to elevate their research. Now, you can access the same powerful tool&mdash;bringing professional-grade insights to your investing toolkit.</p>
+
+    <ul class="feat-check rise">
+      <li>Real-time insider transaction feeds. See new transactions relevant to you days before they hit mainstream publications.</li>
+      <li>Coverage across the United States, Canada, and Australia.</li>
+      <li>Get a bird's eye view of insider trades across sectors and industries.</li>
+      <li>Catch inflections in insider holdings the moment they happen.</li>
+      <li>Screen across 11,000 equities and 40 million data points in under one second.</li>
+      <li>See which insiders sell their RSU's as soon as they're awarded. They want no skin in the game.</li>
+      <li>See when insiders step in to buy the dip, and when they avoid catching a falling knife.</li>
+      <li>Build your watchlists. Any new transactions relevant to you will appear on your feed minutes after hitting the SEC servers. We'll also flag cluster buys or sells, inflections, or anomalous patterns relevant to your watchlist.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= 7. FREE COMPANY PAGES ================= -->
+<section class="paper-sec" id="free-pages">
+  <div class="wrap">
+    <h2>Browse 15 <span class="em-blue">free</span> company pages:</h2>
+    <div class="co-grid rise">
+      <a href="https://camina.io/free/amd/">AMD</a>
+      <a href="https://camina.io/free/amr/">Alpha Metallurgical Resources</a>
+      <a href="https://camina.io/free/bb/">BlackBerry</a>
+      <a href="https://camina.io/free/clov/">Clover Health</a>
+      <a href="https://camina.io/free/crwv/">CoreWeave</a>
+
+      <a href="https://camina.io/free/et/">Energy Transfer</a>
+      <a href="https://camina.io/free/msft/">Microsoft</a>
+      <a href="https://camina.io/free/ntrs/">Northern Trust</a>
+      <a href="https://camina.io/free/oklo/">OKLO</a>
+      <a href="https://camina.io/free/btu/">Peabody Energy</a>
+
+      <a href="https://camina.io/free/rddt/">Reddit</a>
+      <a href="https://camina.io/free/rivn/">Rivian</a>
+      <a href="https://camina.io/free/sls/">Sellas Life Sciences</a>
+      <a href="https://camina.io/free/sofi/">SoFi</a>
+      <a href="https://camina.io/free/tdw/">Tidewater</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 8. PRICE ================= -->
+<section class="paper-sec price-sec" id="pricing">
+  <div class="wrap">
+    <h2>All for an <span class="em-blue">unbeatable</span> price:</h2>
+    <div class="price-cards rise">
+      <div class="price-card">
+        <span class="kpi-label">Monthly</span>
+        <span class="price-big">$25<span class="price-per">/mo.</span></span>
+      </div>
+      <div class="price-card">
+        <span class="kpi-label">Annual, prepaid</span>
+        <span class="price-big">$20<span class="price-per">/mo.</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 9. PRE-LAUNCH OFFER ================= -->
+<section class="paper-sec alt" id="prelaunch">
+  <div class="wrap">
+    <p class="sec-lede">Coming January 2027. Sign up for the launch announcement and get a 20% off coupon code.</p>
+
+    <form class="prelaunch-form rise" id="prelaunch-form" novalidate>
+      <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+      <button type="submit" class="btn btn-primary btn-lg">Get the launch announcement</button>
+      <p class="prelaunch-note" id="prelaunch-note" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <span class="brand footer-brand">camina<b>.io</b></span>
+    </div>
+    <div class="footer-meta">
+      <span>© 2026 Camina</span>
+      <nav class="footer-links" aria-label="Legal">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="cookies.html">Cookie Policy</a>
+        <a href="mailto:admin@camina.io">admin@camina.io</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script src="chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
