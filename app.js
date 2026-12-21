@@ -414,10 +414,14 @@ function caminaArrow(color, up) {
          gets an email with subject "PreLaunch". The first-ever submission
          sends FormSubmit an activation email to admin@camina.io that must be
          confirmed once; afterwards every signup arrives immediately. */
+      /* Tag the signup with the page it came from (index, I, II, ...) read from
+         the URL filename, so demand per price tier can be tallied from the
+         emails' subject line and body. */
+      var plPage = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/i, '') || 'index';
       fetch('https://formsubmit.co/ajax/admin@camina.io', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ _subject: 'PreLaunch', PreLaunch: 'PreLaunch', Subscriber: val })
+        body: JSON.stringify({ _subject: 'PreLaunch — ' + plPage, PreLaunch: 'PreLaunch', Page: plPage, Subscriber: val })
       }).catch(function () { /* keep the upbeat confirmation either way */ });
       plNote.textContent = 'You\u2019re on the list. Watch your inbox in January.';
       plNote.classList.add('ok');
