@@ -5,6 +5,34 @@ const D = window.TDW, U = window.TDWUI;
 const S = D.STATS;
 document.getElementById("kpi-date").textContent = new Date(S.tdw_last_date+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
 document.getElementById("kpi-close").textContent = '$' + S.tdw_last_close.toFixed(2);
+/* Market Cap = shares outstanding (yfinance, baked into bundle STATS) x last close.
+   P/E = last close / latest point-in-time trailing EPS (data/eps.js), blank when earnings negative. */
+(function () {
+  const mc = S.shares_out ? S.tdw_last_close * S.shares_out : null;
+  const fm = v => '$' + (v >= 1e12 ? (v / 1e12).toFixed(2) + 'T' : v >= 1e9 ? (v / 1e9).toFixed(2) + 'B' : v >= 1e6 ? (v / 1e6).toFixed(1) + 'M' : Math.round(v / 1e3) + 'K');
+  const e1 = document.getElementById('kpi-mcap'); if (e1 && e1.parentNode) e1.textContent = mc ? fm(mc) : '—';
+  let ttm = (S.eps_ttm != null) ? S.eps_ttm : null; if (ttm == null) { (D.EPS_TTM || []).forEach(st => { ttm = st.ttm; }); }   /* EPS from yfinance in STATS; point-in-time series as fallback */
+  const e2 = document.getElementById('kpi-pe'); if (e2 && e2.parentNode) e2.textContent = (ttm && ttm > 0) ? (S.tdw_last_close / ttm).toFixed(1) : '—';
+})();
+
+/* recency panel next to the close: time since the most recent buy and the most recent sell,
+   stated as years / months / days (user 2026-12-21). */
+(function () {
+  const ymd = iso => {
+    const n = new Date();
+    let y = n.getFullYear() - +iso.slice(0, 4), m = (n.getMonth() + 1) - +iso.slice(5, 7), d = n.getDate() - +iso.slice(8, 10);
+    if (d < 0) { d += new Date(n.getFullYear(), n.getMonth(), 0).getDate(); m--; }
+    if (m < 0) { m += 12; y--; }
+    const u = (n, w) => n + ' ' + w.charAt(0).toUpperCase() + w.slice(1) + (n === 1 ? '' : 's');
+    return u(y, 'year') + ', ' + u(m, 'month') + ', ' + u(d, 'day');
+  };
+  const last = kind => { let s2 = ''; D.TRADES.forEach(t => { if (t.kind === kind && t.date > s2) s2 = t.date; }); return s2; };
+  const eb = document.getElementById('kpi-since-buy'), es = document.getElementById('kpi-since-sell');
+  if (!eb || !es) return;
+  const lb = last('buy'), ls = last('sell');
+  eb.textContent = lb ? ymd(lb) : '—';
+  es.textContent = ls ? ymd(ls) : '—';
+})();
 
 /* transactions table + filters */
 const allTx = D.TRADES.slice().sort((a, b) => b.date.localeCompare(a.date));
