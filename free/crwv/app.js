@@ -1,10 +1,5 @@
-/* fade-through for chart switches: dims the canvas, swaps data, brings it back (user 2026-12-20) */
-window.__fadeSwap = function (cvs, fn) {
-  cvs = (cvs || []).filter(Boolean);
-  if (!cvs.length || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { fn(); return; }
-  cvs.forEach(function (c) { c.style.transition = 'opacity .14s ease-out'; c.style.opacity = '0.12'; });
-  setTimeout(function () { fn(); cvs.forEach(function (c) { c.style.transition = 'opacity .32s ease-in'; c.style.opacity = '1'; }); }, 150);
-};
+/* chart switches repaint instantly: no transition (user 2026-12-21) */
+window.__fadeSwap = function (cvs, fn) { fn(); };
 window.weakText = c => { const m = [], o = []; (c || []).forEach(x => { const k = /^below (\d+)-DMA$/.exec(x); if (k) m.push(k[1] + 'DMA'); else if (!/^VIX/.test(x)) o.push(x); }); return [m.length ? 'Below ' + m.join(', ') : '', ...o].filter(Boolean).join(' · '); };
 /* ============================================================================
    app.js — shared rendering for the TDW sample company & insider pages.

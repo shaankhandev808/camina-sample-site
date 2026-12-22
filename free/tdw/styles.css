@@ -583,8 +583,6 @@ section.can-collapse.arrow-only-head .sec-head .coll-ind { cursor: pointer; }
 
 /* Insider Overview: click a row to open that insider's transactions (buys, then sells, newest first) */
 #insiderPerf tr.io-head { cursor: pointer; }
-@keyframes ioReveal { from { opacity: 0; } to { opacity: 1; } }
-#insiderPerf tr.io-d { animation: ioReveal .25s ease-out; }   /* gentle fade when an insider row opens (user 2026-12-20) */
 #insiderPerf tr.io-head:hover { background: var(--surface-low); }
 #insiderPerf tr.io-head.io-open { background: var(--surface-low); }
 #insiderPerf tr.io-d { background: var(--surface-low); }

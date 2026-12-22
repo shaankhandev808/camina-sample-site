@@ -11,7 +11,7 @@
 <title>TDW — Insider Transactions</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%231D4ED8'/></svg>">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=535">
+<link rel="stylesheet" href="styles.css?v=536">
 </head>
 <body>
 
@@ -159,6 +159,18 @@
 
   <section>
     <div class="sec-head">
+      <h2>Net Acquisition vs. Disposal</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">Net number of shares acquired or disposed of by all insiders across all transaction types: open-market buys, awards, open-market sells, etc. The number of shares is on the left axis; the closing price of TDW is on the right axis.</span>
+      <button class="upvote" data-testid="button-upvote-netacq" aria-label="upvote net acquisition versus disposal">▲ <span>0</span></button>
+    </div>
+    <div class="chart-box rise">
+      <div class="legend"><span><i style="background:#1D4ED8"></i>Open-Market Buys</span><span><i style="background:#B9C7DC"></i>Grants &amp; Option Exercises</span><span><i style="background:#DC2626"></i>Sales</span><span><i style="background:#F2D5D9"></i>Gifts &amp; Transfers Out</span><span><i style="background:repeating-linear-gradient(90deg,#111315 0 6px,transparent 6px 10px)"></i>TDW Price</span></div>
+      <canvas id="netAcqChart" height="330"></canvas>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
       <h2>Insider Overview</h2>
       <span class="hint" style="display:block;margin-bottom:16px">(N) = number of trades old enough to measure each horizon.</span>
       <button class="upvote" data-testid="button-upvote-insiders" aria-label="upvote insider overview">▲ <span>2</span></button>
@@ -193,13 +205,12 @@
   </section>
 
 </div>
-
 <script>window.__CASH_PRICE=1</script>
 <script src="chart.umd.min.js"></script>
 <script src="data/bundle.js"></script>
 <script src="data/eps.js?v=505"></script>
-<script src="app.js?v=537"></script>
-<script src="page-company.js?v=573"></script>
-<script src="page-source-company.js?v=5"></script>
+<script src="app.js?v=541"></script>
+<script src="page-company.js?v=584"></script>
+<script src="page-source-company.js?v=7"></script>
 </body>
 </html>

@@ -263,7 +263,7 @@ U.perfTable('insiderPerf', rows, 'insider');
     const rs = tb.querySelectorAll('tr'); if (!rs.length) return;
     const th = tb.closest('table') && tb.closest('table').querySelector('thead');
     let h = 3 + (th ? th.offsetHeight : 0);
-    for (let i = 0; i < Math.min(5, rs.length); i++) h += rs[i].offsetHeight;
+    for (let i = 0; i < Math.min(3, rs.length); i++) h += rs[i].offsetHeight;
     sc.style.maxHeight = h + 'px';
     sc.style.overflowY = 'auto';
   };
@@ -480,7 +480,7 @@ document.querySelectorAll('.upvote').forEach(btn => btn.addEventListener('click'
   render(buyEl, 'buys', detect('buy', 42, 3, 4), 'Threshold: 3 or more executives buying within 6 weeks.');
   render(sellEl, 'sells', detect('sell', 42, 3, 4), 'Threshold: 3 or more executives selling within 6 weeks.');
 
-  /* cluster tables: 5 cluster rows visible at a time; the rest scroll within the table,
+  /* cluster tables: 3 cluster rows visible at a time; the rest scroll within the table,
      like the Insider Overview sizing above */
   [buyEl, sellEl].forEach(el => {
     const tb = el.querySelector('tbody'); if (!tb) return;
@@ -488,7 +488,7 @@ document.querySelectorAll('.upvote').forEach(btn => btn.addEventListener('click'
       const rs = tb.querySelectorAll('tr'); if (!rs.length) return;
       const thead = el.querySelector('thead'), cap = el.querySelector('.cluster-cap');
       let h = 3 + (thead ? thead.offsetHeight : 0) + (cap ? cap.offsetHeight : 0);
-      for (let i = 0; i < Math.min(5, rs.length); i++) h += rs[i].offsetHeight;
+      for (let i = 0; i < Math.min(3, rs.length); i++) h += rs[i].offsetHeight;
       el.style.maxHeight = h + 'px';
       el.style.overflowY = 'auto';
     };
@@ -602,4 +602,79 @@ document.querySelectorAll('.upvote').forEach(btn => btn.addEventListener('click'
     }));
   })();
 })();
+
+/* Net Acquisition vs. Disposal by quarter (rolled out to all company pages 2026-12-21).
+   Bars are share counts: awards and exercises often carry a $0 filed value, so shares are
+   the only uniform measure across the three groups. Buys and grants/exercises stack above
+   the zero line, sales below it. */
+lazy("netAcqChart", () => {
+  const cv = document.getElementById("netAcqChart");
+  if (!cv || !cv.getContext) return;
+  const Q = new Map();
+  D.TRADES.forEach(t => {
+    const k = t.date.slice(0, 4) + "-Q" + (1 + (((+t.date.slice(5, 7) - 1) / 3) | 0));
+    if (!Q.has(k)) Q.set(k, { b: 0, g: 0, s: 0, x: 0 });
+    const r = Q.get(k), n = Math.abs(t.shares || 0);
+    if (t.kind === "buy") r.b += n;
+    else if (t.kind === "sell") r.s += n;
+    else if (t.kind === "award" || t.kind === "option-exercise") r.g += n;
+    else if (t.kind === "gift" || t.kind === "other") r.x += n;
+  });
+  const keys = [...Q.keys()].sort();
+  const expand = [];
+  {
+    let y = +keys[0].slice(0, 4), q = +keys[0].slice(6);
+    const ey = +keys[keys.length - 1].slice(0, 4), eq = +keys[keys.length - 1].slice(6);
+    while (y < ey || (y === ey && q <= eq)) { expand.push(y + "-Q" + q); if (++q === 5) { q = 1; y += 1; } }
+  }
+  const at = k => Q.get(k) || { b: 0, g: 0, s: 0, x: 0 };
+  const labels = expand.map(k => "Q" + k.slice(6) + " " + k.slice(0, 4));
+  const fmt = v => { const a = Math.abs(v); return (v < 0 ? "-" : "") + (a >= 1e6 ? (a / 1e6).toFixed(2).replace(/\.?0+$/, "") + "M" : a >= 1e3 ? Math.round(a / 1e3) + "K" : String(Math.round(a))); };
+  /* symmetrical share axis about zero (user 2026-12-21): the bound is a nice value that
+     covers the tallest stacked acquisition and the deepest sale */
+  let bound = 1;
+  expand.forEach(k => { const r = at(k); bound = Math.max(bound, r.b + r.g, r.s + r.x); });
+  bound = Math.ceil(bound / 250e3) * 250e3;   /* snap up to a quarter million so the axis is a clean +/- */
+  let step;                                     /* tick spacing scales with the bound (TSLA's is in the hundreds of millions) */
+  if (bound >= 5e6) {
+    const x = bound / 3, m = Math.pow(10, Math.floor(Math.log10(x))), r = x / m;
+    step = m * (r < 1.5 ? 1 : r < 3.5 ? 2.5 : r < 7.5 ? 5 : 10);
+    bound = Math.ceil(bound / step) * step;     /* re-snap so the axis is a whole number of steps */
+  } else {
+    step = bound >= 1e6 ? 500e3 : 250e3;        /* +/-500K ticks on the big axis, +/-250K on a small one */
+  }
+  cv.height = 360;
+  new Chart(cv, {
+    type: "bar",
+    data: { labels, datasets: [
+      { label: "Open-Market Buys", data: expand.map(k => at(k).b), backgroundColor: "#1D4ED8", stack: "q", barPercentage: .82, categoryPercentage: .92 },
+      { label: "Grants & Option Exercises", data: expand.map(k => at(k).g), backgroundColor: "#B9C7DC", stack: "q", barPercentage: .82, categoryPercentage: .92 },
+      { label: "Sales", data: expand.map(k => -at(k).s), backgroundColor: "#DC2626", stack: "q", barPercentage: .82, categoryPercentage: .92 },
+      { label: "Gifts & Transfers Out", data: expand.map(k => -at(k).x), backgroundColor: "#F2D5D9", stack: "q", barPercentage: .82, categoryPercentage: .92 },
+      { label: (D.TICKER || "TDW") + " Close", type: "line", data: expand.map(k => {
+          const yr = +k.slice(0, 4), q = +k.slice(6), end = yr + "-" + ("0" + q * 3).slice(-2) + "-31", start = yr + "-" + ("0" + (q * 3 - 2)).slice(-2) + "-01";
+          let v = null;
+          (D.PRICE || []).forEach(px => { if (px.date >= start && px.date <= end) v = px.close; });
+          return v; }),
+        borderColor: "#111315", borderWidth: 3, borderDash: [5, 4], pointRadius: 0, fill: false, yAxisID: "y1" },
+    ] },
+    options: {
+      responsive: true, maintainAspectRatio: false, animation: false,
+      interaction: { mode: "index", intersect: false, axis: "x" },
+      plugins: { legend: { display: false }, tooltip: { mode: "index", intersect: false,
+        callbacks: {
+          title: i => labels[i[0].dataIndex],
+          label: c => " " + (c.dataset.type === "line" ? c.dataset.label + ": $" + c.parsed.y.toFixed(2) : c.dataset.label + ": " + fmt(Math.abs(c.parsed.y)) + " Shares"),
+          footer: i => { const r = at(expand[i[0].dataIndex]), n = r.b + r.g - r.s - r.x; return "Net: " + (n >= 0 ? "+" : "-") + fmt(Math.abs(n)) + " Shares"; },
+        } } },
+      scales: {
+        x: { grid: { display: false }, ticks: { color: "#4B525A", font: { family: "Source Code Pro", size: 10 }, autoSkipPadding: 30 } },
+        y: { min: -bound, max: bound, afterBuildTicks: ax => { ax.ticks = []; for (let v = -bound; v <= bound; v += step) ax.ticks.push({ value: v }); }, grid: { color: c => c.tick && c.tick.value === 0 ? "#6B7280" : "rgba(212,212,204,0.55)" }, ticks: { color: "#4B525A", font: { family: "Source Code Pro", size: 10 }, callback: v => fmt(v) } },
+        y1: { position: "right", grid: { drawOnChartArea: false }, ticks: { color: "#4B525A", font: { family: "Source Code Pro", size: 10 }, callback: v => "$" + v } },
+      },
+      layout: { padding: { bottom: 6 } },
+    },
+  });
+});
+
 }, 0);
