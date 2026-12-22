@@ -602,79 +602,96 @@ document.querySelectorAll('.upvote').forEach(btn => btn.addEventListener('click'
     }));
   })();
 })();
-
-/* Net Acquisition vs. Disposal by quarter (rolled out to all company pages 2026-12-21).
-   Bars are share counts: awards and exercises often carry a $0 filed value, so shares are
-   the only uniform measure across the three groups. Buys and grants/exercises stack above
-   the zero line, sales below it. */
+/* Net Acquisition vs. Disposal by period, with a Monthly / Quarterly / Yearly picker (user 2026-12-21).
+   Bars are share counts: awards and exercises often carry a $0 filed value, so shares are the only
+   uniform measure. Buys and grants/exercises stack above zero; sales and gifts/transfers-out stack
+   below it. The dashed line is the period-end close on the right axis. The share axis is always
+   symmetrical about zero. */
 lazy("netAcqChart", () => {
   const cv = document.getElementById("netAcqChart");
   if (!cv || !cv.getContext) return;
-  const Q = new Map();
-  D.TRADES.forEach(t => {
-    const k = t.date.slice(0, 4) + "-Q" + (1 + (((+t.date.slice(5, 7) - 1) / 3) | 0));
-    if (!Q.has(k)) Q.set(k, { b: 0, g: 0, s: 0, x: 0 });
-    const r = Q.get(k), n = Math.abs(t.shares || 0);
-    if (t.kind === "buy") r.b += n;
-    else if (t.kind === "sell") r.s += n;
-    else if (t.kind === "award" || t.kind === "option-exercise") r.g += n;
-    else if (t.kind === "gift" || t.kind === "other") r.x += n;
-  });
-  const keys = [...Q.keys()].sort();
-  const expand = [];
-  {
-    let y = +keys[0].slice(0, 4), q = +keys[0].slice(6);
-    const ey = +keys[keys.length - 1].slice(0, 4), eq = +keys[keys.length - 1].slice(6);
-    while (y < ey || (y === ey && q <= eq)) { expand.push(y + "-Q" + q); if (++q === 5) { q = 1; y += 1; } }
-  }
-  const at = k => Q.get(k) || { b: 0, g: 0, s: 0, x: 0 };
-  const labels = expand.map(k => "Q" + k.slice(6) + " " + k.slice(0, 4));
+  const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const KEY = [d => d.slice(0, 7),
+               d => d.slice(0, 4) + "-Q" + (1 + (((+d.slice(5, 7) - 1) / 3) | 0)),
+               d => d.slice(0, 4)];
+  const LBL = [k => MON[+k.slice(5, 7) - 1] + " " + k.slice(0, 4),
+               k => "Q" + k.slice(6) + " " + k.slice(0, 4),
+               k => k];
+  const NEXT = [k => { let y = +k.slice(0, 4), m = +k.slice(5, 7); if (++m === 13) { m = 1; y++; } return y + "-" + ("0" + m).slice(-2); },
+                k => { let y = +k.slice(0, 4), q = +k.slice(6); if (++q === 5) { q = 1; y++; } return y + "-Q" + q; },
+                k => String(+k + 1)];
+  const SPAN = [k => [k + "-01", new Date(Date.UTC(+k.slice(0, 4), +k.slice(5, 7), 0)).toISOString().slice(0, 10)],
+                k => { const y = +k.slice(0, 4), q = +k.slice(6); return [y + "-" + ("0" + (q * 3 - 2)).slice(-2) + "-01", new Date(Date.UTC(y, q * 3, 0)).toISOString().slice(0, 10)]; },
+                k => [k + "-01-01", k + "-12-31"]];
   const fmt = v => { const a = Math.abs(v); return (v < 0 ? "-" : "") + (a >= 1e6 ? (a / 1e6).toFixed(2).replace(/\.?0+$/, "") + "M" : a >= 1e3 ? Math.round(a / 1e3) + "K" : String(Math.round(a))); };
-  /* symmetrical share axis about zero (user 2026-12-21): the bound is a nice value that
-     covers the tallest stacked acquisition and the deepest sale */
-  let bound = 1;
-  expand.forEach(k => { const r = at(k); bound = Math.max(bound, r.b + r.g, r.s + r.x); });
-  bound = Math.ceil(bound / 250e3) * 250e3;   /* snap up to a quarter million so the axis is a clean +/- */
-  let step;                                     /* tick spacing scales with the bound (TSLA's is in the hundreds of millions) */
-  if (bound >= 5e6) {
-    const x = bound / 3, m = Math.pow(10, Math.floor(Math.log10(x))), r = x / m;
-    step = m * (r < 1.5 ? 1 : r < 3.5 ? 2.5 : r < 7.5 ? 5 : 10);
-    bound = Math.ceil(bound / step) * step;     /* re-snap so the axis is a whole number of steps */
-  } else {
-    step = bound >= 1e6 ? 500e3 : 250e3;        /* +/-500K ticks on the big axis, +/-250K on a small one */
-  }
-  cv.height = 360;
-  new Chart(cv, {
-    type: "bar",
-    data: { labels, datasets: [
-      { label: "Open-Market Buys", data: expand.map(k => at(k).b), backgroundColor: "#1D4ED8", stack: "q", barPercentage: .82, categoryPercentage: .92 },
-      { label: "Grants & Option Exercises", data: expand.map(k => at(k).g), backgroundColor: "#B9C7DC", stack: "q", barPercentage: .82, categoryPercentage: .92 },
-      { label: "Sales", data: expand.map(k => -at(k).s), backgroundColor: "#DC2626", stack: "q", barPercentage: .82, categoryPercentage: .92 },
-      { label: "Gifts & Transfers Out", data: expand.map(k => -at(k).x), backgroundColor: "#F2D5D9", stack: "q", barPercentage: .82, categoryPercentage: .92 },
-      { label: (D.TICKER || "TDW") + " Close", type: "line", data: expand.map(k => {
-          const yr = +k.slice(0, 4), q = +k.slice(6), end = yr + "-" + ("0" + q * 3).slice(-2) + "-31", start = yr + "-" + ("0" + (q * 3 - 2)).slice(-2) + "-01";
-          let v = null;
-          (D.PRICE || []).forEach(px => { if (px.date >= start && px.date <= end) v = px.close; });
-          return v; }),
-        borderColor: "#111315", borderWidth: 3, borderDash: [5, 4], pointRadius: 0, fill: false, yAxisID: "y1" },
-    ] },
-    options: {
-      responsive: true, maintainAspectRatio: false, animation: false,
-      interaction: { mode: "index", intersect: false, axis: "x" },
-      plugins: { legend: { display: false }, tooltip: { mode: "index", intersect: false,
-        callbacks: {
-          title: i => labels[i[0].dataIndex],
-          label: c => " " + (c.dataset.type === "line" ? c.dataset.label + ": $" + c.parsed.y.toFixed(2) : c.dataset.label + ": " + fmt(Math.abs(c.parsed.y)) + " Shares"),
-          footer: i => { const r = at(expand[i[0].dataIndex]), n = r.b + r.g - r.s - r.x; return "Net: " + (n >= 0 ? "+" : "-") + fmt(Math.abs(n)) + " Shares"; },
-        } } },
-      scales: {
-        x: { grid: { display: false }, ticks: { color: "#4B525A", font: { family: "Source Code Pro", size: 10 }, autoSkipPadding: 30 } },
-        y: { min: -bound, max: bound, afterBuildTicks: ax => { ax.ticks = []; for (let v = -bound; v <= bound; v += step) ax.ticks.push({ value: v }); }, grid: { color: c => c.tick && c.tick.value === 0 ? "#6B7280" : "rgba(212,212,204,0.55)" }, ticks: { color: "#4B525A", font: { family: "Source Code Pro", size: 10 }, callback: v => fmt(v) } },
-        y1: { position: "right", grid: { drawOnChartArea: false }, ticks: { color: "#4B525A", font: { family: "Source Code Pro", size: 10 }, callback: v => "$" + v } },
-      },
-      layout: { padding: { bottom: 6 } },
-    },
-  });
-});
+  const ticker = () => D.TICKER || "TDW";
+  let chart = null;
 
+  const build = mode => {
+    const agg = new Map();
+    D.TRADES.forEach(t => {
+      const k = KEY[mode](t.date);
+      if (!agg.has(k)) agg.set(k, { b: 0, g: 0, s: 0, x: 0 });
+      const r = agg.get(k), n = Math.abs(t.shares || 0);
+      if (t.kind === "buy") r.b += n;
+      else if (t.kind === "sell") r.s += n;
+      else if (t.kind === "award" || t.kind === "option-exercise") r.g += n;
+      else if (t.kind === "gift" || t.kind === "other") r.x += n;
+    });
+    const keys = [...agg.keys()].sort();
+    const expand = [];
+    for (let k = keys[0], last = keys[keys.length - 1]; k <= last; k = NEXT[mode](k)) expand.push(k);
+    const at = k => agg.get(k) || { b: 0, g: 0, s: 0, x: 0 };
+    const labels = expand.map(LBL[mode]);
+    /* symmetrical share axis about zero: the bound covers the tallest stacked acquisition and the deepest disposal */
+    let bound = 1;
+    expand.forEach(k => { const r = at(k); bound = Math.max(bound, r.b + r.g, r.s + r.x); });
+    bound = Math.ceil(bound / 250e3) * 250e3;
+    let step;
+    if (bound >= 5e6) { const x = bound / 3, m = Math.pow(10, Math.floor(Math.log10(x))), r = x / m; step = m * (r < 1.5 ? 1 : r < 3.5 ? 2.5 : r < 7.5 ? 5 : 10); bound = Math.ceil(bound / step) * step; }
+    else step = bound >= 1e6 ? 500e3 : 250e3;
+    cv.height = 360;
+    if (chart) chart.destroy();
+    chart = new Chart(cv, {
+      type: "bar",
+      data: { labels, datasets: [
+        { label: "Open-Market Buys", data: expand.map(k => at(k).b), backgroundColor: "#1D4ED8", stack: "q", barPercentage: .82, categoryPercentage: .92 },
+        { label: "Grants & Option Exercises", data: expand.map(k => at(k).g), backgroundColor: "#B9C7DC", stack: "q", barPercentage: .82, categoryPercentage: .92 },
+        { label: "Sales", data: expand.map(k => -at(k).s), backgroundColor: "#DC2626", stack: "q", barPercentage: .82, categoryPercentage: .92 },
+        { label: "Gifts & Transfers Out", data: expand.map(k => -at(k).x), backgroundColor: "#F2D5D9", stack: "q", barPercentage: .82, categoryPercentage: .92 },
+        { label: ticker() + " Close", type: "line", data: expand.map(k => { const sp = SPAN[mode](k); let v = null; (D.PRICE || []).forEach(p => { if (p.date >= sp[0] && p.date <= sp[1]) v = p.close; }); return v; }),
+          borderColor: "#111315", borderWidth: 3, borderDash: [5, 4], pointRadius: 0, fill: false, yAxisID: "y1", order: -1 },   /* drawn after the bars so the price line overlaps them */
+      ] },
+      options: {
+        responsive: true, maintainAspectRatio: false, animation: false,
+        interaction: { mode: "index", intersect: false, axis: "x" },
+        plugins: { legend: { display: false }, tooltip: { mode: "index", intersect: false,
+          callbacks: {
+            title: i => labels[i[0].dataIndex],
+            label: c => " " + (c.dataset.type === "line" ? c.dataset.label + ": $" + c.parsed.y.toFixed(2) : c.dataset.label + ": " + fmt(Math.abs(c.parsed.y)) + " Shares"),
+            footer: i => { const r = at(expand[i[0].dataIndex]), n = r.b + r.g - r.s - r.x; return "Net: " + (n >= 0 ? "+" : "-") + fmt(Math.abs(n)) + " Shares"; },
+          } } },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: "#4B525A", font: { family: "Source Code Pro", size: 10 }, autoSkip: true, autoSkipPadding: 30, maxRotation: 0 } },
+          y: { min: -bound, max: bound, afterBuildTicks: ax => { ax.ticks = []; for (let v = -bound; v <= bound; v += step) ax.ticks.push({ value: v }); }, grid: { color: c => c.tick && c.tick.value === 0 ? "#6B7280" : "rgba(212,212,204,0.55)" }, ticks: { color: "#4B525A", font: { family: "Source Code Pro", size: 10 }, callback: v => fmt(v) } },
+          y1: { position: "right", grid: { drawOnChartArea: false }, ticks: { color: "#4B525A", font: { family: "Source Code Pro", size: 10 }, callback: v => "$" + v } },
+        },
+        layout: { padding: { bottom: 6 } },
+      },
+    });
+    chart.$netacq = { at, expand };   /* handy for probes */
+  };
+
+  /* period picker under the chart, same look as the 1/3/5-year buttons */
+  const bar = document.createElement("div");
+  bar.className = "range-bar"; bar.dataset.for = "netAcqChart";
+  bar.innerHTML = ["Monthly", "Quarterly", "Yearly"].map((n, i) => '<button class="fbtn' + (i === 1 ? " on" : "") + '" data-mode="' + i + '" data-testid="button-netacq-' + n.toLowerCase() + '">' + n + "</button>").join("");
+  cv.insertAdjacentElement("afterend", bar);
+  bar.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    bar.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+    build(+b.dataset.mode);
+  });
+  build(1);
+});
 }, 0);

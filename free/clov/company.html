@@ -119,6 +119,18 @@
 
   <section>
     <div class="sec-head">
+      <h2>Net Acquisition vs. Disposal</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">Net number of shares acquired or disposed of by all insiders across all transaction types: open-market buys, awards, open-market sells, etc. The number of shares is on the left axis; the closing price of CLOV is on the right axis.</span>
+      <button class="upvote" data-testid="button-upvote-netacq" aria-label="upvote net acquisition versus disposal">▲ <span>0</span></button>
+    </div>
+    <div class="chart-box rise">
+      <div class="legend"><span><i style="background:#1D4ED8"></i>Open-Market Buys</span><span><i style="background:#B9C7DC"></i>Grants &amp; Option Exercises</span><span><i style="background:#DC2626"></i>Sales</span><span><i style="background:#F2D5D9"></i>Gifts &amp; Transfers Out</span><span><i style="background:repeating-linear-gradient(90deg,#111315 0 6px,transparent 6px 10px)"></i>CLOV Price</span></div>
+      <canvas id="netAcqChart" height="330"></canvas>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
       <h2>Insider Holdings Over Time</h2>
       <span class="hint">Number of shares held by insiders (top) and combined dollar value of these shares (bottom), shown against the CLOV closing price.</span>
       <button class="upvote" data-testid="button-upvote-group-holdings" aria-label="upvote combined holdings">▲ <span>0</span></button>
@@ -161,17 +173,6 @@
     </div>
   </section>
 
-  <section>
-    <div class="sec-head">
-      <h2>Net Acquisition vs. Disposal</h2>
-      <span class="hint" style="display:block;margin-bottom:16px">Net number of shares acquired or disposed of by all insiders across all transaction types: open-market buys, awards, open-market sells, etc. The number of shares is on the left axis; the closing price of CLOV is on the right axis.</span>
-      <button class="upvote" data-testid="button-upvote-netacq" aria-label="upvote net acquisition versus disposal">▲ <span>0</span></button>
-    </div>
-    <div class="chart-box rise">
-      <div class="legend"><span><i style="background:#1D4ED8"></i>Open-Market Buys</span><span><i style="background:#B9C7DC"></i>Grants &amp; Option Exercises</span><span><i style="background:#DC2626"></i>Sales</span><span><i style="background:#F2D5D9"></i>Gifts &amp; Transfers Out</span><span><i style="background:repeating-linear-gradient(90deg,#111315 0 6px,transparent 6px 10px)"></i>CLOV Price</span></div>
-      <canvas id="netAcqChart" height="330"></canvas>
-    </div>
-  </section>
 
   <section>
     <div class="sec-head">
@@ -213,8 +214,8 @@
 <script>window.__CASH_PRICE=1</script>
 <script src="chart.umd.min.js"></script>
 <script src="data/bundle.js"></script>
-<script src="app.js?v=541"></script>
-<script src="page-company.js?v=584"></script>
+<script src="app.js?v=542"></script>
+<script src="page-company.js?v=586"></script>
 <script src="page-source-company.js?v=5"></script>
 </body>
 </html>

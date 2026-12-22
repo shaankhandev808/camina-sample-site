@@ -425,6 +425,18 @@ window.weakText = c => { const m = [], o = []; (c || []).forEach(x => { const k 
       if (!infl.length) { tb.style.background = 'var(--panel)'; tb.style.borderRadius = '4px'; tb.innerHTML = '<div style="padding:20px 24px;font-size:13px;color:var(--text-dim)">No inflections were detected in this period.</div>'; }
       else tb.innerHTML = '<table><thead><tr><th>No.</th><th>Date</th><th>Type</th><th>+6 mo</th><th>+1 yr</th><th>+2 yr</th><th>+3 yr</th></tr></thead><tbody>' +
         infl.map((x, n) => '<tr><td>' + (n + 1) + '</td><td>' + fmtDMY(x.date) + '</td><td>' + (/^Upturn$|to Rising$|^Falling to Flat$/.test(x.kind) ? 'Upturn' : 'Downturn') + '</td>' + [6, 12, 24, 36].map(m => '<td>' + cell(fwd(x.date, m)) + '</td>').join('') + '</tr>').join('') + '</tbody></table>';
+      /* Inflections table: 4 rows visible at a time; the rest scroll (user 2026-12-21) */
+      (function () {
+        const cap = () => {
+          const rs = tb.querySelectorAll('tbody tr'); if (!rs.length) return;
+          const th = tb.querySelector('thead');
+          let h = 3 + (th ? th.offsetHeight : 0);
+          for (let i = 0; i < Math.min(4, rs.length); i++) h += rs[i].offsetHeight;
+          tb.style.maxHeight = h + 'px'; tb.style.overflowY = 'auto'; tb.style.display = 'block';
+        };
+        setTimeout(cap, 0);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(cap);
+      })();
     } catch (e) { document.title = 'ERR ' + e.message; } }
     if (!(opts && opts.aggregate) && canvasId === 'holdingsChart') cashoutChart(trades, opts);
   }
