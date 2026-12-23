@@ -410,6 +410,10 @@ function caminaArrow(color, up) {
         return;
       }
       if (plEmails.indexOf(val) === -1) plEmails.push(val);
+      /* Ad tracking: tell Google Tag Manager a valid signup happened. */
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'signup_complete', signup_page: location.pathname });
+      var plQs = new URLSearchParams(location.search);
       /* Static site: relay the signup through FormSubmit so admin@camina.io
          gets an email with subject "PreLaunch". The first-ever submission
          sends FormSubmit an activation email to admin@camina.io that must be
@@ -421,7 +425,12 @@ function caminaArrow(color, up) {
       fetch('https://formsubmit.co/ajax/admin@camina.io', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ _subject: 'PreLaunch — ' + plPage, PreLaunch: 'PreLaunch', Page: plPage, Subscriber: val })
+        body: JSON.stringify({
+          _subject: 'PreLaunch — ' + plPage, PreLaunch: 'PreLaunch', Page: plPage, Subscriber: val,
+          Source: plQs.get('utm_source') || (plQs.get('gclid') ? 'google' : 'direct'),
+          Campaign: plQs.get('utm_campaign') || '',
+          Gclid: plQs.get('gclid') || ''
+        })
       }).catch(function () { /* keep the upbeat confirmation either way */ });
       plNote.textContent = 'You\u2019re on the list. Watch your inbox in January.';
       plNote.classList.add('ok');
