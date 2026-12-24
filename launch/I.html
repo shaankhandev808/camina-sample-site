@@ -1,27 +1,23 @@
 <!DOCTYPE html>
 <html lang="en-US">
 <head>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-TG6SVBC2');</script>
-<!-- End Google Tag Manager -->
 <meta charset="UTF-8">
 <link rel="canonical" href="https://camina.io/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Camina</title>
-<meta name="description" content="Camina shows what executives do with their own money — with the context that tells you whether it matters. Backward-looking insider analytics for retail investors; not investment advice. $10/month, or $8/month prepaid annually.">
+<meta name="description" content="Camina shows what executives do with their own money — with the context that tells you whether it matters. Backward-looking insider analytics for retail investors; not investment advice. $19/month.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%231D4ED8'/></svg>">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/styles.css?v=6">
+<!-- Reddit Pixel -->
+<script>
+!function(w,d){if(!w.rdt){var p=w.rdt=function(){p.sendEvent?p.sendEvent.apply(p,arguments):p.callQueue.push(arguments)};p.callQueue=[];var t=d.createElement("script");t.src="https://www.redditstatic.com/ads/pixel.js",t.async=!0;var s=d.getElementsByTagName("script")[0];s.parentNode.insertBefore(t,s)}}(window,document);
+rdt('init', 'a2_k8docg2cq7ag'); // Camina ad-account Pixel ID (one ID covers all three pages)
+rdt('track', 'PageVisit');
+</script>
+<!-- End Reddit Pixel -->
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TG6SVBC2"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 
 <header class="site-header">
   <div class="wrap header-inner">
@@ -253,14 +249,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </nav>
     </div>
   </div>
-  <div class="wrap">
-    <p class="disclaimer" style="font-size:12px;line-height:1.5;color:#78808A;margin:16px 0 0;">
-      <strong>Disclaimer:</strong> Camina is not investment advice. Camina provides backward-looking analytics on insider transactions that are publicly disclosed in regulatory filings, for informational and educational purposes only. It is not a recommendation to buy, sell, or hold any security. Past insider activity does not predict future results, and investing involves risk, including loss of principal. Insider filings can be delayed, amended, or incomplete. Do your own research before making investment decisions.
-    </p>
-  </div>
 </footer>
 
 <script src="/chart.umd.min.js"></script>
 <script src="/app.js"></script>
+
+<!-- Reddit Pixel: fires a SignUp event when the pre-launch form submits a valid
+     email. Validation, the POST that emails admin@camina.io with the price tier,
+     and the success note all still live in app.js; this listener only mirrors the
+     submission to Reddit so Ads Manager can attribute signups per ad. -->
+<script>
+document.getElementById('prelaunch-form').addEventListener('submit', function () {
+  var email = this.querySelector('input[type="email"]');
+  if (email && email.checkValidity() && typeof window.rdt === 'function') {
+    window.rdt('track', 'SignUp');
+  }
+});
+</script>
 </body>
 </html>

@@ -9,6 +9,13 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%231D4ED8'/></svg>">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/styles.css?v=6">
+<!-- Reddit Pixel -->
+<script>
+!function(w,d){if(!w.rdt){var p=w.rdt=function(){p.sendEvent?p.sendEvent.apply(p,arguments):p.callQueue.push(arguments)};p.callQueue=[];var t=d.createElement("script");t.src="https://www.redditstatic.com/ads/pixel.js",t.async=!0;var s=d.getElementsByTagName("script")[0];s.parentNode.insertBefore(t,s)}}(window,document);
+rdt('init', 'a2_k8docg2cq7ag'); // Camina ad-account Pixel ID (one ID covers all three pages)
+rdt('track', 'PageVisit');
+</script>
+<!-- End Reddit Pixel -->
 </head>
 <body>
 
@@ -246,5 +253,18 @@
 
 <script src="/chart.umd.min.js"></script>
 <script src="/app.js"></script>
+
+<!-- Reddit Pixel: fires a SignUp event when the pre-launch form submits a valid
+     email. Validation, the POST that emails admin@camina.io with the price tier,
+     and the success note all still live in app.js; this listener only mirrors the
+     submission to Reddit so Ads Manager can attribute signups per ad. -->
+<script>
+document.getElementById('prelaunch-form').addEventListener('submit', function () {
+  var email = this.querySelector('input[type="email"]');
+  if (email && email.checkValidity() && typeof window.rdt === 'function') {
+    window.rdt('track', 'SignUp');
+  }
+});
+</script>
 </body>
 </html>
