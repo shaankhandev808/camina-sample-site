@@ -257,14 +257,18 @@ rdt('track', 'PageVisit');
 <!-- Reddit Pixel: fires a SignUp event when the pre-launch form submits a valid
      email. Validation, the POST that emails admin@camina.io with the price tier,
      and the success note all still live in app.js; this listener only mirrors the
-     submission to Reddit so Ads Manager can attribute signups per ad. -->
+     submission to Reddit so Ads Manager can attribute signups per ad.
+     Delegated to document in the capture phase so it fires even though app.js
+     intercepts the form's own submit event first. -->
 <script>
-document.getElementById('prelaunch-form').addEventListener('submit', function () {
-  var email = this.querySelector('input[type="email"]');
-  if (email && email.checkValidity() && typeof window.rdt === 'function') {
-    window.rdt('track', 'SignUp');
+document.addEventListener('submit', function (e) {
+  if (e.target && e.target.id === 'prelaunch-form' && typeof window.rdt === 'function') {
+    var email = e.target.querySelector('input[type="email"]');
+    if (email && email.value && email.checkValidity()) {
+      window.rdt('track', 'SignUp');
+    }
   }
-});
+}, true);
 </script>
 </body>
 </html>
