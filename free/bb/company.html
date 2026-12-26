@@ -7,7 +7,7 @@
 <title>BB — Insider Transactions</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%231D4ED8'/></svg>">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=538">
+<link rel="stylesheet" href="styles.css?v=542">
 </head>
 <body>
 
@@ -56,17 +56,16 @@
 
   <section>
     <div class="sec-head">
-      <h2>BB Price vs. Insider Buy / Sell Levels</h2>
-      <button class="upvote" data-testid="button-upvote-chart" aria-label="upvote chart">▲ <span>0</span></button>
-    </div><div class="chart-box rise rise-3">
+      <h2>BB Insider Transactions</h2>
+      <button class="upvote" data-testid="button-upvote-record" aria-label="upvote transactions record">▲ <span>0</span></button>
+    </div>
+    <div class="chart-box rise rise-3">
       <div class="legend">
         <span><i style="background:#111315"></i>BB close</span>
-        <span><b class="pos" style="font-size:12px">&#9650;</b> Buys</span>
-        <span><b class="neg" style="font-size:12px">&#9660;</b> Sells</span>
-        <span><i style="background:#1D4ED8"></i>Buy level</span>
-        <span><i style="background:#DC2626"></i>Sell level</span>
+        <span><b class="pos" style="font-size:12px">▲</b> Buys</span>
+        <span><b class="neg" style="font-size:12px">▼</b> Sells</span>
       </div>
-      <canvas id="priceChart" height="330" data-vix="1"></canvas>
+      <canvas id="recordChart" height="330"></canvas>
     </div>
     <div class="filters tx-bar" id="txFilters">
       <button class="fbtn" data-f="all">All Transactions</button>
@@ -88,6 +87,23 @@
 
   <section>
     <div class="sec-head">
+      <h2>BB Price vs. Insider Buy / Sell Levels</h2>
+      <button class="upvote" data-testid="button-upvote-chart" aria-label="upvote chart">▲ <span>0</span></button>
+    </div>
+    <div class="chart-box">
+      <div class="legend">
+        <span><i style="background:#111315"></i>BB close</span>
+        <span><b class="pos" style="font-size:12px">▲</b> Buys</span>
+        <span><b class="neg" style="font-size:12px">▼</b> Sells</span>
+        <span><i style="background:#1D4ED8"></i>Buy level</span>
+        <span><i style="background:#DC2626"></i>Sell level</span>
+      </div>
+      <canvas id="priceChart" height="330" data-vix="1"></canvas>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
       <h2>After previous insider trades, what did BB do next?</h2>
       <span class="hint" style="display:block;margin-bottom:16px">Grouped by trade year; (N) = number of trades old enough to measure each horizon. Results are averaged.</span>
       <button class="upvote" data-testid="button-upvote-perf" aria-label="upvote performance">▲ <span>0</span></button>
@@ -101,6 +117,18 @@
       </table>
     </div>
   </section>
+  <section>
+    <div class="sec-head">
+      <h2>Company Batting Average</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">A <em>Company Batting Average</em> refers to the percentage of its previous insider buys that have increased in price, by any amount, over a period of 6 months, 1 year, 2 years, and 3 years.</span>
+    </div>
+    <div class="chart-box">
+      <div class="legend plain"><span><i style="background:#1D4ED8"></i>Batting Average</span></div>
+      <div class="pane" style="height:330px"><canvas id="batAvgChart"></canvas></div>
+      <div class="range-bar" data-for="batAvgChart"><button class="fbtn" data-y="1" data-testid="button-batavg-1">1 Year</button><button class="fbtn on" data-y="3" data-testid="button-batavg-3">3 Years</button><button class="fbtn" data-y="5" data-testid="button-batavg-5">5 Years</button></div>
+    </div>
+  </section>
+
 
   <section>
     <div class="sec-head">
@@ -113,15 +141,15 @@
 
   <section>
     <div class="sec-head">
-      <h2>Net Acquisition vs. Disposal</h2>
+      <h2>Net Acquisition Versus Disposal</h2>
       <span class="hint" style="display:block;margin-bottom:16px">Net number of shares acquired or disposed of by all insiders across all transaction types: open-market buys, awards, open-market sells, etc. The number of shares is on the left axis; the closing price of BB is on the right axis.</span>
       <button class="upvote" data-testid="button-upvote-netacq" aria-label="upvote net acquisition versus disposal">▲ <span>0</span></button>
     </div>
-    <div class="chart-box rise">
-      <div class="legend"><span><i style="background:#1D4ED8"></i>Open-Market Buys</span><span><i style="background:#B9C7DC"></i>Grants &amp; Option Exercises</span><span><i style="background:#DC2626"></i>Sales</span><span><i style="background:#F2D5D9"></i>Gifts &amp; Transfers Out</span><span><i style="background:repeating-linear-gradient(90deg,#111315 0 6px,transparent 6px 10px)"></i>BB Price</span></div>
-      <canvas id="netAcqChart" height="330"></canvas>
+    <div class="chart-box rise duo">
+      <div class="legend"><span><i style="background:#1D4ED8"></i>Open-Market Buys</span><span><i style="background:#B9C7DC"></i>Grants &amp; Option Exercises</span><span><i style="background:#DC2626"></i>Sales</span><span><i style="background:#F2D5D9"></i>Gifts &amp; Transfers Out</span><span><i style="background:repeating-linear-gradient(90deg,#15803D 0 6px,transparent 6px 10px)"></i>BB Price</span></div>
+      <div class="pane" style="height:330px"><canvas id="netAcqChart" height="330"></canvas></div>
     </div>
-  </section>
+      </section>
 
   <section>
     <div class="sec-head">
@@ -171,7 +199,7 @@
   <section>
     <div class="sec-head">
       <h2>Insider Overview</h2>
-      <span class="hint" style="display:block;margin-bottom:16px">(N) = number of trades old enough to measure each horizon.</span>
+      <span class="hint" style="display:block;margin-bottom:16px">(N) = number of trades old enough to measure each horizon. Table is sortable.</span>
       <button class="upvote" data-testid="button-upvote-insiders" aria-label="upvote insider overview">▲ <span>0</span></button>
     </div>
     <div class="table-scroll">
@@ -208,8 +236,9 @@
 <script>window.__CASH_PRICE=1</script>
 <script src="chart.umd.min.js"></script>
 <script src="data/bundle.js?v=12"></script>
-<script src="app.js?v=542"></script>
-<script src="page-company.js?v=593"></script>
+<script src="app.js?v=595"></script>
+<script src="page-company.js?v=608"></script>
 <script src="page-source-company.js?v=5"></script>
+<script src="batting-average.js?v=4"></script>
 </body>
 </html>

@@ -163,7 +163,12 @@ if (window.Chart) Chart.register({
 });
 lazy('txChart', () => U.txChart('txChart', D.TRADES));
 /* chart with trade markers */
-window.__CHART_FROM=D.CHART_FROM || "2022-01-01"; lazy("priceChart", () => U.priceChart("priceChart", { rollingLevels: true, markers: buys.concat(sells).map(t => ({ date: t.date, kind: t.kind, shares: t.shares, price: t.price != null ? t.price : t.close, vix: t.vix })) }));
+window.__CHART_FROM=D.CHART_FROM || "2022-01-01";
+const __mk = buys.concat(sells).map(t => ({ date: t.date, kind: t.kind, shares: t.shares, price: t.price != null ? t.price : t.close, vix: t.vix }));
+/* Transactions Record: plain price chart with buy/sell markers, no levels, no mode switch (user 2026-12-22) */
+lazy("recordChart", () => U.priceChart("recordChart", { mode: 'price', markers: __mk }));
+/* Buy/Sell Levels chart: same chart the merged first section had, now its own section right below (user 2026-12-22) */
+lazy("priceChart", () => U.priceChart("priceChart", { rollingLevels: true, markers: __mk }));
 
 /* company-wide avg performance */
 /* returns grouped by trade year (shared with the insider pages) */
@@ -182,9 +187,11 @@ U.cohortTable('companyPerf', buys, sells);
       <span class="dist-pick" id="distKind" role="radiogroup" aria-label="Transaction type"><button class="fbtn on" data-kind="buy" role="radio" aria-checked="true">Buy</button><button class="fbtn" data-kind="sell" role="radio" aria-checked="false">Sell</button></span>?</span></h2>
     <span class="hint" id="distHint"></span>
     <button class="upvote" data-testid="button-upvote-dist" aria-label="upvote distribution">▲ <span>0</span></button></div>
-    <div class="chart-box"><div class="legend plain"><span><i style="background:#1D4ED8"></i>Price rose</span><span><i style="background:#DC2626"></i>Price fell</span></div>
+    <div class="chart-box"><div class="legend plain"><span><i style="background:#1D4ED8"></i>Price Rose</span><span><i style="background:#DC2626"></i>Price Fell</span></div>
     <canvas id="distChart" height="260"></canvas></div>`;
-  anchor.parentNode.insertBefore(sec, anchor.nextSibling);
+  /* Company Batting Average sits above this section (user 2026-12-25) */
+  const bat = document.querySelector('canvas#batAvgChart'), after = bat ? bat.closest('section') : anchor;
+  after.parentNode.insertBefore(sec, after.nextSibling);
   const TR = { buy: buys, sell: sells };
   const listOf = (kind, hz) => TR[kind].filter(t => t[hz] != null).map(t => ({ v: t[hz] * 100, who: t.insider, date: t.date })).sort((p, q) => p.v - q.v);
   const state = { list: [], hz: 'r1y', kind: 'buy', mean: null };
@@ -250,9 +257,44 @@ const rows = Object.entries(byKey).map(([k, ts]) => {
   const latest = ts.slice().sort((a, b) => b.date.localeCompare(a.date))[0];
   const b = ts.filter(t => t.kind === 'buy'), s = ts.filter(t => t.kind === 'sell');
   const name = PAGES[k] ? `<a href="${PAGES[k]}.html">${latest.insider}</a>` : latest.insider;
-  return { key: k, name, role: latest.role, buys: b.length, sells: s.length, buy: U.perfStats(b), sell: U.perfStats(s) };
-}).sort((a, b) => (b.buys + b.sells) - (a.buys + a.sells));
+  return { key: k, who: latest.insider, name, role: latest.role, buys: b.length, sells: s.length, buy: U.perfStats(b), sell: U.perfStats(s) };
+}).sort((a, b) => (b.buy.r6m_avg == null ? -Infinity : b.buy.r6m_avg) - (a.buy.r6m_avg == null ? -Infinity : a.buy.r6m_avg) || b.buys - a.buys);
 U.perfTable('insiderPerf', rows, 'insider');
+
+/* sortable Insider Overview (user 2026-12-23): every column sorts; the default is the
+   +6-month gain after their buys, best first. Clicking a sorted column flips its
+   direction; rows with no data for a column always sit at the bottom. Re-rendering
+   re-uses U.perfTable, and the observers below re-attach the expand-on-click rows. */
+(function () {
+  const tb = document.getElementById('insiderPerf'); if (!tb) return;
+  const tbl = tb.closest('table'); if (!tbl) return;
+  const gh = [...tbl.querySelectorAll('thead tr.group-head td')];
+  const cells = [tbl.querySelector('thead tr th[rowspan="2"]'), ...gh];
+  if (cells.some(c => !c) || cells.length !== 11) return;
+  const kf = [r => (r.who || '').toLowerCase(), r => r.buy.n, r => r.buy.r6m_avg, r => r.buy.r1y_avg, r => r.buy.r2y_avg, r => r.buy.r3y_avg,
+              r => r.sell.n, r => r.sell.r6m_avg, r => r.sell.r1y_avg, r => r.sell.r2y_avg, r => r.sell.r3y_avg];
+  const num = v => (v == null ? null : v);
+  let cur = 2, dir = -1;                          /* +6 mo after buys, best first */
+  const mark = () => cells.forEach((c, i) => {
+    let m = c.querySelector('.sort-dir');
+    if (!m) { m = document.createElement('span'); m.className = 'sort-dir'; c.appendChild(m); }
+    m.textContent = i === cur ? (dir === 1 ? '\u25B2' : '\u25BC') : '';
+  });
+  const click = ci => () => {
+    if (ci === cur) dir = -dir; else { cur = ci; dir = ci === 0 ? 1 : -1; }
+    const f = kf[ci];
+    rows.sort((a, b) => {
+      const va = num(f(a)), vb = num(f(b));
+      if (va == null || vb == null) return (va == null) - (vb == null);
+      if (typeof va === 'string') return dir * (va < vb ? -1 : va > vb ? 1 : 0);
+      return dir * (va - vb) || (a.who < b.who ? -1 : a.who > b.who ? 1 : 0);
+    });
+    U.perfTable('insiderPerf', rows, 'insider');
+    mark();
+  };
+  cells.forEach((c, i) => { c.classList.add('sortable'); c.title = 'Sort by this column'; c.addEventListener('click', click(i)); });
+  mark();
+})();
 
 /* Insider Overview: 5 rows visible at a time; the rest scroll within the table.
    The tbody is filled after this script runs, so the sizing also watches for rows. */
@@ -660,7 +702,7 @@ lazy("netAcqChart", () => {
         { label: "Sales", data: expand.map(k => -at(k).s), backgroundColor: "#DC2626", stack: "q", barPercentage: .82, categoryPercentage: .92 },
         { label: "Gifts & Transfers Out", data: expand.map(k => -at(k).x), backgroundColor: "#F2D5D9", stack: "q", barPercentage: .82, categoryPercentage: .92 },
         { label: ticker() + " Close", type: "line", data: expand.map(k => { const sp = SPAN[mode](k); let v = null; (D.PRICE || []).forEach(p => { if (p.date >= sp[0] && p.date <= sp[1]) v = p.close; }); return v; }),
-          borderColor: "#111315", borderWidth: 3, borderDash: [5, 4], pointRadius: 0, fill: false, yAxisID: "y1", order: -1 },   /* drawn after the bars so the price line overlaps them */
+          borderColor: "#15803D", borderWidth: 3, borderDash: [5, 4], pointRadius: 0, fill: false, yAxisID: "y1", order: -1 },   /* drawn after the bars so the price line overlaps them */
       ] },
       options: {
         responsive: true, maintainAspectRatio: false, animation: false,
@@ -686,7 +728,7 @@ lazy("netAcqChart", () => {
   const bar = document.createElement("div");
   bar.className = "range-bar"; bar.dataset.for = "netAcqChart";
   bar.innerHTML = ["Monthly", "Quarterly", "Yearly"].map((n, i) => '<button class="fbtn' + (i === 1 ? " on" : "") + '" data-mode="' + i + '" data-testid="button-netacq-' + n.toLowerCase() + '">' + n + "</button>").join("");
-  cv.insertAdjacentElement("afterend", bar);
+  (cv.closest(".pane") || cv).insertAdjacentElement("afterend", bar);
   bar.addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
     bar.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
@@ -694,4 +736,5 @@ lazy("netAcqChart", () => {
   });
   build(1);
 });
+
 }, 0);

@@ -232,6 +232,10 @@ footer .wrap { display: flex; justify-content: space-between; font-family: var(-
 .chart-mode { margin-left: auto; display: inline-flex; gap: 4px; }
 .chart-mode .fbtn { padding: 3px 10px; }
 .chart-mode-note { font-size: 12px; color: var(--text-dim); margin-top: 6px; line-height: 1.4; }
+.chart-box.duo { height: auto; }
+.chart-box.duo .pane { position: relative; }
+.chart-box.duo .pane canvas { height: 100% !important; }
+.chart-box.duo.lower { margin-top: 12px; }
 .chart-box.pe-mode canvas { height: calc(100% - 70px) !important; }
 
 /* year-cohort performance table */
@@ -580,3 +584,6 @@ section.can-collapse.arrow-only-head .sec-head .coll-ind { cursor: pointer; }
 .table-scroll::-webkit-scrollbar-track { background: transparent; }
 .table-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 6px; }
 .table-scroll::-webkit-scrollbar-thumb:hover { background: var(--text-dim); }
+th.sortable, td.sortable { cursor: pointer; user-select: none; }
+th.sortable:hover, td.sortable:hover { background: rgba(29,78,216,0.04); }
+.sort-dir { color: #1D4ED8; margin-left: 4px; font-size: 9px; }

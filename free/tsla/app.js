@@ -766,8 +766,8 @@ window.weakText = c => { const m = [], o = []; (c || []).forEach(x => { const k 
 /* Time-range selector (1 year, 3 years, 5 years) beneath each price and holdings chart */
 (function () {
   if (!window.Chart) return;
-  const IDS = { priceChart: 1, holdingsChart: 1, groupHoldingsChart: 1, groupValueChart: 1, holdingsValueChart: 1, clusterChart: 1, inflectionChart: 1, txChart: 1, sellChart: 1 };
-  const chosen = { txChart: 1, priceChart: 1 };            /* canvas id to years */
+  const IDS = { recordChart: 1, priceChart: 1, holdingsChart: 1, groupHoldingsChart: 1, groupValueChart: 1, holdingsValueChart: 1, clusterChart: 1, inflectionChart: 1, txChart: 1, sellChart: 1 };
+  const chosen = { txChart: 1, recordChart: 1, priceChart: 1 };            /* canvas id to years */
   const SPAN = [1, 3, 5];
   function cutIndex(labels, years) {
     const last = labels[labels.length - 1]; if (!last) return 0;

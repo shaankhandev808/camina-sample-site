@@ -10,7 +10,7 @@
 <link rel="preload" href="fonts/SchibstedGrotesk-latin-3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Commissioner-latin-1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=538">
+<link rel="stylesheet" href="styles.css?v=542">
 </head>
 <body data-key="GEBBIA JOSEPH" data-name="Joseph Gebbia" data-short="Gebbia" data-until="2025-04-28">
 
@@ -104,10 +104,22 @@
         <span class="dist-pick" id="distKind" role="radiogroup" aria-label="Transaction type"><button class="fbtn on" data-kind="buy" role="radio" aria-checked="true">Buy</button><button class="fbtn" data-kind="sell" role="radio" aria-checked="false">Sell</button></span>?</span></h2>
       <span class="hint" id="distHint"></span>
       <button class="upvote" data-testid="button-upvote-dist" aria-label="upvote distribution">▲ <span>0</span></button></div>
-    <div class="chart-box"><div class="legend plain"><span><i style="background:#1D4ED8"></i>Price rose</span><span><i style="background:#DC2626"></i>Price fell</span></div>
+    <div class="chart-box"><div class="legend plain"><span><i style="background:#1D4ED8"></i>Price Rose</span><span><i style="background:#DC2626"></i>Price Fell</span></div>
     <canvas id="distChart" height="260"></canvas></div>
   </section>
 
+
+  <section>
+    <div class="sec-head">
+      <h2>Gebbia&rsquo;s Batting Average</h2>
+      <span class="hint" style="display:block;margin-bottom:16px">An executive's <em>batting average</em> refers to the percentage of his previous insider buys that have increased in price, by any amount, over a period of 6 months, 1 year, 2 years, and 3 years.</span>
+    </div>
+    <div class="chart-box">
+      <div class="legend plain"><span><i style="background:#1D4ED8"></i>Batting Average</span></div>
+      <div class="pane" style="height:330px"><canvas id="batAvgChart"></canvas></div>
+      <div class="range-bar" data-for="batAvgChart"><button class="fbtn" data-y="1" data-testid="button-batavg-1">1 Year</button><button class="fbtn on" data-y="3" data-testid="button-batavg-3">3 Years</button><button class="fbtn" data-y="5" data-testid="button-batavg-5">5 Years</button></div>
+    </div>
+  </section>
 <section>
     <div class="sec-head">
       <h2>Gebbia&rsquo;s Holdings Over Time</h2>
@@ -169,8 +181,9 @@
 
 <script src="chart.umd.min.js"></script>
 <script src="data/bundle.js?v=12"></script>
-<script src="app.js?v=542"></script>
+<script src="app.js?v=595"></script>
 <script src="page-exec.js?v=517"></script>
 <script src="page-source.js?v=15"></script>
+<script src="batting-average.js?v=4"></script>
 </body>
 </html>
