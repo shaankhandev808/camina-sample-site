@@ -2,6 +2,14 @@
 <html lang="en-US">
 <head>
 <meta charset="UTF-8">
+<!-- X conversion tracking base code -->
+<script>
+!function(e,t,n,s,u,a){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+},s.version='1.1',s.queue=[],u=t.createElement(n),u.async=!0,u.src='https://static.ads-twitter.com/uwt.js',
+a=t.getElementsByTagName(n)[0],a.parentNode.insertBefore(u,a))}(window,document,'script');
+twq('config','rofzm');
+</script>
+<!-- End X conversion tracking base code -->
 <link rel="canonical" href="https://camina.io/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Camina</title>
@@ -9,13 +17,6 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%231D4ED8'/></svg>">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/styles.css?v=6">
-<!-- Reddit Pixel -->
-<script>
-!function(w,d){if(!w.rdt){var p=w.rdt=function(){p.sendEvent?p.sendEvent.apply(p,arguments):p.callQueue.push(arguments)};p.callQueue=[];var t=d.createElement("script");t.src="https://www.redditstatic.com/ads/pixel.js",t.async=!0;var s=d.getElementsByTagName("script")[0];s.parentNode.insertBefore(t,s)}}(window,document);
-rdt('init', 'a2_k8docg2cq7ag'); // Camina ad-account Pixel ID (one ID covers all three pages)
-rdt('track', 'PageVisit');
-</script>
-<!-- End Reddit Pixel -->
 </head>
 <body>
 
@@ -253,22 +254,5 @@ rdt('track', 'PageVisit');
 
 <script src="/chart.umd.min.js"></script>
 <script src="/app.js"></script>
-
-<!-- Reddit Pixel: fires a SignUp event when the pre-launch form submits a valid
-     email. Validation, the POST that emails admin@camina.io with the price tier,
-     and the success note all still live in app.js; this listener only mirrors the
-     submission to Reddit so Ads Manager can attribute signups per ad.
-     Delegated to document in the capture phase so it fires even though app.js
-     intercepts the form's own submit event first. -->
-<script>
-document.addEventListener('submit', function (e) {
-  if (e.target && e.target.id === 'prelaunch-form' && typeof window.rdt === 'function') {
-    var email = e.target.querySelector('input[type="email"]');
-    if (email && email.value && email.checkValidity()) {
-      window.rdt('track', 'SignUp');
-    }
-  }
-}, true);
-</script>
 </body>
 </html>
