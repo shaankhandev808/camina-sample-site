@@ -673,15 +673,19 @@ window.weakText = c => { const m = [], o = []; (c || []).forEach(x => { const k 
         if (!sc) return;
         const rows = tb.querySelectorAll('tr');
         const th = tb.closest('table') && tb.closest('table').querySelector('thead');
-        let h = 6 + (th ? th.offsetHeight : 0);
-        for (let i = 0; i < Math.min(6, rows.length); i++) h += rows[i].offsetHeight;
+        let h = 3 + (th ? th.offsetHeight : 0);
+        for (let i = 0; i < Math.min(5, rows.length); i++) h += rows[i].offsetHeight;
         sc.style.maxHeight = h + 'px';
+        sc.style.overflowY = 'auto';
       };
       const rows = tb.querySelectorAll('tr');
       if (rows.length) {
         size();
-        if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
-        window.addEventListener('load', size, { once: true });
+        if (!tb.__txSizeInit) {
+          tb.__txSizeInit = true;
+          if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
+          window.addEventListener('load', size, { once: true });
+        }
       }
     }
   }
