@@ -32,19 +32,8 @@ function annOne(tbId, list) {
   K.cs.forEach(c => c.rows.forEach(t => owner.set(t, { c, buy: false })));
   const trs = Array.from(tb.querySelectorAll(':scope > tr:not(.cl-band)'));
   trs.forEach((tr, i) => { if (!tr.__t) tr.__t = list[i]; });
-  /* keep the rows of each cluster together: the first time a cluster row appears, all of that cluster's rows follow it;
-     rows from other transactions that fell between them are moved below the cluster */
-  const done = new Set(), order = [];
-  trs.forEach(tr => {
-    const o = owner.get(tr.__t);
-    if (!o) { order.push(tr); return; }
-    if (done.has(o.c)) return;
-    done.add(o.c);
-    trs.forEach(x => { const q = owner.get(x.__t); if (q && q.c === o.c) order.push(x); });
-  });
-  order.forEach(tr => tb.appendChild(tr));
-  trs.splice(0, trs.length, ...order);
-  const ol = order.map(tr => tr.__t);
+  /* rows stay in the table's newest-first date order; cluster rows are only highlighted, never moved */
+  const ol = trs.map(tr => tr.__t);
   tb.querySelectorAll('tr.cl-band').forEach(r => r.remove());
   trs.forEach(r => r.classList.remove('cl-first', 'cl-last', 'cl-buy', 'cl-sell'));
   const pc = (st, h) => st[h + '_n'] ? U.pctCell(st[h + '_avg']) : '<span class="na">' + (st.nd === st.n ? '—' : 'Too new.') + '</span>';
@@ -305,7 +294,7 @@ U.perfTable('insiderPerf', rows, 'insider');
     const rs = tb.querySelectorAll('tr'); if (!rs.length) return;
     const th = tb.closest('table') && tb.closest('table').querySelector('thead');
     let h = 3 + (th ? th.offsetHeight : 0);
-    for (let i = 0; i < Math.min(3, rs.length); i++) h += rs[i].offsetHeight;
+    for (let i = 0; i < Math.min(5, rs.length); i++) h += rs[i].offsetHeight;
     sc.style.maxHeight = h + 'px';
     sc.style.overflowY = 'auto';
   };
@@ -360,7 +349,7 @@ U.perfTable('insiderPerf', rows, 'insider');
   const H = ['r6m', 'r1y', 'r2y', 'r3y'];
   const tn = v => v == null ? '<span class="na">Too new.</span>' : U.pctCell(v);
   let html = '<div class="table-scroll"><table class="weak-table"><thead><tr><th>Date</th><th>Price</th><th>Value</th><th>Measure</th><th>+6 mo</th><th>+1 yr</th><th>+2 yr</th><th>+3 yr</th></tr></thead><tbody>';
-  const orderedKeys = Object.keys(groups).sort((a, b) => order.indexOf(a) - order.indexOf(b));
+  const orderedKeys = Object.keys(groups).sort((a, b) => groups[b][0].date.localeCompare(groups[a][0].date));
   orderedKeys.forEach((k, gi) => {
     const list = groups[k], st = U.perfStats(list), latest = list[0];
     html += `<tr class="weak-head weak-open" data-wg="${gi}"><td colspan="4"><div class="weak-name">${latest.insider}</div><div class="weak-sub">${latest.role} · ${list.length} weakness ${list.length === 1 ? 'buy' : 'buys'} out of ${kinds_buy(k)} ${kinds_buy(k) === 1 ? 'buy' : 'buys'} in total · ${U.fmtCompact(list.reduce((a, b) => a + b.value, 0))} · Average % change of ${list.length === 1 ? 'this buy' : 'these buys'}:</div></td>` +
@@ -413,7 +402,7 @@ U.perfTable('insiderPerf', rows, 'insider');
   const tn = v => v == null ? '<span class="na">Too new.</span>' : U.pctCell(v);
   if (!weakBuys.length) { el.innerHTML = '<div class="table-scroll"><div style="padding:16px 24px;color:var(--text-dim);font-size:14px">No valid strength sells took place.</div></div>'; el.className = ''; return; }
   let html = '<div class="table-scroll"><table class="weak-table"><thead><tr><th>Date</th><th>Price</th><th>Value</th><th>Measure</th><th>+6 mo</th><th>+1 yr</th><th>+2 yr</th><th>+3 yr</th></tr></thead><tbody>';
-  Object.keys(groups).sort((a, b) => order.indexOf(a) - order.indexOf(b)).forEach((k, gi) => {
+  Object.keys(groups).sort((a, b) => groups[b][0].date.localeCompare(groups[a][0].date)).forEach((k, gi) => {
     const list = groups[k], st = U.perfStats(list), latest = list[0];
     html += `<tr class="weak-head weak-open" data-wg="${gi}"><td colspan="4"><div class="weak-name">${latest.insider}</div><div class="weak-sub">${latest.role} · ${list.length} strength ${list.length === 1 ? 'sell' : 'sells'} out of ${kinds_buy(k)} ${kinds_buy(k) === 1 ? 'sell' : 'sells'} in total · ${U.fmtCompact(list.reduce((a, b) => a + b.value, 0))} · Average % change of ${list.length === 1 ? 'this sell' : 'these sells'}:</div></td>` +
       H.map(h => `<td>${tn(st[h + '_avg'])}</td>`).join('') + '</tr>';

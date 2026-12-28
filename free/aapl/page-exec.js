@@ -170,7 +170,7 @@ lazy('inflectionChart', () => U.holdingsChart('inflectionChart', mine, { aggrega
   const tn = v => v == null ? '<span class="na">Too new.</span>' : U.pctCell(v);
   if (!weakBuys.length) { el.innerHTML = '<div class="table-scroll"><div style="padding:16px 24px;color:var(--text-dim);font-size:14px">No valid weakness buys took place.</div></div>'; el.className = ''; return; }
   let html = '<div class="table-scroll"><table class="weak-table"><thead><tr><th>Date</th><th>Price</th><th>Value</th><th>Measure</th><th>+6 mo</th><th>+1 yr</th><th>+2 yr</th><th>+3 yr</th></tr></thead><tbody>';
-  Object.keys(groups).sort((a, b) => order.indexOf(a) - order.indexOf(b)).forEach((k, gi) => {
+  Object.keys(groups).sort((a, b) => groups[b][0].date.localeCompare(groups[a][0].date)).forEach((k, gi) => {
     const list = groups[k], st = U.perfStats(list), latest = list[0];
     html += `<tr class="weak-head weak-open" data-wg="${gi}"><td colspan="4"><div class="weak-name">${latest.insider}</div><div class="weak-sub">${latest.role} · ${list.length} weakness ${list.length === 1 ? 'buy' : 'buys'} out of ${kinds_buy(k)} ${kinds_buy(k) === 1 ? 'buy' : 'buys'} in total · ${U.fmtCompact(list.reduce((a, b) => a + b.value, 0))} · Average % change of ${list.length === 1 ? 'this buy' : 'these buys'}:</div></td>` +
       H.map(h => `<td>${tn(st[h + '_avg'])}</td>`).join('') + '</tr>';
@@ -222,7 +222,7 @@ lazy('inflectionChart', () => U.holdingsChart('inflectionChart', mine, { aggrega
   const tn = v => v == null ? '<span class="na">Too new.</span>' : U.pctCell(v);
   if (!weakBuys.length) { el.innerHTML = '<div class="table-scroll"><div style="padding:16px 24px;color:var(--text-dim);font-size:14px">No valid strength sells took place.</div></div>'; el.className = ''; return; }
   let html = '<div class="table-scroll"><table class="weak-table"><thead><tr><th>Date</th><th>Price</th><th>Value</th><th>Measure</th><th>+6 mo</th><th>+1 yr</th><th>+2 yr</th><th>+3 yr</th></tr></thead><tbody>';
-  Object.keys(groups).sort((a, b) => order.indexOf(a) - order.indexOf(b)).forEach((k, gi) => {
+  Object.keys(groups).sort((a, b) => groups[b][0].date.localeCompare(groups[a][0].date)).forEach((k, gi) => {
     const list = groups[k], st = U.perfStats(list), latest = list[0];
     html += `<tr class="weak-head weak-open" data-wg="${gi}"><td colspan="4"><div class="weak-name">${latest.insider}</div><div class="weak-sub">${latest.role} · ${list.length} strength ${list.length === 1 ? 'sell' : 'sells'} out of ${kinds_buy(k)} ${kinds_buy(k) === 1 ? 'sell' : 'sells'} in total · ${U.fmtCompact(list.reduce((a, b) => a + b.value, 0))} · Average % change of ${list.length === 1 ? 'this sell' : 'these sells'}:</div></td>` +
       H.map(h => `<td>${tn(st[h + '_avg'])}</td>`).join('') + '</tr>';

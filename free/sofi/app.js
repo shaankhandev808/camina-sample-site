@@ -424,7 +424,7 @@ window.weakText = c => { const m = [], o = []; (c || []).forEach(x => { const k 
       const cell = v => v == null ? '<span class="too-new">Too new.</span>' : pctCell(v);
       if (!infl.length) { tb.style.background = 'var(--panel)'; tb.style.borderRadius = '4px'; tb.innerHTML = '<div style="padding:20px 24px;font-size:13px;color:var(--text-dim)">No inflections were detected in this period.</div>'; }
       else tb.innerHTML = '<table><thead><tr><th>No.</th><th>Date</th><th>Type</th><th>+6 mo</th><th>+1 yr</th><th>+2 yr</th><th>+3 yr</th></tr></thead><tbody>' +
-        infl.map((x, n) => '<tr><td>' + (n + 1) + '</td><td>' + fmtDMY(x.date) + '</td><td>' + (/^Upturn$|to Rising$|^Falling to Flat$/.test(x.kind) ? 'Upturn' : 'Downturn') + '</td>' + [6, 12, 24, 36].map(m => '<td>' + cell(fwd(x.date, m)) + '</td>').join('') + '</tr>').join('') + '</tbody></table>';
+        infl.map((x, n) => ({ x: x, n: n })).sort((a, b) => b.x.date.localeCompare(a.x.date)).map(o => '<tr><td>' + (o.n + 1) + '</td><td>' + fmtDMY(o.x.date) + '</td><td>' + (/^Upturn$|to Rising$|^Falling to Flat$/.test(o.x.kind) ? 'Upturn' : 'Downturn') + '</td>' + [6, 12, 24, 36].map(m => '<td>' + cell(fwd(o.x.date, m)) + '</td>').join('') + '</tr>').join('') + '</tbody></table>';
       /* Inflections table: 4 rows visible at a time; the rest scroll (user 2026-12-21) */
       (function () {
         const cap = () => {

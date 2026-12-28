@@ -248,6 +248,7 @@ table.cohort-table td.name, table.cohort-table th:first-child { padding-left: 16
 .hint .pos, .hint .neg { font-family: inherit; }
 .range-bar { display: flex; gap: 4px; margin-top: 10px; }
 .range-bar .fbtn { padding: 3px 10px; }
+.chart-box:has(> .range-bar) > canvas { height: calc(100% - 62px) !important; }
 .legend.plain span{text-transform:none;letter-spacing:normal}
 .pill.vix{background:#FEF3C7;color:#92400E;border:1px solid #FCD34D}
 .pill.weak,.pill.vix{white-space:nowrap}
@@ -552,6 +553,11 @@ table:has(#sellTable):has(th:nth-child(11)) th:nth-child(11) { width: 7.75%; }
 /* distribution chart radio-button pickers (horizon and transaction type) */
 .dist-line { white-space: nowrap; }
 .dist-pick { display: inline-block; margin: 0 2px; }
+@media (max-width: 480px) {
+  .dist-line { white-space: normal; }
+  .dist-pick { display: inline-flex; flex-wrap: wrap; max-width: 100%; vertical-align: middle; }
+  .pos-sec .table-scroll, .pos2 .table-scroll, .comp-dir .table-scroll { overflow-x: auto; }
+}
 .dist-pick .fbtn { margin: 0 1px; }
 
 /* keep the pickers aligned with the heading text */
